@@ -186,7 +186,6 @@
         <!-- Preview Panel -->
         <div class="preview-panel">
             <h2>📧 <span data-i18n="preview_title">Live Preview & HTML Code</span></h2>
-            <p data-i18n="preview_subtitle">How your email signature will look and the HTML code:</p>
 
             <!-- Layout Selection -->
             <section class="layout-selection-section">
@@ -209,9 +208,51 @@
                         <h4 data-i18n="layout_card">📋 Professional</h4>
                         <p data-i18n="layout_card_desc">Card style</p>
                     </div>
+                    <div class="layout-option" data-layout="custom">
+                        <h4 data-i18n="layout_custom">🛠️ Custom</h4>
+                        <p data-i18n="layout_custom_desc">Your template</p>
+                    </div>
+                </div>
+
+                <!-- Custom Layout Editor -->
+                <div id="customLayoutSection" class="section custom-layout-section" style="display: none;">
+                    <h4 data-i18n="custom_layout_title">Custom Layout Editor</h4>
+                    <div class="form-group">
+                        <label for="customTemplate" data-i18n="custom_template_label">HTML Template</label>
+                        <textarea id="customTemplate" class="custom-template-textarea" rows="8" data-i18n="custom_template_placeholder" placeholder="Enter your custom HTML template here..."></textarea>
+                        <div class="input-help" data-i18n="custom_template_help">Use placeholders like {{name}}, {{title}}, {{company}}, {{logoUrl}}, {{contactInfo}}, {{primaryColor}}, etc.</div>
+                    </div>
+
+                    <div class="template-examples">
+                        <h5 data-i18n="template_examples_title">Template Examples</h5>
+                        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('simple')" data-i18n="example_simple">Simple Template</button>
+                        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('corporate')" data-i18n="example_corporate">Corporate Template</button>
+                        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('creative')" data-i18n="example_creative">Creative Template</button>
+                    </div>
+
+                    <div class="placeholder-reference">
+                        <h5 data-i18n="placeholder_reference_title">Available Placeholders</h5>
+                        <div class="placeholder-grid">
+                            <div class="placeholder-item"><code>{{name}}</code> - <span data-i18n="placeholder_name">Person's name</span></div>
+                            <div class="placeholder-item"><code>{{title}}</code> - <span data-i18n="placeholder_title">Job title</span></div>
+                            <div class="placeholder-item"><code>{{company}}</code> - <span data-i18n="placeholder_company">Company name</span></div>
+                            <div class="placeholder-item"><code>{{address}}</code> - <span data-i18n="placeholder_address">Address (with &lt;br&gt; tags)</span></div>
+                            <div class="placeholder-item"><code>{{phone}}</code> - <span data-i18n="placeholder_phone">Phone number</span></div>
+                            <div class="placeholder-item"><code>{{email}}</code> - <span data-i18n="placeholder_email">Email address</span></div>
+                            <div class="placeholder-item"><code>{{website}}</code> - <span data-i18n="placeholder_website">Website URL</span></div>
+                            <div class="placeholder-item"><code>{{logoUrl}}</code> - <span data-i18n="placeholder_logo">Logo URL</span></div>
+                            <div class="placeholder-item"><code>{{primaryColor}}</code> - <span data-i18n="placeholder_primary_color">Primary color</span></div>
+                            <div class="placeholder-item"><code>{{secondaryColor}}</code> - <span data-i18n="placeholder_secondary_color">Secondary color</span></div>
+                            <div class="placeholder-item"><code>{{primaryFont}}</code> - <span data-i18n="placeholder_primary_font">Primary font</span></div>
+                            <div class="placeholder-item"><code>{{secondaryFont}}</code> - <span data-i18n="placeholder_secondary_font">Secondary font</span></div>
+                            <div class="placeholder-item"><code>{{contactInfo}}</code> - <span data-i18n="placeholder_contact_info">Formatted contact information block</span></div>
+                            <div class="placeholder-item"><code>{{companyLine}}</code> - <span data-i18n="placeholder_company_line">Conditional company line (only if company is filled)</span></div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
+            <p data-i18n="preview_subtitle">How your email signature will look and the HTML code:</p>
             <div class="preview-content">
                 <div class="preview-section">
                     <h3 class="section-title"><span data-i18n="visual_preview">Visual Preview</span></h3>

@@ -27,6 +27,7 @@ body {
     padding: 15px 20px;
     border-bottom: 1px solid #ddd;
     transition: background-color 0.3s ease, border-color 0.3s ease;
+    height: 80px; /* Explicit height for better positioning */
 }
 
 .header-content {
@@ -79,7 +80,7 @@ body {
 .container {
     display: flex;
     min-height: 100vh;
-    padding-top: 80px; /* Account for fixed header */
+    margin-top: 80px; /* Use margin instead of padding for cleaner layout */
     width: 100%;
 }
 
@@ -332,7 +333,7 @@ body {
 
 .layout-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 8px;
     margin-top: 15px;
     margin-bottom: 25px;
@@ -445,8 +446,7 @@ body {
 }
 
 .layout-selection-section {
-    margin-bottom: 30px;
-    padding-bottom: 20px;
+    margin-bottom: 20px;
     border-bottom: 1px solid #eee;
 }
 
@@ -462,6 +462,21 @@ body {
     grid-template-columns: 2fr 1fr;
     gap: 30px;
     flex: 1;
+}
+
+/* Responsive: stack layout grid on smaller screens */
+@media (max-width: 768px) {
+    .layout-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .layout-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
 }
 
 /* Responsive: stack preview content on smaller screens */
@@ -825,6 +840,10 @@ body {
         background: #2c2c2c;
     }
 
+    body:not(.light-theme) .layout-selection-section h3 {
+        color: #f0f0f0;
+    }
+
     body:not(.light-theme) .section-title {
         color: #e0e0e0;
     }
@@ -836,6 +855,23 @@ body {
     body:not(.light-theme) .preview-container {
         background: #3c3c3c;
         border-color: #555;
+    }
+
+    body:not(.light-theme) .layout-option {
+        background: #3c3c3c;
+        border-color: #555;
+        color: #ccc;
+    }
+
+    body:not(.light-theme) .layout-option:hover {
+        border-color: #64B5F6;
+        background: #4a4a4a;
+    }
+
+    body:not(.light-theme) .layout-option.active {
+        border-color: #64B5F6;
+        background: #4a4a4a;
+        color: #f0f0f0;
     }
 
     body:not(.light-theme) .code-container {
@@ -871,186 +907,6 @@ body {
     body:not(.light-theme) .section-divider {
         border-color: #555;
     }
-}
-
-/* Manual dark theme override */
-body.dark-theme {
-    background: #1a1a1a;
-    color: #e0e0e0;
-}
-
-body.dark-theme .controls-panel {
-    background: #2c2c2c;
-    box-shadow: 2px 0 10px rgba(0,0,0,0.5);
-}
-
-/* Dark theme scrollbar */
-body.dark-theme .controls-panel::-webkit-scrollbar-track {
-    background: #3c3c3c;
-}
-
-body.dark-theme .controls-panel::-webkit-scrollbar-thumb {
-    background: #555555;
-}
-
-body.dark-theme .controls-panel::-webkit-scrollbar-thumb:hover {
-    background: #777777;
-}
-
-body.dark-theme .controls-panel h1 {
-    color: #e0e0e0;
-}
-
-body.dark-theme .controls-panel h2 {
-    color: #f0f0f0;
-}
-
-body.dark-theme .controls-panel h3 {
-    color: #f0f0f0;
-}
-
-body.dark-theme .controls-panel label {
-    color: #f0f0f0;
-}
-
-/* Dark theme header */
-body.dark-theme .header {
-    background: #3a3a3a;
-    border-bottom-color: #555;
-}
-
-body.dark-theme .logo-title h1 {
-    color: #f0f0f0;
-}
-
-body.dark-theme .logo-title p {
-    color: #ccc;
-}
-
-body.dark-theme .theme-btn {
-    background: #3a3a3a;
-    color: #64B5F6;
-    border-color: #64B5F6;
-}
-
-body.dark-theme .lang-btn {
-    background: #3a3a3a;
-    color: #64B5F6;
-    border-color: #555;
-}
-
-body.dark-theme .lang-btn:hover,
-body.dark-theme .lang-btn.active {
-    border-color: #64B5F6;
-    color: #64B5F6;
-    background: #4a4a4a;
-}
-
-body.dark-theme .form-group label {
-    color: #e0e0e0;
-}
-
-body.dark-theme .form-group input,
-body.dark-theme .form-group textarea,
-body.dark-theme .form-group select,
-body.dark-theme .contact-field select {
-    background: #3c3c3c;
-    border-color: #555;
-    color: #e0e0e0;
-}
-
-body.dark-theme .preview-panel {
-    background: #2c2c2c;
-}
-
-body.dark-theme .section-title {
-    color: #e0e0e0;
-}
-
-body.dark-theme .preview-header h2 {
-    color: #e0e0e0;
-}
-
-body.dark-theme .preview-container {
-    background: #3c3c3c;
-    border-color: #555;
-}
-
-body.dark-theme .layout-selection-section {
-    border-bottom-color: #555;
-}
-
-body.dark-theme .layout-selection-section h3 {
-    color: #f0f0f0;
-}
-
-body.dark-theme .layout-option {
-    background: #3c3c3c;
-    border-color: #555;
-    color: #ccc;
-}
-
-body.dark-theme .layout-option:hover {
-    border-color: #64B5F6;
-    background: #4a4a4a;
-}
-
-body.dark-theme .layout-option.active {
-    border-color: #64B5F6;
-    background: #4a4a4a;
-    color: #f0f0f0;
-}
-
-body.dark-theme .color-input-wrapper input[type="color"] {
-    border-color: #555;
-}
-
-body.dark-theme .color-preview {
-    border-color: #555;
-}
-
-body.dark-theme .checkbox-group label {
-    color: #f0f0f0;
-}
-
-body.dark-theme .code-container {
-    background: #1a1a1a;
-    border-color: #555;
-}
-
-body.dark-theme .code-display {
-    background: #2c2c2c;
-    border-color: #555;
-    color: #e0e0e0;
-}
-
-body.dark-theme .layout-option {
-    background: #3c3c3c;
-    border-color: #555;
-    color: #e0e0e0;
-}
-
-body.dark-theme .layout-option:hover {
-    background: #4c4c4c;
-}
-
-body.dark-theme .layout-option.active {
-    background: #1e3a8a;
-    color: #60a5fa;
-}
-
-body.dark-theme .help-text {
-    color: #999;
-}
-
-body.dark-theme .section-divider {
-    border-color: #555;
-}
-
-body.dark-theme .contact-field select:disabled {
-    background: #2a2a2a;
-    color: #666;
-    border-color: #444;
 }
 
 /* Force light theme */
@@ -1141,5 +997,167 @@ body.light-theme .help-text {
 }
 
 body.light-theme .section-divider {
+    border-color: #e0e0e0;
+}
+
+/* Custom Layout Section Styles */
+.custom-layout-section {
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    background: #f9f9f9;
+    transition: all 0.3s ease;
+}
+
+.custom-template-textarea {
+    width: 100%;
+    min-height: 200px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+.custom-template-textarea:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.template-examples {
+    margin: 15px 0;
+    padding: 15px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+
+.template-examples h5 {
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 14px;
+}
+
+.template-example-btn {
+    margin: 5px 5px 5px 0;
+    padding: 6px 12px;
+    font-size: 12px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.template-example-btn:hover {
+    background: #f5f5f5;
+    border-color: #bbb;
+}
+
+.placeholder-reference {
+    margin-top: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+
+.placeholder-reference h5 {
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 14px;
+}
+
+.placeholder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.placeholder-item {
+    padding: 6px 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    font-size: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.placeholder-item code {
+    background: #e9ecef;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 11px;
+    color: #495057;
+    font-weight: 500;
+}
+
+/* Dark mode styles for custom layout */
+body:not(.light-theme) .custom-layout-section {
+    background: #2a2a2a;
+    border-color: #555;
+}
+
+body:not(.light-theme) .custom-template-textarea {
+    background: #333;
+    color: #f0f0f0;
+    border-color: #555;
+}
+
+body:not(.light-theme) .template-examples,
+body:not(.light-theme) .placeholder-reference {
+    background: #333;
+    border-color: #555;
+}
+
+body:not(.light-theme) .template-examples h5,
+body:not(.light-theme) .placeholder-reference h5 {
+    color: #f0f0f0;
+}
+
+body:not(.light-theme) .template-example-btn {
+    background: #444;
+    color: #f0f0f0;
+    border-color: #555;
+}
+
+body:not(.light-theme) .template-example-btn:hover {
+    background: #555;
+    border-color: #666;
+}
+
+body:not(.light-theme) .placeholder-item {
+    background: #2a2a2a;
+    border-color: #555;
+    color: #f0f0f0;
+}
+
+body:not(.light-theme) .placeholder-item code {
+    background: #444;
+    color: #f0f0f0;
+}
+
+/* Light theme overrides for custom layout */
+body.light-theme .custom-layout-section {
+    background: #f9f9f9;
+    border-color: #ddd;
+}
+
+body.light-theme .custom-template-textarea {
+    background: white;
+    color: #333;
+    border-color: #ddd;
+}
+
+body.light-theme .template-examples,
+body.light-theme .placeholder-reference {
+    background: white;
     border-color: #e0e0e0;
 }

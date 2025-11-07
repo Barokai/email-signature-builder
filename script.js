@@ -45,6 +45,31 @@ const translations = {
         layout_minimal_desc: "Clean look",
         layout_card: "📋 Professional",
         layout_card_desc: "Card style",
+        layout_custom: "🛠️ Custom",
+        layout_custom_desc: "Your template",
+        custom_layout_title: "Custom Layout Editor",
+        custom_template_label: "HTML Template",
+        custom_template_placeholder: "Enter your custom HTML template here...",
+        custom_template_help: "Use placeholders like {{name}}, {{title}}, {{company}}, {{logoUrl}}, {{contactInfo}}, {{primaryColor}}, etc.",
+        template_examples_title: "Template Examples",
+        example_simple: "Simple Template",
+        example_corporate: "Corporate Template",
+        example_creative: "Creative Template",
+        placeholder_reference_title: "Available Placeholders",
+        placeholder_name: "Person's name",
+        placeholder_title: "Job title",
+        placeholder_company: "Company name",
+        placeholder_address: "Address (with <br> tags)",
+        placeholder_phone: "Phone number",
+        placeholder_email: "Email address",
+        placeholder_website: "Website URL",
+        placeholder_logo: "Logo URL",
+        placeholder_primary_color: "Primary color",
+        placeholder_secondary_color: "Secondary color",
+        placeholder_primary_font: "Primary font",
+        placeholder_secondary_font: "Secondary font",
+        placeholder_contact_info: "Formatted contact information block",
+        placeholder_company_line: "Conditional company line (only if company is filled)",
         save_settings: "💾 Save Settings",
         reset: "🔄 Reset",
         preview_title: "Live Preview & HTML Code",
@@ -102,6 +127,31 @@ const translations = {
         layout_minimal_desc: "Sauberer Look",
         layout_card: "📋 Professional",
         layout_card_desc: "Card-Style",
+        layout_custom: "🛠️ Benutzerdefiniert",
+        layout_custom_desc: "Ihr Template",
+        custom_layout_title: "Benutzerdefinierter Layout-Editor",
+        custom_template_label: "HTML Template",
+        custom_template_placeholder: "Geben Sie hier Ihr benutzerdefiniertes HTML-Template ein...",
+        custom_template_help: "Verwenden Sie Platzhalter wie {{name}}, {{title}}, {{company}}, {{logoUrl}}, {{contactInfo}}, {{primaryColor}}, etc.",
+        template_examples_title: "Template-Beispiele",
+        example_simple: "Einfaches Template",
+        example_corporate: "Corporate Template",
+        example_creative: "Kreatives Template",
+        placeholder_reference_title: "Verfügbare Platzhalter",
+        placeholder_name: "Name der Person",
+        placeholder_title: "Jobtitel",
+        placeholder_company: "Firmenname",
+        placeholder_address: "Adresse (mit <br> Tags)",
+        placeholder_phone: "Telefonnummer",
+        placeholder_email: "E-Mail-Adresse",
+        placeholder_website: "Website URL",
+        placeholder_logo: "Logo URL",
+        placeholder_primary_color: "Primärfarbe",
+        placeholder_secondary_color: "Sekundärfarbe",
+        placeholder_primary_font: "Primärschrift",
+        placeholder_secondary_font: "Sekundärschrift",
+        placeholder_contact_info: "Formatierter Kontaktinformations-Block",
+        placeholder_company_line: "Bedingte Firmen-Zeile (nur wenn Firma ausgefüllt)",
         save_settings: "💾 Einstellungen speichern",
         reset: "🔄 Zurücksetzen",
         preview_title: "Live Vorschau & HTML Code",
@@ -118,16 +168,76 @@ const translations = {
     }
 };
 
+// Configuration object structure for better maintainability
+class SignatureConfig {
+    constructor() {
+        this.personal = {
+            name: '',
+            title: '',
+            company: '',
+            address: '',
+            phone: '',
+            email: '',
+            website: ''
+        };
+        this.design = {
+            logoUrl: '',
+            primaryColor: '#3498db',
+            secondaryColor: '#7f8c8d',
+            primaryFont: 'Arial, sans-serif',
+            secondaryFont: 'Arial, sans-serif'
+        };
+        this.prefixes = {
+            enabled: true,
+            phone: 'Tel:',
+            email: 'E-Mail:',
+            website: 'Web:'
+        };
+        this.layout = 'classic';
+        this.customLayout = {
+            enabled: false,
+            template: ''
+        };
+    }
+
+    // Update from form inputs
+    updateFromInputs() {
+        const t = translations[currentLanguage];
+
+        this.personal.name = nameInput.value || t.name_placeholder;
+        this.personal.title = titleInput.value || t.title_placeholder;
+        this.personal.company = companyInput.value || '';
+        this.personal.address = addressInput.value || t.address_placeholder;
+        this.personal.phone = phoneInput.value || t.phone_placeholder;
+        this.personal.email = emailInput.value || t.email_placeholder;
+        this.personal.website = websiteInput.value || t.website_placeholder;
+
+        this.design.logoUrl = logoInput.value || logoInput.placeholder;
+        this.design.primaryColor = primaryColorInput.value;
+        this.design.secondaryColor = secondaryColorInput.value;
+        this.design.primaryFont = primaryFontInput.value;
+        this.design.secondaryFont = secondaryFontInput.value;
+
+        this.prefixes.enabled = usePrefixesInput.checked;
+        this.prefixes.phone = phonePrefixInput.value;
+        this.prefixes.email = emailPrefixInput.value;
+        this.prefixes.website = websitePrefixInput.value;
+
+        this.layout = currentLayout;
+    }
+}
+
 // Global state
 let currentLanguage = localStorage.getItem('emailSignatureLanguage') || 'de';
 let currentTheme = localStorage.getItem('emailSignatureTheme') || 'system';
 let currentLayout = 'classic';
+let signatureConfig = new SignatureConfig();
 
 // Input elements - will be initialized after DOM loads
 let nameInput, titleInput, companyInput, addressInput, phoneInput, emailInput, websiteInput;
 let logoInput, primaryColorInput, secondaryColorInput, primaryFontInput, secondaryFontInput;
 let previewContainer, usePrefixesInput, phonePrefixInput, emailPrefixInput, websitePrefixInput;
-let layoutOptions;
+let layoutOptions, customTemplateInput, customLayoutSection;
 
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
@@ -135,6 +245,10 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeLanguage();
     initializeTheme();
     loadSettings();
+
+    // Ensure signatureConfig layout is synced with currentLayout
+    signatureConfig.layout = currentLayout;
+
     togglePrefixes(); // Initialize prefix state
     updateColorPreviews(); // Initialize color previews
     updatePreview();
@@ -165,6 +279,8 @@ function initializeElements() {
 
     // Layout options
     layoutOptions = document.querySelectorAll('.layout-option');
+    customTemplateInput = document.getElementById('customTemplate');
+    customLayoutSection = document.getElementById('customLayoutSection');
 }
 
 // Language functions
@@ -270,10 +386,21 @@ function bindEvents() {
             layoutOptions.forEach(opt => opt.classList.remove('active'));
             this.classList.add('active');
             currentLayout = this.dataset.layout;
+            signatureConfig.layout = this.dataset.layout;
+            toggleCustomLayoutSection();
             updatePreview();
             autoSaveSettings();
         });
     });
+
+    // Custom template input
+    if (customTemplateInput) {
+        customTemplateInput.addEventListener('input', function() {
+            signatureConfig.customLayout.template = this.value;
+            updatePreview();
+            autoSaveSettings();
+        });
+    }
 
     // Auto-save on input changes
     nameInput.addEventListener('input', autoSaveSettings);
@@ -309,42 +436,30 @@ function updateColorPreviews() {
 
 // Update preview
 function updatePreview() {
-    const t = translations[currentLanguage];
-
-    const name = nameInput.value || t.name_placeholder;
-    const title = titleInput.value || t.title_placeholder;
-    const company = companyInput.value || '';
-    const address = addressInput.value || t.address_placeholder;
-    const phone = phoneInput.value || t.phone_placeholder;
-    const email = emailInput.value || t.email_placeholder;
-    const website = websiteInput.value || t.website_placeholder;
-    const logoUrl = logoInput.value || logoInput.placeholder;
-    const primaryColor = primaryColorInput.value;
-    const secondaryColor = secondaryColorInput.value;
-    const primaryFont = primaryFontInput.value;
-    const secondaryFont = secondaryFontInput.value;
-
-    const usePrefixes = usePrefixesInput.checked;
-    const phonePrefix = phonePrefixInput.value;
-    const emailPrefix = emailPrefixInput.value;
-    const websitePrefix = websitePrefixInput.value;
+    // Update configuration from inputs
+    signatureConfig.updateFromInputs();
 
     let signatureHtml = '';
 
-    // Generate email-client compatible table-based HTML
-    switch (currentLayout) {
-        case 'classic':
-            signatureHtml = generateClassicSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
-            break;
-        case 'modern':
-            signatureHtml = generateModernSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
-            break;
-        case 'minimal':
-            signatureHtml = generateMinimalSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
-            break;
-        case 'card':
-            signatureHtml = generateCardSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
-            break;
+    // Check if custom layout is enabled
+    if (signatureConfig.customLayout.enabled && signatureConfig.customLayout.template) {
+        signatureHtml = generateCustomSignature(signatureConfig);
+    } else {
+        // Generate email-client compatible table-based HTML
+        switch (signatureConfig.layout) {
+            case 'classic':
+                signatureHtml = generateClassicSignature(signatureConfig);
+                break;
+            case 'modern':
+                signatureHtml = generateModernSignature(signatureConfig);
+                break;
+            case 'minimal':
+                signatureHtml = generateMinimalSignature(signatureConfig);
+                break;
+            case 'card':
+                signatureHtml = generateCardSignature(signatureConfig);
+                break;
+        }
     }
 
     // Update preview
@@ -372,60 +487,62 @@ function formatWebsiteDisplay(website) {
     return website.replace(/^https?:\/\//, '');
 }
 
-function generateContactInfo(address, phone, email, website, font, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
+function generateContactInfo(config) {
     let contactHtml = '';
+    const { personal, design, prefixes } = config;
 
     // Address
-    if (address && address.trim()) {
-        const addressLines = address.split('\n').map(line => line.trim()).filter(line => line);
+    if (personal.address && personal.address.trim()) {
+        const addressLines = personal.address.split('\n').map(line => line.trim()).filter(line => line);
         addressLines.forEach(line => {
-            contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${font};">${line}</div>`;
+            contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${design.secondaryFont};">${line}</div>`;
         });
     }
 
     // Phone
-    if (phone && phone.trim()) {
-        const phoneDisplay = usePrefixes ? `${phonePrefix} ${phone}` : phone;
-        const phoneLink = phone.replace(/\s+/g, '').replace(/[^\d+]/g, '');
-        contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${font};"><a href="tel:${phoneLink}" style="color: #666666; text-decoration: none; font-family: ${font};">${phoneDisplay}</a></div>`;
+    if (personal.phone && personal.phone.trim()) {
+        const phoneDisplay = prefixes.enabled ? `${prefixes.phone} ${personal.phone}` : personal.phone;
+        const phoneLink = personal.phone.replace(/\s+/g, '').replace(/[^\d+]/g, '');
+        contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${design.secondaryFont};"><a href="tel:${phoneLink}" style="color: #666666; text-decoration: none; font-family: ${design.secondaryFont};">${phoneDisplay}</a></div>`;
     }
 
     // Email
-    if (email && email.trim()) {
-        const emailDisplay = usePrefixes ? `${emailPrefix} ${email}` : email;
-        contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${font};"><a href="mailto:${email}" style="color: #666666; text-decoration: none; font-family: ${font};">${emailDisplay}</a></div>`;
+    if (personal.email && personal.email.trim()) {
+        const emailDisplay = prefixes.enabled ? `${prefixes.email} ${personal.email}` : personal.email;
+        contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${design.secondaryFont};"><a href="mailto:${personal.email}" style="color: #666666; text-decoration: none; font-family: ${design.secondaryFont};">${emailDisplay}</a></div>`;
     }
 
     // Website
-    if (website && website.trim()) {
-        const websiteUrl = website.startsWith('http') ? website : `https://${website}`;
-        const websiteDisplayText = formatWebsiteDisplay(website);
-        const websiteDisplay = usePrefixes ? `${websitePrefix} ${websiteDisplayText}` : websiteDisplayText;
-        contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${font};"><a href="${websiteUrl}" style="color: #666666; text-decoration: none; font-family: ${font};" target="_blank">${websiteDisplay}</a></div>`;
+    if (personal.website && personal.website.trim()) {
+        const websiteUrl = personal.website.startsWith('http') ? personal.website : `https://${personal.website}`;
+        const websiteDisplayText = formatWebsiteDisplay(personal.website);
+        const websiteDisplay = prefixes.enabled ? `${prefixes.website} ${websiteDisplayText}` : websiteDisplayText;
+        contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${design.secondaryFont};"><a href="${websiteUrl}" style="color: #666666; text-decoration: none; font-family: ${design.secondaryFont};" target="_blank">${websiteDisplay}</a></div>`;
     }
 
     return contactHtml;
 }
 
 // Classic Layout - Logo left, content right
-function generateClassicSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
-    const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+function generateClassicSignature(config) {
+    const contactInfo = generateContactInfo(config);
+    const { personal, design } = config;
 
     // Company line (only shown if company is provided)
-    const companyLine = company && company.trim() ?
-        `<div style="color: ${secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${secondaryFont};">${company}</div>` : '';
+    const companyLine = personal.company && personal.company.trim() ?
+        `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>` : '';
 
     return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important;">
     <tr>
         <td style="padding: 0; vertical-align: middle; width: 90px;">
-            <img src="${logoUrl}" alt="Logo" style="display: block; width: 80px; height: auto; border: 0; border-radius: 4px;" width="80">
+            <img src="${design.logoUrl}" alt="Logo" style="display: block; width: 80px; height: auto; border: 0; border-radius: 4px;" width="80">
         </td>
         <td style="padding: 0 0 0 20px; vertical-align: middle;">
             <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                 <tr>
                     <td style="padding: 0;">
-                        <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
-                        <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+                        <div style="color: ${design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.primaryFont};">${personal.name}</div>
+                        <div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${design.secondaryFont};">${personal.title}</div>
                         ${companyLine}
                         <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
                         ${contactInfo}
@@ -438,19 +555,20 @@ function generateClassicSignature(name, title, company, address, phone, email, w
 }
 
 // Modern Layout - Logo top, content below
-function generateModernSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
-    const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+function generateModernSignature(config) {
+    const contactInfo = generateContactInfo(config);
+    const { personal, design } = config;
 
     // Company line (only shown if company is provided)
-    const companyLine = company && company.trim() ?
-        `<div style="color: ${secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${secondaryFont};">${company}</div>` : '';
+    const companyLine = personal.company && personal.company.trim() ?
+        `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>` : '';
 
     return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important;">
     <tr>
         <td style="padding: 0; text-align: left;">
-            <img src="${logoUrl}" alt="Logo" style="display: block; width: 120px; height: auto; border: 0; border-radius: 6px; margin: 0 0 15px 0;" width="120">
-            <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
-            <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+            <img src="${design.logoUrl}" alt="Logo" style="display: block; width: 120px; height: auto; border: 0; border-radius: 6px; margin: 0 0 15px 0;" width="120">
+            <div style="color: ${design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.primaryFont};">${personal.name}</div>
+            <div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${design.secondaryFont};">${personal.title}</div>
             ${companyLine}
             <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
             ${contactInfo}
@@ -459,46 +577,81 @@ function generateModernSignature(name, title, company, address, phone, email, we
 </table>`;
 }
 
+// Custom Layout - User-defined template
+function generateCustomSignature(config) {
+    const contactInfo = generateContactInfo(config);
+    const { personal, design, customLayout } = config;
+
+    // Replace placeholders in custom template
+    let customHtml = customLayout.template;
+
+    // Personal information placeholders
+    customHtml = customHtml.replace(/{{name}}/g, personal.name);
+    customHtml = customHtml.replace(/{{title}}/g, personal.title);
+    customHtml = customHtml.replace(/{{company}}/g, personal.company);
+    customHtml = customHtml.replace(/{{address}}/g, personal.address.replace(/\n/g, '<br>'));
+    customHtml = customHtml.replace(/{{phone}}/g, personal.phone);
+    customHtml = customHtml.replace(/{{email}}/g, personal.email);
+    customHtml = customHtml.replace(/{{website}}/g, personal.website);
+
+    // Design placeholders
+    customHtml = customHtml.replace(/{{logoUrl}}/g, design.logoUrl);
+    customHtml = customHtml.replace(/{{primaryColor}}/g, design.primaryColor);
+    customHtml = customHtml.replace(/{{secondaryColor}}/g, design.secondaryColor);
+    customHtml = customHtml.replace(/{{primaryFont}}/g, design.primaryFont);
+    customHtml = customHtml.replace(/{{secondaryFont}}/g, design.secondaryFont);
+
+    // Contact info block
+    customHtml = customHtml.replace(/{{contactInfo}}/g, contactInfo);
+
+    // Company line (conditional)
+    const companyLine = personal.company && personal.company.trim() ?
+        `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>` : '';
+    customHtml = customHtml.replace(/{{companyLine}}/g, companyLine);
+
+    return customHtml;
+}
+
 // Minimal Layout - Clean with accent border
-function generateMinimalSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
-    const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+function generateMinimalSignature(config) {
+    const contactInfo = generateContactInfo(config);
 
     // Company line (only shown if company is provided)
-    const companyLine = company && company.trim() ?
-        `<div style="color: ${secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${secondaryFont};">${company}</div>` : '';
+    const companyLine = config.personal.company && config.personal.company.trim() ?
+        `<div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.secondaryFont};">${config.personal.company}</div>` : '';
 
-    return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border-left: 4px solid ${primaryColor};">
+    return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border-left: 4px solid ${config.design.primaryColor};">
     <tr>
         <td style="padding: 0 0 0 20px;">
-            <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
-            <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+            <div style="color: ${config.design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.primaryFont};">${config.personal.name}</div>
+            <div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${config.design.secondaryFont};">${config.personal.title}</div>
             ${companyLine}
             ${contactInfo}
-            <img src="${logoUrl}" alt="Logo" style="display: block; width: 60px; height: 60px; border: 0; border-radius: 50%; margin: 10px 0 0 0; object-fit: cover;" width="60" height="60">
+            <img src="${config.design.logoUrl}" alt="Logo" style="display: block; width: 60px; height: 60px; border: 0; border-radius: 50%; margin: 10px 0 0 0; object-fit: cover;" width="60" height="60">
         </td>
     </tr>
 </table>`;
 }
 
 // Professional Card Layout
-function generateCardSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
-    const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+function generateCardSignature(config) {
+    const contactInfo = generateContactInfo(config);
 
     // Company line (only shown if company is provided)
-    const companyLine = company && company.trim() ?
-        `<div style="color: ${secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${secondaryFont};">${company}</div>` : '';
+    const companyLine = config.personal.company && config.personal.company.trim() ?
+        `<div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.secondaryFont};">${config.personal.company}</div>` : '';
 
     return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fafafa; padding: 20px; max-width: 500px; margin: 15px;">
     <tr>
         <td style="padding: 0; vertical-align: top; width: 90px;">
-            <img src="${logoUrl}" alt="Logo" style="display: block; width: 70px; height: auto; border: 0; border-radius: 8px;" width="70">
+            <img src="${config.design.logoUrl}" alt="Logo" style="display: block; width: 70px; height: auto; border: 0; border-radius: 8px;" width="70">
         </td>
         <td style="padding: 0 0 0 20px; vertical-align: top;">
             <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                 <tr>
                     <td style="padding: 0;">
-                        <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
-                        <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+                        <div style="color: ${config.design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.primaryFont};">${config.personal.name}</div>
+                        <div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${config.design.secondaryFont};">${config.personal.title}</div>
                         ${companyLine}
                         <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
                         ${contactInfo}
@@ -685,6 +838,7 @@ function loadSettings() {
 
         if (settings.layout) {
             currentLayout = settings.layout;
+            signatureConfig.layout = settings.layout;
             layoutOptions.forEach(option => {
                 option.classList.toggle('active', option.dataset.layout === currentLayout);
             });
@@ -764,6 +918,77 @@ function showTab(tabName) {
     }
 }
 
+// Custom Layout Functions
+function toggleCustomLayoutSection() {
+    const isCustomLayout = currentLayout === 'custom';
+    customLayoutSection.style.display = isCustomLayout ? 'block' : 'none';
+
+    if (isCustomLayout) {
+        signatureConfig.customLayout.enabled = true;
+        if (customTemplateInput.value) {
+            signatureConfig.customLayout.template = customTemplateInput.value;
+        }
+    } else {
+        signatureConfig.customLayout.enabled = false;
+    }
+}
+
+// Load template examples
+function loadTemplateExample(type) {
+    let template = '';
+
+    switch (type) {
+        case 'simple':
+            template = `<div style="font-family: {{primaryFont}}; color: {{primaryColor}}; padding: 10px;">
+    <h2 style="margin: 0; font-size: 18px;">{{name}}</h2>
+    <p style="margin: 5px 0; color: {{secondaryColor}};">{{title}}</p>
+    {{companyLine}}
+    <div style="margin-top: 10px;">
+        {{contactInfo}}
+    </div>
+</div>`;
+            break;
+
+        case 'corporate':
+            template = `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; font-family: {{secondaryFont}};">
+    <tr>
+        <td style="padding: 0; vertical-align: top; border-right: 3px solid {{primaryColor}}; padding-right: 15px;">
+            <img src="{{logoUrl}}" alt="Logo" style="width: 80px; height: auto; display: block;">
+        </td>
+        <td style="padding: 0 0 0 15px; vertical-align: top;">
+            <div style="color: {{primaryColor}}; font-size: 20px; font-weight: bold; margin-bottom: 5px;">{{name}}</div>
+            <div style="color: {{secondaryColor}}; font-size: 14px; margin-bottom: 3px;">{{title}}</div>
+            {{companyLine}}
+            <div style="margin-top: 10px; border-top: 1px solid #ddd; padding-top: 8px;">
+                {{contactInfo}}
+            </div>
+        </td>
+    </tr>
+</table>`;
+            break;
+
+        case 'creative':
+            template = `<div style="background: linear-gradient(135deg, {{primaryColor}}22 0%, {{secondaryColor}}22 100%); padding: 20px; border-radius: 10px; font-family: {{primaryFont}};">
+    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+        <img src="{{logoUrl}}" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; margin-right: 15px;">
+        <div>
+            <h3 style="margin: 0; color: {{primaryColor}}; font-size: 18px;">{{name}}</h3>
+            <p style="margin: 2px 0; color: {{secondaryColor}}; font-size: 14px;">{{title}}</p>
+            {{companyLine}}
+        </div>
+    </div>
+    <div style="background: white; padding: 10px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        {{contactInfo}}
+    </div>
+</div>`;
+            break;
+    }
+
+    customTemplateInput.value = template;
+    signatureConfig.customLayout.template = template;
+    updatePreview();
+}
+
 // Global functions for HTML onclick handlers
 window.showTab = showTab;
 window.togglePrefixes = togglePrefixes;
@@ -772,3 +997,4 @@ window.resetForm = resetForm;
 window.copySignature = copySignature;
 window.switchLanguage = switchLanguage;
 window.toggleTheme = toggleTheme;
+window.loadTemplateExample = loadTemplateExample;

@@ -107,6 +107,56 @@ A professional email signature generator with live preview, internationalization
 - **Features**: Defined boundaries, professional card appearance, structured layout
 - **Best For**: Sales representatives, business development, formal corporate communication
 
+### 5. **Custom Layout** 🛠️ (NEW!)
+
+- **Structure**: User-defined HTML templates with dynamic placeholders
+- **Use Case**: Brand-specific designs, unique layouts, advanced customization
+- **Features**: Complete creative control, template examples, placeholder system
+- **Best For**: Companies with specific brand requirements, advanced users, unique designs
+
+#### **Custom Template System**
+
+Create fully customized signature layouts using HTML templates with dynamic placeholders:
+
+**Available Placeholders:**
+
+- `{{name}}` - Person's name
+- `{{title}}` - Job title  
+- `{{company}}` - Company name (conditional display)
+- `{{address}}` - Address with automatic line breaks
+- `{{phone}}`, `{{email}}`, `{{website}}` - Contact information
+- `{{logoUrl}}` - Logo image URL
+- `{{primaryColor}}`, `{{secondaryColor}}` - Design colors
+- `{{primaryFont}}`, `{{secondaryFont}}` - Font families
+- `{{contactInfo}}` - Pre-formatted contact information block
+- `{{companyLine}}` - Conditional company line (only if company field filled)
+
+**Template Examples Included:**
+
+- **Simple Template**: Clean, minimal design with placeholders
+- **Corporate Template**: Professional table-based layout with borders
+- **Creative Template**: Modern gradient design with flexbox styling
+
+**Example Custom Template:**
+
+```html
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; font-family: {{secondaryFont}};">
+    <tr>
+        <td style="padding: 0; vertical-align: top; border-right: 3px solid {{primaryColor}}; padding-right: 15px;">
+            <img src="{{logoUrl}}" alt="Logo" style="width: 80px; height: auto; display: block;">
+        </td>
+        <td style="padding: 0 0 0 15px; vertical-align: top;">
+            <div style="color: {{primaryColor}}; font-size: 20px; font-weight: bold;">{{name}}</div>
+            <div style="color: {{secondaryColor}}; font-size: 14px;">{{title}}</div>
+            {{companyLine}}
+            <div style="margin-top: 10px; border-top: 1px solid #ddd; padding-top: 8px;">
+                {{contactInfo}}
+            </div>
+        </td>
+    </tr>
+</table>
+```
+
 ## 💻 **Technical Implementation**
 
 ### **File Structure**
@@ -279,7 +329,14 @@ case 'newlayout':
 
 ## 📈 **Version History**
 
-- **v1.5.0 (Current)**: Enhanced prefix system with emoji support and visual layout improvements
+- **v1.6.0 (Current)**: Major code architecture improvements and custom layout system
+  - **Refactored codebase**: Replaced parameter-heavy functions with clean configuration objects
+  - **Custom Layout System**: User-defined HTML templates with dynamic placeholders
+  - **Template Examples**: Built-in simple, corporate, and creative template examples  
+  - **Placeholder System**: Comprehensive placeholder support for all signature elements
+  - **Improved Maintainability**: Object-oriented configuration management for easier development
+  - **Enhanced Code Quality**: Cleaner function signatures and better separation of concerns
+- **v1.5.0**: Enhanced prefix system with emoji support and visual layout improvements
   - Added emoji prefixes for all contact fields (📞 📧 ✉️ 🌐 🔗)
   - Extended prefix options with lowercase variants (t:, p:, e:, w:, m:)
   - Added visual emoji icons to layout chooser buttons (🏛️ 🎨 ✨ 📋)
