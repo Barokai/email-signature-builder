@@ -24,6 +24,8 @@ const translations = {
         website_placeholder: "https://www.example.com",
         prefixes_title: "Show prefixes in signature",
         prefixes_help: "When disabled, prefixes (Tel:, Email:, Web:) are hidden in signature, but input fields remain active.",
+        logo_enabled_title: "Show logo in signature",
+        logo_enabled_help: "When disabled, the logo is hidden from the signature output.",
         phone_prefix_label: "Phone Prefix",
         email_prefix_label: "Email Prefix",
         website_prefix_label: "Website Prefix",
@@ -106,6 +108,8 @@ const translations = {
         website_placeholder: "https://www.example.com",
         prefixes_title: "Präfixe in Signatur anzeigen",
         prefixes_help: "Wenn deaktiviert, werden die Präfixe (Tel:, E-Mail:, Web:) in der Signatur ausgeblendet, aber die Eingabefelder bleiben aktiv.",
+        logo_enabled_title: "Logo in Signatur anzeigen",
+        logo_enabled_help: "Wenn deaktiviert, wird das Logo in der Signatur ausgeblendet.",
         phone_prefix_label: "Telefon Präfix",
         email_prefix_label: "E-Mail Präfix",
         website_prefix_label: "Website Präfix",
@@ -182,6 +186,7 @@ class SignatureConfig {
         };
         this.design = {
             logoUrl: '',
+            logoEnabled: true,
             primaryColor: '#3498db',
             secondaryColor: '#7f8c8d',
             primaryFont: 'Arial, sans-serif',
@@ -213,6 +218,7 @@ class SignatureConfig {
         this.personal.website = websiteInput.value || t.website_placeholder;
 
         this.design.logoUrl = logoInput.value || logoInput.placeholder;
+        this.design.logoEnabled = logoEnabledInput ? logoEnabledInput.checked : true;
         this.design.primaryColor = primaryColorInput.value;
         this.design.secondaryColor = secondaryColorInput.value;
         this.design.primaryFont = primaryFontInput.value;
@@ -235,19 +241,30 @@ let signatureConfig = new SignatureConfig();
 
 // Input elements - will be initialized after DOM loads
 let nameInput, titleInput, companyInput, addressInput, phoneInput, emailInput, websiteInput;
-let logoInput, primaryColorInput, secondaryColorInput, primaryFontInput, secondaryFontInput;
+let logoInput, logoEnabledInput, primaryColorInput, secondaryColorInput, primaryFontInput, secondaryFontInput;
 let previewContainer, usePrefixesInput, phonePrefixInput, emailPrefixInput, websitePrefixInput;
 let layoutOptions, customTemplateInput, customLayoutSection;
 
 // Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     initializeElements();
     initializeLanguage();
     initializeTheme();
     loadSettings();
 
+    // Initialize logo placeholder with current primary color
+    updateLogoPlaceholder();
+
+    // Set initial logo value if empty
+    if (!logoInput.value) {
+        logoInput.value = logoInput.placeholder;
+    }
+
     // Ensure signatureConfig layout is synced with currentLayout
     signatureConfig.layout = currentLayout;
+
+    // Force update signature config with current input values (including logoEnabled)
+    signatureConfig.updateFromInputs();
 
     togglePrefixes(); // Initialize prefix state
     updateColorPreviews(); // Initialize color previews
@@ -265,6 +282,7 @@ function initializeElements() {
     emailInput = document.getElementById('email');
     websiteInput = document.getElementById('website');
     logoInput = document.getElementById('logoUrl');
+    logoEnabledInput = document.getElementById('logoEnabled');
     primaryColorInput = document.getElementById('primaryColor');
     secondaryColorInput = document.getElementById('secondaryColor');
     primaryFontInput = document.getElementById('primaryFont');
@@ -369,6 +387,7 @@ function bindEvents() {
     logoInput.addEventListener('input', updatePreview);
     primaryColorInput.addEventListener('change', updatePreview);
     primaryColorInput.addEventListener('change', updateColorPreviews);
+    primaryColorInput.addEventListener('change', updateLogoPlaceholder);
     secondaryColorInput.addEventListener('change', updatePreview);
     secondaryColorInput.addEventListener('change', updateColorPreviews);
     primaryFontInput.addEventListener('change', updatePreview);
@@ -376,13 +395,14 @@ function bindEvents() {
 
     // Prefix controls
     usePrefixesInput.addEventListener('change', updatePreview);
+    logoEnabledInput.addEventListener('change', updatePreview);
     phonePrefixInput.addEventListener('change', updatePreview);
     emailPrefixInput.addEventListener('change', updatePreview);
     websitePrefixInput.addEventListener('change', updatePreview);
 
     // Layout selection
     layoutOptions.forEach(option => {
-        option.addEventListener('click', function() {
+        option.addEventListener('click', function () {
             layoutOptions.forEach(opt => opt.classList.remove('active'));
             this.classList.add('active');
             currentLayout = this.dataset.layout;
@@ -395,7 +415,7 @@ function bindEvents() {
 
     // Custom template input
     if (customTemplateInput) {
-        customTemplateInput.addEventListener('input', function() {
+        customTemplateInput.addEventListener('input', function () {
             signatureConfig.customLayout.template = this.value;
             updatePreview();
             autoSaveSettings();
@@ -416,6 +436,7 @@ function bindEvents() {
     primaryFontInput.addEventListener('change', autoSaveSettings);
     secondaryFontInput.addEventListener('change', autoSaveSettings);
     usePrefixesInput.addEventListener('change', autoSaveSettings);
+    logoEnabledInput.addEventListener('change', autoSaveSettings);
     phonePrefixInput.addEventListener('change', autoSaveSettings);
     emailPrefixInput.addEventListener('change', autoSaveSettings);
     websitePrefixInput.addEventListener('change', autoSaveSettings);
@@ -532,12 +553,18 @@ function generateClassicSignature(config) {
     const companyLine = personal.company && personal.company.trim() ?
         `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>` : '';
 
+    // Logo cell (only shown if logo is enabled)
+    const logoCell = design.logoEnabled ?
+        `<td style="padding: 0; vertical-align: middle; width: 90px;">
+            <img src="${design.logoUrl}" alt="Logo" style="display: block; width: 80px; height: auto; border: 0; border-radius: 4px;" width="80">
+        </td>` : '';
+
+    const textPadding = design.logoEnabled ? 'padding: 0 0 0 20px;' : 'padding: 0;';
+
     return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important;">
     <tr>
-        <td style="padding: 0; vertical-align: middle; width: 90px;">
-            <img src="${design.logoUrl}" alt="Logo" style="display: block; width: 80px; height: auto; border: 0; border-radius: 4px;" width="80">
-        </td>
-        <td style="padding: 0 0 0 20px; vertical-align: middle;">
+        ${logoCell}
+        <td style="${textPadding} vertical-align: middle;">
             <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                 <tr>
                     <td style="padding: 0;">
@@ -563,10 +590,14 @@ function generateModernSignature(config) {
     const companyLine = personal.company && personal.company.trim() ?
         `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>` : '';
 
+    // Logo section (only shown if logo is enabled)
+    const logoSection = design.logoEnabled ?
+        `<img src="${design.logoUrl}" alt="Logo" style="display: block; width: 120px; height: auto; border: 0; border-radius: 6px; margin: 0 0 15px 0;" width="120">` : '';
+
     return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important;">
     <tr>
         <td style="padding: 0; text-align: left;">
-            <img src="${design.logoUrl}" alt="Logo" style="display: block; width: 120px; height: auto; border: 0; border-radius: 6px; margin: 0 0 15px 0;" width="120">
+            ${logoSection}
             <div style="color: ${design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.primaryFont};">${personal.name}</div>
             <div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${design.secondaryFont};">${personal.title}</div>
             ${companyLine}
@@ -620,6 +651,10 @@ function generateMinimalSignature(config) {
     const companyLine = config.personal.company && config.personal.company.trim() ?
         `<div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.secondaryFont};">${config.personal.company}</div>` : '';
 
+    // Logo section (only shown if logo is enabled)
+    const logoSection = config.design.logoEnabled ?
+        `<img src="${config.design.logoUrl}" alt="Logo" style="display: block; width: 60px; height: 60px; border: 0; border-radius: 50%; margin: 10px 0 0 0; object-fit: cover;" width="60" height="60">` : '';
+
     return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border-left: 4px solid ${config.design.primaryColor};">
     <tr>
         <td style="padding: 0 0 0 20px;">
@@ -627,7 +662,7 @@ function generateMinimalSignature(config) {
             <div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${config.design.secondaryFont};">${config.personal.title}</div>
             ${companyLine}
             ${contactInfo}
-            <img src="${config.design.logoUrl}" alt="Logo" style="display: block; width: 60px; height: 60px; border: 0; border-radius: 50%; margin: 10px 0 0 0; object-fit: cover;" width="60" height="60">
+            ${logoSection}
         </td>
     </tr>
 </table>`;
@@ -641,12 +676,19 @@ function generateCardSignature(config) {
     const companyLine = config.personal.company && config.personal.company.trim() ?
         `<div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.secondaryFont};">${config.personal.company}</div>` : '';
 
+    // Logo section (only shown if logo is enabled)
+    const logoColumn = config.design.logoEnabled ?
+        `<td style="padding: 0; vertical-align: top; width: 90px;">
+            <img src="${config.design.logoUrl}" alt="Logo" style="display: block; width: 70px; height: auto; border: 0; border-radius: 8px;" width="70">
+        </td>` : '';
+
+    // Adjust content column padding based on logo visibility
+    const contentPadding = config.design.logoEnabled ? '0 0 0 20px' : '0';
+
     return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fafafa; padding: 20px; max-width: 500px; margin: 15px;">
     <tr>
-        <td style="padding: 0; vertical-align: top; width: 90px;">
-            <img src="${config.design.logoUrl}" alt="Logo" style="display: block; width: 70px; height: auto; border: 0; border-radius: 8px;" width="70">
-        </td>
-        <td style="padding: 0 0 0 20px; vertical-align: top;">
+        ${logoColumn}
+        <td style="padding: ${contentPadding}; vertical-align: top;">
             <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                 <tr>
                     <td style="padding: 0;">
@@ -747,6 +789,7 @@ function saveSettings() {
         secondaryFont: secondaryFontInput.value,
         layout: currentLayout,
         usePrefixes: usePrefixesInput.checked,
+        logoEnabled: logoEnabledInput.checked,
         phonePrefix: phonePrefixInput.value,
         emailPrefix: emailPrefixInput.value,
         websitePrefix: websitePrefixInput.value,
@@ -810,9 +853,13 @@ function loadSettings() {
         phoneInput.value = settings.phone || '';
         emailInput.value = settings.email || '';
         websiteInput.value = settings.website || '';
-        logoInput.value = settings.logoUrl || 'https://placehold.co/120x60/3498db/ffffff?text=LOGO';
         primaryColorInput.value = settings.primaryColor || '#3498db';
         secondaryColorInput.value = settings.secondaryColor || '#7f8c8d';
+
+        // Set logo after primary color to ensure dynamic placeholder
+        const defaultLogoUrl = generatePlaceholderLogoUrl(primaryColorInput.value);
+        logoInput.value = settings.logoUrl || defaultLogoUrl;
+        logoInput.placeholder = defaultLogoUrl;
 
         // Load font settings
         if (settings.primaryFont) {
@@ -826,6 +873,8 @@ function loadSettings() {
         if (settings.usePrefixes !== undefined) {
             usePrefixesInput.checked = settings.usePrefixes;
         }
+        // Default logoEnabled to true if not set (for existing users)
+        logoEnabledInput.checked = settings.logoEnabled !== undefined ? settings.logoEnabled : true;
         if (settings.phonePrefix) {
             phonePrefixInput.value = settings.phonePrefix;
         }
@@ -870,9 +919,13 @@ function resetForm() {
         phoneInput.value = '';
         emailInput.value = '';
         websiteInput.value = '';
-        logoInput.value = 'https://placehold.co/120x60/3498db/ffffff?text=LOGO';
         primaryColorInput.value = '#3498db';
         secondaryColorInput.value = '#7f8c8d';
+
+        // Set logo after primary color to ensure dynamic placeholder
+        const defaultLogoUrl = generatePlaceholderLogoUrl(primaryColorInput.value);
+        logoInput.value = defaultLogoUrl;
+        logoInput.placeholder = defaultLogoUrl;
         primaryFontInput.value = 'Arial, sans-serif';
         secondaryFontInput.value = 'Arial, sans-serif';
 
@@ -987,6 +1040,27 @@ function loadTemplateExample(type) {
     customTemplateInput.value = template;
     signatureConfig.customLayout.template = template;
     updatePreview();
+}
+
+// Generate dynamic placeholder logo URL based on primary color
+function generatePlaceholderLogoUrl(primaryColor = '#3498db') {
+    // Remove the # from the color if present
+    const cleanColor = primaryColor.replace('#', '');
+    return `https://placehold.co/120x60/${cleanColor}/ffffff?text=LOGO`;
+}
+
+// Update logo placeholder when primary color changes
+function updateLogoPlaceholder() {
+    const currentColor = primaryColorInput.value;
+    const newPlaceholder = generatePlaceholderLogoUrl(currentColor);
+    logoInput.placeholder = newPlaceholder;
+
+    // If the current value is a placeholder URL, update it too
+    if (logoInput.value.includes('placehold.co') || logoInput.value === '') {
+        logoInput.value = newPlaceholder;
+        signatureConfig.design.logoUrl = newPlaceholder;
+        updatePreview();
+    }
 }
 
 // Global functions for HTML onclick handlers

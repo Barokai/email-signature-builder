@@ -121,9 +121,14 @@
             <section class="section">
                 <h3 data-i18n="logo_settings">Logo Settings</h3>
 
+            <div class="checkbox-group">
+                <input type="checkbox" id="logoEnabled" checked>
+                <label for="logoEnabled" data-i18n="logo_enabled_title">Show logo in signature</label>
+            </div>
+            <div class="input-help" data-i18n="logo_enabled_help">When disabled, the logo is hidden from the signature output.</div>
                 <div class="form-group">
                     <label for="logoUrl" data-i18n="logo_url">Logo URL</label>
-                    <input type="url" id="logoUrl" value="https://placehold.co/120x60/3498db/ffffff?text=LOGO">
+                    <input type="url" id="logoUrl" placeholder="https://placehold.co/120x60/3498db/ffffff?text=LOGO">
                     <div class="input-help" data-i18n="logo_help">Absolute URL to logo image. Recommended size: 120x60px</div>
                 </div>
             </section>
