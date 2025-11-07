@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Signature Builder - Professional Email Signatures</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Controls Panel */
+        .controls-panel {
+            width: 350px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+        }
+
+        .controls-panel h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .color-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .color-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-input-group input[type="color"] {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .color-input-group label {
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+
+        .font-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .font-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .font-input-group label {
+            font-size: 12px;
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+
+        .font-input-group select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .contact-field {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .contact-field .prefix-select {
+            flex: 0 0 auto;
+            width: 50px;
+            max-width: 50px;
+        }
+
+        .contact-field .contact-input {
+            flex: 1;
+            min-width: 0; /* Allow input to shrink below its natural width */
+            max-width: 100%;
+        }
+
+        .contact-field select {
+            padding: 6px 2px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 11px;
+            background: white;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .contact-field select:disabled {
+            background: #f5f5f5;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .layout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+
+        .layout-option {
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 13px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            min-height: 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.3;
+        }
+
+        .layout-option:hover {
+            border-color: #3498db;
+            background: #f8fbff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
+        }
+
+        .layout-option.active {
+            border-color: #3498db;
+            background: #e3f2fd;
+            color: #1976d2;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+        }
+
+        .action-buttons {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        /* Preview Panel */
+        .preview-panel {
+            flex: 1;
+            margin-left: 350px;
+            padding: 40px;
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            flex: 1;
+        }
+
+        .preview-section,
+        .code-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+
+        .preview-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .preview-header h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .preview-container {
+            background: white;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            flex: 1;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .code-container {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            flex: 1;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-display {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .preview-container.copying {
+            border-color: #27ae60;
+            background: #f8fff8;
+        }
+
+        /* Signature Layouts */
+        .signature {
+            font-family: Arial, sans-serif;
+            line-height: 1.4;
+        }
+
+        /* Layout 1: Classic Left Logo */
+        .layout-classic {
+            display: table;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .layout-classic .logo-cell {
+            display: table-cell;
+            vertical-align: middle;
+            padding-right: 20px;
+        }
+
+        .layout-classic .content-cell {
+            display: table-cell;
+            vertical-align: middle;
+        }
+
+        .layout-classic .logo {
+            width: 80px;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        /* Layout 2: Modern Top Logo */
+        .layout-modern {
+            text-align: left;
+        }
+
+        .layout-modern .logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+
+        /* Layout 3: Minimal */
+        .layout-minimal {
+            border-left: 4px solid var(--primary-color, #3498db);
+            padding-left: 20px;
+        }
+
+        .layout-minimal .logo {
+            width: 60px;
+            height: auto;
+            margin-top: 10px;
+            border-radius: 50%;
+        }
+
+        /* Layout 4: Professional Card */
+        .layout-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fafafa;
+            display: table;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .layout-card .logo-cell {
+            display: table-cell;
+            vertical-align: top;
+            padding-right: 20px;
+        }
+
+        .layout-card .content-cell {
+            display: table-cell;
+            vertical-align: top;
+        }
+
+        .layout-card .logo {
+            width: 70px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Common signature elements */
+        .sig-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color, #2c3e50);
+            margin-bottom: 5px;
+        }
+
+        .sig-title {
+            font-size: 14px;
+            color: var(--secondary-color, #7f8c8d);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .sig-address {
+            font-size: 13px;
+            color: #666;
+            white-space: pre-line;
+        }
+
+        .separator {
+            border-top: 1px solid #e0e0e0;
+            margin: 15px 0 10px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .preview-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .controls-panel {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .preview-panel {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .preview-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Copy success animation */
+        @keyframes copySuccess {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .copy-success {
+            animation: copySuccess 0.3s ease;
+        }
+
+        /* Help text */
+        .help-text {
+            font-size: 11px;
+            color: #7f8c8d;
+            margin-top: 3px;
+            font-style: italic;
+        }
+
+        .section-divider {
+            border-top: 1px solid #e0e0e0;
+            margin: 15px 0 12px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+            <h1>📧 Signature Builder</h1>
+
+            <!-- Personal Information -->
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Max Mustermann" value="">
+            </div>
+
+            <div class="form-group">
+                <label for="title">Titel/Position</label>
+                <input type="text" id="title" placeholder="Senior Developer" value="">
+            </div>
+
+            <div class="form-group">
+                <label for="address">Adresse</label>
+                <textarea id="address" placeholder="Musterstraße 123&#10;1234 Wien"></textarea>
+                <div class="help-text">Firmenadresse, mehrzeilige Eingabe möglich.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Telefon</label>
+                <div class="contact-field">
+                    <select id="phonePrefix" class="prefix-select">
+                        <option value="Tel:">Tel:</option>
+                        <option value="Telefon:">Telefon:</option>
+                        <option value="Phone:">Phone:</option>
+                        <option value="M:">M:</option>
+                        <option value="Mobil:">Mobil:</option>
+                        <option value="Mobile:">Mobile:</option>
+                        <option value="T:">T:</option>
+                    </select>
+                    <input type="tel" id="phone" class="contact-input" placeholder="+43 123 456 789" value="">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-Mail</label>
+                <div class="contact-field">
+                    <select id="emailPrefix" class="prefix-select">
+                        <option value="E-Mail:">E-Mail:</option>
+                        <option value="Email:">Email:</option>
+                        <option value="Mail:">Mail:</option>
+                        <option value="E:">E:</option>
+                        <option value="M:">M:</option>
+                    </select>
+                    <input type="email" id="email" class="contact-input" placeholder="max@example.com" value="">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="website">Website</label>
+                <div class="contact-field">
+                    <select id="websitePrefix" class="prefix-select">
+                        <option value="Web:">Web:</option>
+                        <option value="Website:">Website:</option>
+                        <option value="URL:">URL:</option>
+                        <option value="Link:">Link:</option>
+                        <option value="www:">www:</option>
+                    </select>
+                    <input type="url" id="website" class="contact-input" placeholder="https://www.example.com" value="">
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Contact Prefixes Toggle -->
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="usePrefixes" checked onchange="togglePrefixes()">
+                    Präfixe in Signatur anzeigen
+                </label>
+                <div class="help-text">Wenn deaktiviert, werden die Präfixe (Tel:, E-Mail:, Web:) in der Signatur ausgeblendet, aber die Eingabefelder bleiben aktiv.</div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Logo Settings -->
+            <div class="form-group">
+                <label for="logoUrl">Logo URL</label>
+                <input type="url" id="logoUrl" placeholder="https://placehold.co/120x60/3498db/ffffff?text=LOGO" value="https://placehold.co/120x60/3498db/ffffff?text=LOGO">
+                <div class="help-text">Absolute URL zum Logo-Bild. Empfohlene Größe: 120x60px</div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Color Settings -->
+            <div class="form-group">
+                <label>Farbschema</label>
+                <div class="color-group">
+                    <div class="color-input-group">
+                        <input type="color" id="primaryColor" value="#3498db">
+                        <label for="primaryColor">Primärfarbe</label>
+                    </div>
+                    <div class="color-input-group">
+                        <input type="color" id="secondaryColor" value="#7f8c8d">
+                        <label for="secondaryColor">Sekundärfarbe</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Font Settings -->
+            <div class="form-group">
+                <label>Schriftarten</label>
+                <div class="font-group">
+                    <div class="font-input-group">
+                        <label for="primaryFont">Haupttext (Name)</label>
+                        <select id="primaryFont">
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                            <option value="Georgia, serif">Georgia</option>
+                            <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+                            <option value="Verdana, sans-serif">Verdana</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                            <option value="Helvetica, Arial, sans-serif">Helvetica</option>
+                            <option value="'Lucida Sans', sans-serif">Lucida Sans</option>
+                            <option value="Tahoma, sans-serif">Tahoma</option>
+                            <option value="'Palatino Linotype', serif">Palatino</option>
+                        </select>
+                    </div>
+                    <div class="font-input-group">
+                        <label for="secondaryFont">Nebentext (Titel/Kontakt)</label>
+                        <select id="secondaryFont">
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                            <option value="Georgia, serif">Georgia</option>
+                            <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+                            <option value="Verdana, sans-serif">Verdana</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                            <option value="Helvetica, Arial, sans-serif">Helvetica</option>
+                            <option value="'Lucida Sans', sans-serif">Lucida Sans</option>
+                            <option value="Tahoma, sans-serif">Tahoma</option>
+                            <option value="'Palatino Linotype', serif">Palatino</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-success" onclick="saveSettings()">
+                    💾 Einstellungen speichern
+                </button>
+                <button class="btn btn-secondary" onclick="resetForm()">
+                    🔄 Zurücksetzen
+                </button>
+            </div>
+        </div>
+
+        <!-- Preview Panel -->
+        <div class="preview-panel">
+            <div class="preview-header">
+                <h2>Live Vorschau & HTML Code</h2>
+                <p>So wird Ihre E-Mail-Signatur aussehen und der HTML-Code dazu:</p>
+            </div>
+
+            <!-- Layout Selection -->
+            <div class="preview-section">
+                <h3 class="section-title">🎨 Layout auswählen</h3>
+                <div class="layout-grid">
+                    <div class="layout-option active" data-layout="classic">
+                        🖼️<br>Classic<br><small>Logo links</small>
+                    </div>
+                    <div class="layout-option" data-layout="modern">
+                        🎨<br>Modern<br><small>Logo oben</small>
+                    </div>
+                    <div class="layout-option" data-layout="minimal">
+                        ✨<br>Minimal<br><small>Sauberer Look</small>
+                    </div>
+                    <div class="layout-option" data-layout="card">
+                        📋<br>Professional<br><small>Card-Style</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-content">
+                <!-- Visual Preview -->
+                <div class="preview-section">
+                    <h3 class="section-title">📧 Visuelle Vorschau</h3>
+                    <div class="preview-container" id="previewContainer">
+                        <div class="signature" id="signaturePreview">
+                            <!-- Signature will be generated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HTML Code -->
+                <div class="code-section">
+                    <h3 class="section-title">🔧 HTML Code</h3>
+                    <div class="code-container">
+                        <div class="code-display" id="htmlCodeDisplay">
+                            <!-- HTML code will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copy Button below both sections -->
+            <div style="text-align: center; margin: 20px 0;">
+                <button class="btn btn-primary" onclick="copySignature()" style="padding: 12px 30px; font-size: 16px;">
+                    📋 Signatur kopieren
+                </button>
+            </div>
+
+            <div class="help-text" style="text-align: center; margin-top: 20px;">
+                💡 <strong>Tipp:</strong> Verwenden Sie "Signatur kopieren" um die Signatur in Ihr E-Mail-Programm einzufügen.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Current settings
+        let currentLayout = 'classic';
+        
+        // Input elements
+        const nameInput = document.getElementById('name');
+        const titleInput = document.getElementById('title');
+        const addressInput = document.getElementById('address');
+        const phoneInput = document.getElementById('phone');
+        const emailInput = document.getElementById('email');
+        const websiteInput = document.getElementById('website');
+        const logoInput = document.getElementById('logoUrl');
+        const primaryColorInput = document.getElementById('primaryColor');
+        const secondaryColorInput = document.getElementById('secondaryColor');
+        const primaryFontInput = document.getElementById('primaryFont');
+        const secondaryFontInput = document.getElementById('secondaryFont');
+        const previewContainer = document.getElementById('signaturePreview');
+        
+        // Prefix controls
+        const usePrefixesInput = document.getElementById('usePrefixes');
+        const phonePrefixInput = document.getElementById('phonePrefix');
+        const emailPrefixInput = document.getElementById('emailPrefix');
+        const websitePrefixInput = document.getElementById('websitePrefix');
+
+        // Layout options
+        const layoutOptions = document.querySelectorAll('.layout-option');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSettings();
+            togglePrefixes(); // Initialize prefix state
+            updatePreview();
+            bindEvents();
+        });
+
+        // Bind events
+        function bindEvents() {
+            // Input change events
+            nameInput.addEventListener('input', updatePreview);
+            titleInput.addEventListener('input', updatePreview);
+            addressInput.addEventListener('input', updatePreview);
+            phoneInput.addEventListener('input', updatePreview);
+            emailInput.addEventListener('input', updatePreview);
+            websiteInput.addEventListener('input', updatePreview);
+            logoInput.addEventListener('input', updatePreview);
+            primaryColorInput.addEventListener('change', updatePreview);
+            secondaryColorInput.addEventListener('change', updatePreview);
+            primaryFontInput.addEventListener('change', updatePreview);
+            secondaryFontInput.addEventListener('change', updatePreview);
+
+            // Prefix controls
+            usePrefixesInput.addEventListener('change', updatePreview);
+            phonePrefixInput.addEventListener('change', updatePreview);
+            emailPrefixInput.addEventListener('change', updatePreview);
+            websitePrefixInput.addEventListener('change', updatePreview);
+
+            // Layout selection
+            layoutOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    layoutOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    currentLayout = this.dataset.layout;
+                    updatePreview();
+                    autoSaveSettings();
+                });
+            });
+
+            // Auto-save on input changes
+            nameInput.addEventListener('input', autoSaveSettings);
+            titleInput.addEventListener('input', autoSaveSettings);
+            addressInput.addEventListener('input', autoSaveSettings);
+            phoneInput.addEventListener('input', autoSaveSettings);
+            emailInput.addEventListener('input', autoSaveSettings);
+            websiteInput.addEventListener('input', autoSaveSettings);
+            logoInput.addEventListener('input', autoSaveSettings);
+            primaryColorInput.addEventListener('change', autoSaveSettings);
+            secondaryColorInput.addEventListener('change', autoSaveSettings);
+            primaryFontInput.addEventListener('change', autoSaveSettings);
+            secondaryFontInput.addEventListener('change', autoSaveSettings);
+            usePrefixesInput.addEventListener('change', autoSaveSettings);
+            phonePrefixInput.addEventListener('change', autoSaveSettings);
+            emailPrefixInput.addEventListener('change', autoSaveSettings);
+            websitePrefixInput.addEventListener('change', autoSaveSettings);
+        }
+
+        // Update preview
+        function updatePreview() {
+            const name = nameInput.value || nameInput.placeholder;
+            const title = titleInput.value || titleInput.placeholder;
+            const address = addressInput.value || addressInput.placeholder;
+            const phone = phoneInput.value || phoneInput.placeholder;
+            const email = emailInput.value || emailInput.placeholder;
+            const website = websiteInput.value || websiteInput.placeholder;
+            const logoUrl = logoInput.value || logoInput.placeholder;
+            const primaryColor = primaryColorInput.value;
+            const secondaryColor = secondaryColorInput.value;
+            const primaryFont = primaryFontInput.value;
+            const secondaryFont = secondaryFontInput.value;
+            
+            const usePrefixes = usePrefixesInput.checked;
+            const phonePrefix = phonePrefixInput.value;
+            const emailPrefix = emailPrefixInput.value;
+            const websitePrefix = websitePrefixInput.value;
+
+            let signatureHtml = '';
+
+            // Generate email-client compatible table-based HTML
+            switch (currentLayout) {
+                case 'classic':
+                    signatureHtml = generateClassicSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+                    break;
+                case 'modern':
+                    signatureHtml = generateModernSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+                    break;
+                case 'minimal':
+                    signatureHtml = generateMinimalSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+                    break;
+                case 'card':
+                    signatureHtml = generateCardSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+                    break;
+            }
+
+            // Update preview
+            previewContainer.innerHTML = signatureHtml;
+            
+            // Update code display
+            const htmlCodeDisplay = document.getElementById('htmlCodeDisplay');
+            htmlCodeDisplay.textContent = signatureHtml;
+        }
+
+        // Toggle prefix settings visibility
+        function togglePrefixes() {
+            const usePrefixes = usePrefixesInput.checked;
+            // Disable/enable the prefix selects instead of hiding them
+            phonePrefixInput.disabled = !usePrefixes;
+            emailPrefixInput.disabled = !usePrefixes;
+            websitePrefixInput.disabled = !usePrefixes;
+            updatePreview();
+        }
+
+        // Generate contact information HTML
+        function generateContactInfo(address, phone, email, website, font, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
+            let contactHtml = '';
+            
+            // Address
+            if (address && address.trim()) {
+                const addressLines = address.split('\n').map(line => line.trim()).filter(line => line);
+                addressLines.forEach(line => {
+                    contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${font};">${line}</div>`;
+                });
+            }
+            
+            // Phone
+            if (phone && phone.trim()) {
+                const phoneDisplay = usePrefixes ? `${phonePrefix} ${phone}` : phone;
+                const phoneLink = phone.replace(/\s+/g, '').replace(/[^\d+]/g, '');
+                contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${font};"><a href="tel:${phoneLink}" style="color: #666666; text-decoration: none; font-family: ${font};">${phoneDisplay}</a></div>`;
+            }
+            
+            // Email
+            if (email && email.trim()) {
+                const emailDisplay = usePrefixes ? `${emailPrefix} ${email}` : email;
+                contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${font};"><a href="mailto:${email}" style="color: #666666; text-decoration: none; font-family: ${font};">${emailDisplay}</a></div>`;
+            }
+            
+            // Website
+            if (website && website.trim()) {
+                const websiteDisplay = usePrefixes ? `${websitePrefix} ${website}` : website;
+                const websiteUrl = website.startsWith('http') ? website : `https://${website}`;
+                contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${font};"><a href="${websiteUrl}" style="color: #666666; text-decoration: none; font-family: ${font};" target="_blank">${websiteDisplay}</a></div>`;
+            }
+            
+            return contactHtml;
+        }
+
+        // Classic Layout - Logo left, content right
+        function generateClassicSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
+            const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+            
+            return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important;">
+    <tr>
+        <td style="padding: 0; vertical-align: middle; width: 90px;">
+            <img src="${logoUrl}" alt="Logo" style="display: block; width: 80px; height: auto; border: 0; border-radius: 4px;" width="80">
+        </td>
+        <td style="padding: 0 0 0 20px; vertical-align: middle;">
+            <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                <tr>
+                    <td style="padding: 0;">
+                        <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
+                        <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+                        <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
+                        ${contactInfo}
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>`;
+        }
+
+        // Modern Layout - Logo top, content below
+        function generateModernSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
+            const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+            
+            return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important;">
+    <tr>
+        <td style="padding: 0; text-align: left;">
+            <img src="${logoUrl}" alt="Logo" style="display: block; width: 120px; height: auto; border: 0; border-radius: 6px; margin: 0 0 15px 0;" width="120">
+            <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
+            <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+            <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
+            ${contactInfo}
+        </td>
+    </tr>
+</table>`;
+        }
+
+        // Minimal Layout - Clean with accent border
+        function generateMinimalSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
+            const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+            
+            return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border-left: 4px solid ${primaryColor};">
+    <tr>
+        <td style="padding: 0 0 0 20px;">
+            <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
+            <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+            ${contactInfo}
+            <img src="${logoUrl}" alt="Logo" style="display: block; width: 60px; height: 60px; border: 0; border-radius: 50%; margin: 10px 0 0 0; object-fit: cover;" width="60" height="60">
+        </td>
+    </tr>
+</table>`;
+        }
+
+        // Professional Card Layout
+        function generateCardSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
+            const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+            
+            return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fafafa; padding: 20px; width: 100%; max-width: 600px;">
+    <tr>
+        <td style="padding: 0; vertical-align: top; width: 90px;">
+            <img src="${logoUrl}" alt="Logo" style="display: block; width: 70px; height: auto; border: 0; border-radius: 8px;" width="70">
+        </td>
+        <td style="padding: 0 0 0 20px; vertical-align: top;">
+            <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                <tr>
+                    <td style="padding: 0;">
+                        <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
+                        <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+                        <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
+                        ${contactInfo}
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>`;
+        }
+
+        // Copy signature to clipboard
+        async function copySignature() {
+            const signatureElement = document.getElementById('signaturePreview');
+            const previewContainer = document.getElementById('previewContainer');
+            const htmlCodeDisplay = document.getElementById('htmlCodeDisplay');
+            
+            try {
+                // Get the clean HTML code from the code display
+                const htmlToCopy = htmlCodeDisplay.textContent;
+                
+                // For modern browsers with Clipboard API
+                if (navigator.clipboard && window.ClipboardItem) {
+                    const blob = new Blob([htmlToCopy], { type: 'text/html' });
+                    const textBlob = new Blob([htmlToCopy], { type: 'text/plain' });
+                    const clipboardItem = new ClipboardItem({ 
+                        'text/html': blob,
+                        'text/plain': textBlob
+                    });
+                    await navigator.clipboard.write([clipboardItem]);
+                } else {
+                    // Fallback for older browsers
+                    await navigator.clipboard.writeText(htmlToCopy);
+                }
+
+                // Visual feedback
+                previewContainer.classList.add('copying');
+                const copyButton = document.querySelector('.preview-panel .btn-primary');
+                const originalText = copyButton.textContent;
+                copyButton.textContent = '✅ Kopiert!';
+                
+                setTimeout(() => {
+                    previewContainer.classList.remove('copying');
+                    copyButton.textContent = originalText;
+                }, 1500);
+
+            } catch (err) {
+                console.error('Error copying signature:', err);
+                
+                // Fallback: Copy the HTML code text
+                try {
+                    const htmlCodeDisplay = document.getElementById('htmlCodeDisplay');
+                    const range = document.createRange();
+                    range.selectNode(htmlCodeDisplay);
+                    const selection = window.getSelection();
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                    
+                    document.execCommand('copy');
+                    selection.removeAllRanges();
+                    
+                    // Visual feedback
+                    previewContainer.classList.add('copying');
+                    const copyButton = document.querySelector('.preview-panel .btn-primary');
+                    const originalText = copyButton.textContent;
+                    copyButton.textContent = '✅ Kopiert!';
+                    
+                    setTimeout(() => {
+                        previewContainer.classList.remove('copying');
+                        copyButton.textContent = originalText;
+                    }, 1500);
+                } catch (fallbackErr) {
+                    alert('Kopieren fehlgeschlagen. Bitte kopieren Sie den HTML-Code manuell aus dem rechten Fenster.');
+                }
+            }
+        }
+
+        // Save settings to localStorage
+        function saveSettings() {
+            const settings = {
+                name: nameInput.value,
+                title: titleInput.value,
+                address: addressInput.value,
+                phone: phoneInput.value,
+                email: emailInput.value,
+                website: websiteInput.value,
+                logoUrl: logoInput.value,
+                primaryColor: primaryColorInput.value,
+                secondaryColor: secondaryColorInput.value,
+                primaryFont: primaryFontInput.value,
+                secondaryFont: secondaryFontInput.value,
+                layout: currentLayout,
+                usePrefixes: usePrefixesInput.checked,
+                phonePrefix: phonePrefixInput.value,
+                emailPrefix: emailPrefixInput.value,
+                websitePrefix: websitePrefixInput.value
+            };
+
+            localStorage.setItem('emailSignatureSettings', JSON.stringify(settings));
+            
+            // Visual feedback
+            const saveBtn = document.querySelector('.btn-success');
+            const originalText = saveBtn.textContent;
+            saveBtn.textContent = '✅ Gespeichert!';
+            
+            setTimeout(() => {
+                saveBtn.textContent = originalText;
+            }, 1500);
+        }
+
+        // Auto-save settings (debounced)
+        let saveTimeout;
+        function autoSaveSettings() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                const settings = {
+                    name: nameInput.value,
+                    title: titleInput.value,
+                    address: addressInput.value,
+                    phone: phoneInput.value,
+                    email: emailInput.value,
+                    website: websiteInput.value,
+                    logoUrl: logoInput.value,
+                    primaryColor: primaryColorInput.value,
+                    secondaryColor: secondaryColorInput.value,
+                    primaryFont: primaryFontInput.value,
+                    secondaryFont: secondaryFontInput.value,
+                    layout: currentLayout,
+                    usePrefixes: usePrefixesInput.checked,
+                    phonePrefix: phonePrefixInput.value,
+                    emailPrefix: emailPrefixInput.value,
+                    websitePrefix: websitePrefixInput.value
+                };
+                localStorage.setItem('emailSignatureSettings', JSON.stringify(settings));
+            }, 1000);
+        }
+
+        // Load settings from localStorage
+        function loadSettings() {
+            const saved = localStorage.getItem('emailSignatureSettings');
+            if (!saved) return;
+
+            try {
+                const settings = JSON.parse(saved);
+                
+                nameInput.value = settings.name || '';
+                titleInput.value = settings.title || '';
+                addressInput.value = settings.address || '';
+                phoneInput.value = settings.phone || '';
+                emailInput.value = settings.email || '';
+                websiteInput.value = settings.website || '';
+                logoInput.value = settings.logoUrl || 'https://placehold.co/120x60/3498db/ffffff?text=LOGO';
+                primaryColorInput.value = settings.primaryColor || '#3498db';
+                secondaryColorInput.value = settings.secondaryColor || '#7f8c8d';
+                
+                // Load font settings
+                if (settings.primaryFont) {
+                    primaryFontInput.value = settings.primaryFont;
+                }
+                if (settings.secondaryFont) {
+                    secondaryFontInput.value = settings.secondaryFont;
+                }
+                
+                // Load prefix settings
+                if (settings.usePrefixes !== undefined) {
+                    usePrefixesInput.checked = settings.usePrefixes;
+                }
+                if (settings.phonePrefix) {
+                    phonePrefixInput.value = settings.phonePrefix;
+                }
+                if (settings.emailPrefix) {
+                    emailPrefixInput.value = settings.emailPrefix;
+                }
+                if (settings.websitePrefix) {
+                    websitePrefixInput.value = settings.websitePrefix;
+                }
+                
+                if (settings.layout) {
+                    currentLayout = settings.layout;
+                    layoutOptions.forEach(option => {
+                        option.classList.toggle('active', option.dataset.layout === currentLayout);
+                    });
+                }
+                
+            } catch (e) {
+                console.error('Error loading settings:', e);
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            if (confirm('Alle Eingaben zurücksetzen?')) {
+                nameInput.value = '';
+                titleInput.value = '';
+                addressInput.value = '';
+                logoInput.value = 'https://placehold.co/120x60/3498db/ffffff?text=LOGO';
+                primaryColorInput.value = '#3498db';
+                secondaryColorInput.value = '#7f8c8d';
+                
+                currentLayout = 'classic';
+                layoutOptions.forEach(option => {
+                    option.classList.toggle('active', option.dataset.layout === currentLayout);
+                });
+                
+                localStorage.removeItem('emailSignatureSettings');
+                updatePreview();
+            }
+        }
+    </script>
+</body>
+</html>
