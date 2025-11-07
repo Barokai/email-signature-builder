@@ -100,6 +100,26 @@ body {
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Custom Scrollbar for Controls Panel */
+.controls-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.controls-panel::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.controls-panel::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.controls-panel::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
 .controls-panel h1 {
     color: #2c3e50;
     margin-bottom: 20px;
@@ -864,6 +884,19 @@ body.dark-theme .controls-panel {
     box-shadow: 2px 0 10px rgba(0,0,0,0.5);
 }
 
+/* Dark theme scrollbar */
+body.dark-theme .controls-panel::-webkit-scrollbar-track {
+    background: #3c3c3c;
+}
+
+body.dark-theme .controls-panel::-webkit-scrollbar-thumb {
+    background: #555555;
+}
+
+body.dark-theme .controls-panel::-webkit-scrollbar-thumb:hover {
+    background: #777777;
+}
+
 body.dark-theme .controls-panel h1 {
     color: #e0e0e0;
 }
@@ -1029,6 +1062,19 @@ body.light-theme {
 body.light-theme .controls-panel {
     background: white;
     box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+/* Light theme scrollbar */
+body.light-theme .controls-panel::-webkit-scrollbar-track {
+    background: #f8f9fa;
+}
+
+body.light-theme .controls-panel::-webkit-scrollbar-thumb {
+    background: #dee2e6;
+}
+
+body.light-theme .controls-panel::-webkit-scrollbar-thumb:hover {
+    background: #ced4da;
 }
 
 body.light-theme .controls-panel h1 {

@@ -10,6 +10,9 @@ const translations = {
         name_placeholder: "John Doe",
         title_position: "Title/Position",
         title_placeholder: "Senior Developer",
+        company: "Company",
+        company_placeholder: "Your Company Name",
+        company_help: "Optional company name, appears bold above address.",
         address: "Address",
         address_placeholder: "123 Main Street\n12345 City",
         address_help: "Company address, multi-line input possible.",
@@ -64,6 +67,9 @@ const translations = {
         name_placeholder: "Max Mustermann",
         title_position: "Titel/Position",
         title_placeholder: "Senior Developer",
+        company: "Firma",
+        company_placeholder: "Ihr Firmenname",
+        company_help: "Optionaler Firmenname, erscheint fett über der Adresse.",
         address: "Adresse",
         address_placeholder: "Musterstraße 123\n1234 Wien",
         address_help: "Firmenadresse, mehrzeilige Eingabe möglich.",
@@ -118,7 +124,7 @@ let currentTheme = localStorage.getItem('emailSignatureTheme') || 'system';
 let currentLayout = 'classic';
 
 // Input elements - will be initialized after DOM loads
-let nameInput, titleInput, addressInput, phoneInput, emailInput, websiteInput;
+let nameInput, titleInput, companyInput, addressInput, phoneInput, emailInput, websiteInput;
 let logoInput, primaryColorInput, secondaryColorInput, primaryFontInput, secondaryFontInput;
 let previewContainer, usePrefixesInput, phonePrefixInput, emailPrefixInput, websitePrefixInput;
 let layoutOptions;
@@ -139,6 +145,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function initializeElements() {
     nameInput = document.getElementById('name');
     titleInput = document.getElementById('title');
+    companyInput = document.getElementById('company');
     addressInput = document.getElementById('address');
     phoneInput = document.getElementById('phone');
     emailInput = document.getElementById('email');
@@ -238,6 +245,7 @@ function bindEvents() {
     // Input change events for live preview
     nameInput.addEventListener('input', updatePreview);
     titleInput.addEventListener('input', updatePreview);
+    companyInput.addEventListener('input', updatePreview);
     addressInput.addEventListener('input', updatePreview);
     phoneInput.addEventListener('input', updatePreview);
     emailInput.addEventListener('input', updatePreview);
@@ -270,6 +278,7 @@ function bindEvents() {
     // Auto-save on input changes
     nameInput.addEventListener('input', autoSaveSettings);
     titleInput.addEventListener('input', autoSaveSettings);
+    companyInput.addEventListener('input', autoSaveSettings);
     addressInput.addEventListener('input', autoSaveSettings);
     phoneInput.addEventListener('input', autoSaveSettings);
     emailInput.addEventListener('input', autoSaveSettings);
@@ -304,6 +313,7 @@ function updatePreview() {
 
     const name = nameInput.value || t.name_placeholder;
     const title = titleInput.value || t.title_placeholder;
+    const company = companyInput.value || '';
     const address = addressInput.value || t.address_placeholder;
     const phone = phoneInput.value || t.phone_placeholder;
     const email = emailInput.value || t.email_placeholder;
@@ -324,16 +334,16 @@ function updatePreview() {
     // Generate email-client compatible table-based HTML
     switch (currentLayout) {
         case 'classic':
-            signatureHtml = generateClassicSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+            signatureHtml = generateClassicSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
             break;
         case 'modern':
-            signatureHtml = generateModernSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+            signatureHtml = generateModernSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
             break;
         case 'minimal':
-            signatureHtml = generateMinimalSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+            signatureHtml = generateMinimalSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
             break;
         case 'card':
-            signatureHtml = generateCardSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+            signatureHtml = generateCardSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
             break;
     }
 
@@ -356,6 +366,12 @@ function togglePrefixes() {
 }
 
 // Generate contact information HTML
+// Helper function to format website URL for display (strip https://)
+function formatWebsiteDisplay(website) {
+    if (!website || !website.trim()) return website;
+    return website.replace(/^https?:\/\//, '');
+}
+
 function generateContactInfo(address, phone, email, website, font, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
     let contactHtml = '';
 
@@ -382,8 +398,9 @@ function generateContactInfo(address, phone, email, website, font, usePrefixes, 
 
     // Website
     if (website && website.trim()) {
-        const websiteDisplay = usePrefixes ? `${websitePrefix} ${website}` : website;
         const websiteUrl = website.startsWith('http') ? website : `https://${website}`;
+        const websiteDisplayText = formatWebsiteDisplay(website);
+        const websiteDisplay = usePrefixes ? `${websitePrefix} ${websiteDisplayText}` : websiteDisplayText;
         contactHtml += `<div style="color: #666666; font-size: 13px; line-height: 1.4; margin: 0; font-family: ${font};"><a href="${websiteUrl}" style="color: #666666; text-decoration: none; font-family: ${font};" target="_blank">${websiteDisplay}</a></div>`;
     }
 
@@ -391,8 +408,12 @@ function generateContactInfo(address, phone, email, website, font, usePrefixes, 
 }
 
 // Classic Layout - Logo left, content right
-function generateClassicSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
+function generateClassicSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
     const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+
+    // Company line (only shown if company is provided)
+    const companyLine = company && company.trim() ?
+        `<div style="color: ${secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${secondaryFont};">${company}</div>` : '';
 
     return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important;">
     <tr>
@@ -405,6 +426,7 @@ function generateClassicSignature(name, title, address, phone, email, website, l
                     <td style="padding: 0;">
                         <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
                         <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+                        ${companyLine}
                         <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
                         ${contactInfo}
                     </td>
@@ -416,8 +438,12 @@ function generateClassicSignature(name, title, address, phone, email, website, l
 }
 
 // Modern Layout - Logo top, content below
-function generateModernSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
+function generateModernSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
     const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+
+    // Company line (only shown if company is provided)
+    const companyLine = company && company.trim() ?
+        `<div style="color: ${secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${secondaryFont};">${company}</div>` : '';
 
     return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important;">
     <tr>
@@ -425,6 +451,7 @@ function generateModernSignature(name, title, address, phone, email, website, lo
             <img src="${logoUrl}" alt="Logo" style="display: block; width: 120px; height: auto; border: 0; border-radius: 6px; margin: 0 0 15px 0;" width="120">
             <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
             <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+            ${companyLine}
             <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
             ${contactInfo}
         </td>
@@ -433,14 +460,19 @@ function generateModernSignature(name, title, address, phone, email, website, lo
 }
 
 // Minimal Layout - Clean with accent border
-function generateMinimalSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
+function generateMinimalSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
     const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
+
+    // Company line (only shown if company is provided)
+    const companyLine = company && company.trim() ?
+        `<div style="color: ${secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${secondaryFont};">${company}</div>` : '';
 
     return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border-left: 4px solid ${primaryColor};">
     <tr>
         <td style="padding: 0 0 0 20px;">
             <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
             <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+            ${companyLine}
             ${contactInfo}
             <img src="${logoUrl}" alt="Logo" style="display: block; width: 60px; height: 60px; border: 0; border-radius: 50%; margin: 10px 0 0 0; object-fit: cover;" width="60" height="60">
         </td>
@@ -449,10 +481,14 @@ function generateMinimalSignature(name, title, address, phone, email, website, l
 }
 
 // Professional Card Layout
-function generateCardSignature(name, title, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
+function generateCardSignature(name, title, company, address, phone, email, website, logoUrl, primaryColor, secondaryColor, primaryFont, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix) {
     const contactInfo = generateContactInfo(address, phone, email, website, secondaryFont, usePrefixes, phonePrefix, emailPrefix, websitePrefix);
 
-    return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fafafa; padding: 20px; width: 100%; max-width: 600px;">
+    // Company line (only shown if company is provided)
+    const companyLine = company && company.trim() ?
+        `<div style="color: ${secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${secondaryFont};">${company}</div>` : '';
+
+    return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fafafa; padding: 20px; max-width: 500px; margin: 15px;">
     <tr>
         <td style="padding: 0; vertical-align: top; width: 90px;">
             <img src="${logoUrl}" alt="Logo" style="display: block; width: 70px; height: auto; border: 0; border-radius: 8px;" width="70">
@@ -463,6 +499,7 @@ function generateCardSignature(name, title, address, phone, email, website, logo
                     <td style="padding: 0;">
                         <div style="color: ${primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${primaryFont};">${name}</div>
                         <div style="color: ${secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${secondaryFont};">${title}</div>
+                        ${companyLine}
                         <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
                         ${contactInfo}
                     </td>
@@ -476,7 +513,6 @@ function generateCardSignature(name, title, address, phone, email, website, logo
 // Copy signature to clipboard
 async function copySignature() {
     const t = translations[currentLanguage];
-    const signatureElement = document.getElementById('signaturePreview');
     const previewContainer = document.getElementById('previewContainer');
     const htmlCodeDisplay = document.getElementById('htmlCodeDisplay');
 
@@ -546,6 +582,7 @@ function saveSettings() {
     const settings = {
         name: nameInput.value,
         title: titleInput.value,
+        company: companyInput.value,
         address: addressInput.value,
         phone: phoneInput.value,
         email: emailInput.value,
@@ -615,6 +652,7 @@ function loadSettings() {
 
         nameInput.value = settings.name || '';
         titleInput.value = settings.title || '';
+        companyInput.value = settings.company || '';
         addressInput.value = settings.address || '';
         phoneInput.value = settings.phone || '';
         emailInput.value = settings.email || '';
