@@ -1,218 +1,346 @@
 # 📧 Email Signature Builder
 
-Ein professioneller E-Mail-Signatur-Generator mit Live-Vorschau und mehreren vorgefertigten Layouts.
+A professional email signature generator with live preview, internationalization, dark mode, and multiple predefined layouts.
 
-## 🚀 Features
+## 🚀 Core Features
 
-### ✨ **Live-Vorschau**
-- Sofortige Aktualisierung bei Änderungen
-- Responsive Design für alle Bildschirmgrößen
-- Realistische Darstellung der finalen Signatur
-- **Layout-Auswahl direkt über der Vorschau** für bessere Übersichtlichkeit
+### 🌍 **Complete Internationalization (i18n)**
 
-### 📝 **Erweiterte Eingabefelder**
-- **Name**: Vollständiger Name
-- **Titel/Position**: Berufsbezeichnung oder Position
-- **Adresse**: Mehrzeilige Eingabe für Firmenadresse
-- **📞 Telefon**: Separates Eingabefeld mit konfigurierbaren Präfixen
-- **📧 E-Mail**: Separates Eingabefeld mit mailto-Link und Präfixen
-- **🌐 Website**: Separates Eingabefeld mit automatischer Link-Erstellung
-- **🎛️ Präfix-System**: Wählbare Präfixe (Tel:/Telefon:/Phone:/M:/Mobil: etc.)
+- **Dual Language Support**: German (DE) and English (EN)
+- **Dynamic Language Switching**: Toggle between languages instantly with persistent preference
+- **Complete Localization**: All UI elements, form labels, placeholders, messages, and help text
+- **Context-Aware Translations**: Language-specific examples and formatting
 
-### 🔧 **Neue Kontaktfeld-Features**
-- **Separate Eingabefelder**: Telefon, E-Mail und Website als individuelle Felder
-- **Anpassbare Präfixe**: 
-  - **Telefon**: Tel:, Telefon:, Phone:, M:, Mobil:, Mobile:, T:
-  - **E-Mail**: E-Mail:, Email:, Mail:, @:
-  - **Website**: Web:, Website:, URL:, Link:, www:
-- **Toggle-Option**: Präfixe können ein-/ausgeblendet werden
-- **Automatische Links**: Mailto-, Tel- und Website-Links werden automatisch generiert
+### 🌙 **Advanced Dark Mode Support**
 
-### 🎨 **Erweiterte Formatierung**
-- **Farbschema**: Primär- und Sekundärfarben individuell anpassbar
-- **🔤 Schriftarten**: Web-sichere Schriftarten für Haupt- und Nebentext wählbar
-  - **Haupttext (Name)**: Arial, Times New Roman, Georgia, Trebuchet MS, Verdana, Courier New, Helvetica, Lucida Sans, Tahoma, Palatino
-  - **Nebentext (Titel/Kontakt)**: Separate Schriftart-Auswahl für Titel und Kontaktinformationen
-- **Logo-Integration**: Absolute URLs mit Platzhalter-Standard
-- **Responsive Layouts**: Automatische Anpassung an verschiedene Bildschirmgrößen
+- **System Preference Detection**: Automatically adapts to OS theme settings
+- **Manual Theme Toggle**: Three-way cycle: System → Dark → Light modes with visual indicators
+- **Complete UI Coverage**: All panels, forms, previews, and controls support dark mode
+- **Professional Dark Interface**: Carefully designed color scheme for optimal readability
+- **Theme Persistence**: Remembers your preference across browser sessions
 
-### 🖼️ **Vorgefertigte Layouts**
+### 🛠️ **Modern Modular Architecture**
 
-#### 1. **Classic Layout** 🖼️
-- Logo links, Text rechts
-- Professioneller Standard-Look
-- Ideal für Unternehmen
+- **Clean File Separation**: HTML structure, CSS styling, and JavaScript logic in separate files
+- **Maintainable Codebase**: Well-organized code with clear separation of concerns
+- **External Stylesheets**: `styles.css` with comprehensive styling and responsive design
+- **External Scripts**: `script.js` with complete application logic and internationalization
+- **Version Management**: Semantic versioning with proper cache busting (currently v1.5.0)
+- **Easy Customization**: Simple to modify, extend, and maintain
 
-#### 2. **Modern Layout** 🎨
-- Logo oben, Text darunter
-- Zeitgemäßes Design
-- Gut für kreative Branchen
+## 📧 **Signature Features**
 
-#### 3. **Minimal Layout** ✨
-- Farbiger linker Rand als Akzent
-- Rundes Logo unten
-- Sauberer, moderner Look
+### ✨ **Live Preview System**
 
-#### 4. **Professional Card** 📋
-- Card-Style mit Rahmen und Hintergrund
-- Logo links in separatem Bereich
-- Business-like Erscheinung
+- **Real-time Updates**: Instant visual feedback as you type
+- **Responsive Design**: Preview adapts to different screen sizes
+- **Realistic Rendering**: Accurate representation of final email signature
+- **Layout Selection**: Layout chooser positioned above preview for better workflow
 
-### 🌍 **Logo-Integration**
-- **Absolute URLs erforderlich**: Funktioniert in allen E-Mail-Clients
-- **Standard-Platzhalter**: `https://placehold.co/` für alle Layouts
-- **Empfohlene Größen**:
-  - Classic/Card: 80x40px - 120x60px
-  - Modern: 120x60px - 180x90px
-  - Minimal: 60x60px (quadratisch)
+### 📝 **Comprehensive Input Fields**
 
-## 🎨 **Farbsystem**
+- **Personal Information**:
+  - **Full Name**: Primary identifier with customizable font
+  - **Title/Position**: Professional designation with secondary font options
+  - **Multi-line Address**: Company address with textarea support
 
-### **Primärfarbe** (Standard: #3498db)
-- Name und Hauptakzente
-- Rahmen und Hervorhebungen
-- Logo-Platzhalter-Hintergrund
+- **Contact Information System**:
+  - **📞 Phone**: Dedicated field with extensive prefix options including emojis (📞, Tel:, Phone:, t:, p:, m:)
+  - **📧 Email**: Separate field with mailto links and diverse prefixes (📧, ✉️, E-Mail:, @:, e:)
+  - **🌐 Website**: URL field with automatic link generation and prefixes (🌐, 🔗, Web:, www:, w:)
+  - **Emoji Support**: Modern emoji prefixes for enhanced visual appeal in supported email clients
+  - **Prefix Toggle System**: Show/hide prefixes while keeping input fields active
 
-### **Sekundärfarbe** (Standard: #7f8c8d)
-- Titel/Position
-- Sekundäre Textelemente
-- Subtile Akzente
+### 🎨 **Advanced Styling Options**
 
-## 📋 **Copy-Funktion**
+#### **Color System**
 
-### **Kompatibilität**
-- ✅ **Gmail**: HTML-Format wird korrekt übernommen
-- ✅ **Outlook**: Unterstützt alle Layouts und Formatierungen
-- ✅ **Apple Mail**: Vollständige HTML-Kompatibilität
-- ✅ **Thunderbird**: Alle Features verfügbar
+- **Primary Color** (Default: #3498db): Name, main accents, borders, and highlights
+- **Secondary Color** (Default: #7f8c8d): Title/position, secondary text elements, subtle accents
+- **Color Previews**: Visual circles showing selected colors in real-time
+- **Side-by-Side Layout**: Primary and secondary color selectors positioned together
 
-### **Verwendung**
-1. Signatur anpassen und Live-Vorschau prüfen
-2. "📋 Signatur kopieren" klicken
-3. In E-Mail-Client einfügen (Strg+V)
-4. Als Standard-Signatur speichern
+#### **Typography**
 
-## 💾 **Einstellungen & Speicherung**
+- **Web-Safe Fonts**: 10 carefully selected fonts for maximum email client compatibility
+- **Dual Font Control**:
+  - **Main Text (Name)**: Arial, Times New Roman, Georgia, Trebuchet MS, Verdana, Courier New, Helvetica, Lucida Sans, Tahoma, Palatino
+  - **Secondary Text (Title/Contact)**: Separate font selection for professional hierarchy
+- **Email Client Tested**: All fonts work reliably across major email platforms
 
-### **Auto-Speicherung**
-- Automatisches Speichern bei Änderungen
-- Debounced (1 Sekunde Verzögerung)
-- Verwendung von localStorage
-- **Speichert alle neuen Kontaktfelder und Präfix-Einstellungen**
+#### **Logo Integration**
 
-### **Manuelle Funktionen**
-- **💾 Einstellungen speichern**: Explizites Speichern aller Eingaben
-- **🔄 Zurücksetzen**: Alle Felder löschen
-- **Einstellungen laden**: Beim Seitenaufruf automatisch
-- **Präfix-Persistierung**: Gewählte Präfixe werden gespeichert
+- **Absolute URLs Required**: Ensures compatibility across all email clients
+- **Placeholder System**: `https://placehold.co/` default for immediate testing
+- **Size Recommendations**:
+  - Classic/Card: 80x40px - 120x60px (landscape)
+  - Modern: 120x60px - 180x90px (landscape)
+  - Minimal: 60x60px (square for round display)
 
-## 🎨 **Benutzerfreundlichkeit**
+## 🖼️ **Professional Layout Options**
 
-### **Verbesserte Layout-Auswahl**
-- **Prominente Positionierung**: Layout-Buttons direkt über der Vorschau
-- **Erweiterte Button-Optik**: Größere, ansprechendere Layout-Buttons
-- **Hover-Effekte**: Visuelle Rückmeldung beim Überfahren
-- **Bessere Übersichtlichkeit**: Klare Trennung zwischen Eingabe und Vorschau
+### 1. **Classic Layout** 🖼️
 
-### **Optimierte Kontaktfeld-Organisation**
-- **Integrierte Präfix-Auswahl**: Präfix-Dropdowns direkt links neben den jeweiligen Eingabefeldern
-- **Smart Toggle-System**: Präfixe können deaktiviert werden (Dropdown bleibt sichtbar aber inaktiv)
-- **Übersichtliche Anordnung**: Telefon-, E-Mail- und Website-Felder mit ihren Präfixen auf einen Blick
-- **Bessere Usability**: Keine versteckten Einstellungen, alles ist immer sichtbar und erreichbar
+- **Structure**: Logo positioned left, text content right
+- **Use Case**: Traditional corporate environment, established businesses
+- **Features**: Professional standard appearance, excellent readability
+- **Best For**: Law firms, accounting, consulting, established corporations
 
-### **Web-sichere Schriftarten**
-- **Umfangreiche Auswahl**: 10 verschiedene web-sichere Schriftarten verfügbar
-- **Separate Kontrolle**: Verschiedene Schriftarten für Haupt- und Nebentext möglich
-- **E-Mail-Client Kompatibilität**: Alle Schriftarten funktionieren in allen gängigen E-Mail-Programmen
+### 2. **Modern Layout** 🎨
 
-## 🛠️ **Technische Details**
+- **Structure**: Logo positioned top center, text content below
+- **Use Case**: Creative industries, startups, tech companies
+- **Features**: Contemporary design, vertical alignment, prominent logo
+- **Best For**: Design agencies, marketing firms, tech startups, creative professionals
 
-### **Dateien**
-- `index.html`: Hauptdatei (kann direkt über Pfad geöffnet werden)
-- Standalone-Lösung (keine externen Abhängigkeiten)
+### 3. **Minimal Layout** ✨
 
-### **Browser-Kompatibilität**
-- Chrome/Edge: Vollständige Unterstützung
-- Firefox: Alle Features verfügbar
-- Safari: HTML-Copy funktioniert
-- Mobile Browser: Responsive Design
+- **Structure**: Colored left border accent, round logo bottom-right
+- **Use Case**: Clean, modern professional appearance
+- **Features**: Minimalist aesthetic, colored accent border, subtle branding
+- **Best For**: Consultants, freelancers, modern service providers
 
-### **Sicherheit**
-- Nur lokale Speicherung (localStorage)
-- Keine Server-Kommunikation
-- HTTPS-URLs für Logos empfohlen
+### 4. **Professional Card** 📋
 
-## 🔧 **Anpassungen**
+- **Structure**: Card-style with background, border, logo in separate left section
+- **Use Case**: Business card replacement, formal communications
+- **Features**: Defined boundaries, professional card appearance, structured layout
+- **Best For**: Sales representatives, business development, formal corporate communication
 
-### **Weitere Layouts hinzufügen**
+## 💻 **Technical Implementation**
+
+### **File Structure**
+
+```text
+email-signature-builder/
+├── index.html          # Main application with modular structure
+├── styles.css          # Complete stylesheet with dark mode support
+├── script.js           # Application logic with i18n and functionality
+├── version.js          # Version management and cache busting
+└── README.md           # Comprehensive documentation
+```
+
+### **Browser Compatibility**
+
+- **Modern Standards**: ES6+ JavaScript, CSS Grid, Flexbox support required
+- **Tested Platforms**: Chrome/Edge, Firefox, Safari (desktop and mobile)
+- **Email Client Support**: Gmail, Outlook, Apple Mail, Thunderbird, Yahoo Mail
+- **Mobile Responsive**: Touch-friendly interface, responsive layouts
+
+### **Data Management**
+
+- **Local Storage**: All settings and preferences saved locally
+- **Auto-Save**: Debounced automatic saving (1-second delay)
+- **Manual Controls**: Explicit save/reset functionality
+- **No Server Dependency**: Completely client-side application
+- **Privacy-First**: No data transmission, all processing local
+
+## 🎯 **Usage Instructions**
+
+### **Quick Start**
+
+1. **Open Application**: Launch `index.html` in any modern browser
+2. **Select Language**: Choose German (DE) or English (EN) in header
+3. **Choose Theme**: Use system default or toggle Dark/Light mode
+4. **Enter Information**:
+   - Fill in name and title in Personal Information section
+   - Add company address in multi-line field
+   - Configure contact details with preferred prefixes
+5. **Customize Appearance**:
+   - Select layout from four professional options
+   - Choose colors using visual color pickers
+   - Set fonts for main and secondary text
+   - Add logo URL if available
+6. **Copy and Use**: Click "📋 Copy Signature" and paste into email client
+
+### **Advanced Configuration**
+
+- **Prefix Customization**: Select appropriate prefixes for each contact method
+- **Color Coordination**: Match primary/secondary colors to brand guidelines
+- **Font Pairing**: Choose complementary fonts for professional hierarchy
+- **Layout Testing**: Try different layouts to find best fit for your use case
+
+## 📋 **Email Client Integration**
+
+### **Copy Process**
+
+1. **HTML Generation**: Signature generated as properly formatted HTML
+2. **Copy Function**: One-click copying with fallback for manual selection
+3. **Email Client Paste**: Direct paste into signature settings
+4. **Format Preservation**: All styling, colors, and links maintained
+
+### **Compatibility Matrix**
+
+- ✅ **Gmail**: Full HTML support, all layouts work perfectly
+- ✅ **Outlook (Desktop)**: Complete compatibility, all features supported
+- ✅ **Outlook (Web)**: Full HTML rendering, proper link handling
+- ✅ **Apple Mail**: Excellent support for all layouts and styling
+- ✅ **Thunderbird**: Complete feature support, reliable rendering
+- ✅ **Yahoo Mail**: Good compatibility, all layouts supported
+- ✅ **Mobile Clients**: Responsive design ensures mobile compatibility
+
+## ⚙️ **Settings & Persistence**
+
+### **Automatic Features**
+
+- **Auto-Save**: Settings automatically saved on change (1-second debounce)
+- **Language Persistence**: Language choice remembered across sessions
+- **Theme Persistence**: Theme preference (system/dark/light) maintained
+- **Input Recovery**: Form values restored on page reload
+
+### **Manual Controls**
+
+- **💾 Save Settings**: Explicit save function for all current inputs
+- **🔄 Reset**: Clear all fields and return to defaults
+- **Import/Export**: Settings stored in browser localStorage
+
+## 🎨 **Customization Guide**
+
+### **Adding New Layouts**
+
 ```javascript
-// Neues Layout in updatePreview() Funktion:
+// In updatePreview() function, add new case:
 case 'newlayout':
     signatureHtml = `
         <div class="layout-newlayout">
-            <!-- HTML Structure -->
+            <!-- Custom HTML structure -->
         </div>
     `;
     break;
 ```
 
-### **CSS-Styling erweitern**
+### **Extending Color Options**
+
 ```css
-.layout-newlayout {
-    /* Custom styles */
+/* Add custom color schemes in styles.css */
+.custom-colors {
+    --primary: #your-color;
+    --secondary: #your-secondary;
 }
 ```
 
-### **Zusätzliche Felder**
+### **Adding Form Fields**
+
 ```html
+<!-- Add new form groups in HTML -->
 <div class="form-group">
-    <label for="newField">Neues Feld</label>
-    <input type="text" id="newField" placeholder="Eingabe">
+    <label for="newField" data-i18n="new_field">New Field</label>
+    <input type="text" id="newField" data-i18n="new_placeholder">
 </div>
 ```
 
-## 🎯 **Best Practices**
+## 🔧 **Development Features**
 
-### **Logo-Optimierung**
-- **Dateigröße**: Unter 100KB für E-Mail-Kompatibilität
-- **Format**: PNG oder JPG
-- **Hosting**: Zuverlässiger Server mit HTTPS
-- **Alt-Text**: Immer aussagekräftig
+### **Internationalization System**
 
-### **Text-Formatierung**
-- **Kurz und prägnant**: Maximal 4-5 Zeilen
-- **Konsistente Formatierung**: Einheitliche Schriftgrößen
-- **Kontaktdaten priorisieren**: Wichtigste Infos zuerst
+- **Translation Object**: Centralized translations in `script.js`
+- **Dynamic Switching**: Runtime language changes without page reload
+- **Data Attributes**: `data-i18n` attributes for automatic translation
+- **Placeholder Management**: Dynamic placeholder text updates
 
-### **Farbwahl**
-- **Kontrast beachten**: Lesbarkeit auf allen Geräten
-- **Corporate Design**: Firmenfarben verwenden
-- **E-Mail-Client-Test**: In verschiedenen Programmen prüfen
+### **Theme System**
 
-## 🚀 **Schnellstart**
+- **CSS Custom Properties**: Consistent color management
+- **System Integration**: Automatic OS theme detection
+- **Manual Override**: User preference takes precedence
+- **Dark Mode Coverage**: All UI elements properly themed
 
-1. **Datei öffnen**: `index.html` im Browser öffnen
-2. **Grunddaten eingeben**: Name, Titel in der linken Spalte ausfüllen
-3. **Adresse**: Firmenadresse im Adressfeld eingeben
-4. **Kontaktdaten**: Separate Felder für Telefon, E-Mail und Website ausfüllen
-5. **Präfixe anpassen**: Direkt links neben jedem Kontaktfeld die gewünschten Präfixe auswählen (Tel:, E-Mail:, Web:)
-6. **Schriftarten wählen**: Separate web-sichere Schriftarten für Haupt- und Nebentext auswählen
-7. **Layout wählen**: In der rechten Spalte über der Vorschau eines der 4 Designs auswählen
-8. **Farben anpassen**: Primär- und Sekundärfarbe nach Bedarf wählen
-9. **Logo hinzufügen**: Absolute URL zum Logo-Bild eingeben
-10. **Kopieren**: "📋 Signatur kopieren" verwenden
-11. **Einfügen**: In E-Mail-Programm als HTML einfügen
+### **Event Management**
 
-## 📞 **Support**
+- **Debounced Updates**: Efficient real-time preview updates
+- **Event Delegation**: Proper event handling for dynamic elements
+- **Form Validation**: Input validation and user feedback
+- **Error Handling**: Graceful failure recovery
 
-Bei Fragen oder Problemen:
-- Prüfen Sie die Browser-Konsole auf Fehlermeldungen
-- Testen Sie verschiedene Logo-URLs
-- Verwenden Sie HTTPS-URLs für externe Ressourcen
-- Prüfen Sie die E-Mail-Client-spezifische Darstellung
-- **Neue Features**: Separierte Kontaktfelder und Schriftarten funktionieren in allen E-Mail-Clients
-- **Präfix-Toggle**: Wenn deaktiviert, werden Präfixe in der Signatur ausgeblendet, Dropdowns bleiben aber verfügbar
+## 🛡️ **Best Practices**
+
+### **Logo Optimization**
+
+- **File Size**: Keep under 100KB for email compatibility
+- **Format**: PNG with transparency or JPG for best support
+- **Hosting**: Use reliable, fast hosting with HTTPS
+- **Alt Text**: Include meaningful alt attributes for accessibility
+- **CDN Usage**: Consider CDN hosting for better performance
+
+### **Professional Design**
+
+- **Consistency**: Maintain brand colors and fonts throughout
+- **Hierarchy**: Use primary/secondary colors to create visual hierarchy
+- **Readability**: Ensure sufficient contrast for all text elements
+- **Testing**: Test signature appearance across multiple email clients
+- **Mobile**: Verify mobile rendering in various email apps
+
+### **Content Guidelines**
+
+- **Brevity**: Keep signature concise (4-5 lines maximum)
+- **Essential Info**: Include only necessary contact information
+- **Professional Tone**: Match signature style to business communication style
+- **Legal Compliance**: Consider including required legal disclaimers if needed
+
+## 📈 **Version History**
+
+- **v1.5.0 (Current)**: Enhanced prefix system with emoji support and visual layout improvements
+  - Added emoji prefixes for all contact fields (📞 📧 ✉️ 🌐 🔗)
+  - Extended prefix options with lowercase variants (t:, p:, e:, w:, m:)
+  - Added visual emoji icons to layout chooser buttons (🏛️ 🎨 ✨ 📋)
+  - Improved email client compatibility with modern emoji support
+- **v1.4.0**: Semantic versioning implementation with improved cache management
+- **v1.3.x**: Refined UI alignment and user experience improvements
+- **v1.2.x**: Enhanced color system with preview circles
+- **v1.1.x**: Complete internationalization implementation
+- **v1.0.x**: Dark mode system integration and modular architecture
+
+## 🆘 **Troubleshooting**
+
+### **Common Issues**
+
+- **Logo Not Showing**: Verify absolute URL and HTTPS hosting
+- **Colors Not Applied**: Clear browser cache and reload
+- **Copy Function Failed**: Use manual selection from HTML code panel
+- **Mobile Display**: Test in actual email clients, not just browser preview
+- **Font Issues**: Stick to web-safe fonts for maximum compatibility
+
+### **Email Client Specific**
+
+- **Outlook Desktop**: May require specific HTML formatting for complex layouts
+- **Gmail Mobile**: Some advanced CSS may be simplified
+- **Apple Mail**: Generally excellent support for all features
+- **Thunderbird**: May need manual HTML paste in some cases
+
+## 📞 **Support & Maintenance**
+
+### **Self-Help**
+
+- Check browser console for error messages
+- Verify all external URLs use HTTPS protocol
+- Test logo URLs in separate browser tab
+- Clear localStorage to reset all settings
+- Try different layouts if one doesn't work in specific email client
+
+### **Feature Requests**
+
+- Add new layouts using the customization guide
+- Extend translations by modifying the translations object
+- Enhance styling through the modular CSS structure
+
+### **Development Guidelines**
+
+**⚠️ IMPORTANT: Always update version.js when making changes!**
+
+When implementing new features or bug fixes:
+
+1. **Update Version**: Increment version in `version.js` using semantic versioning
+2. **Update CSS Cache**: Ensure HTML references the new version for cache busting
+3. **Document Changes**: Add entry to version history in README
+4. **Test Compatibility**: Verify email client compatibility, especially with emoji features
+
+**Semantic Versioning Guidelines:**
+
+- **Major (x.0.0)**: Breaking changes, major rewrites
+- **Minor (x.y.0)**: New features, layout additions, significant enhancements
+- **Patch (x.y.z)**: Bug fixes, small improvements, documentation updates
 
 ---
 
-**Erstellt für professionelle E-Mail-Signaturen** | **Version 2.1** | **November 2025**
+**Professional Email Signature Builder** | **Version 1.5.0** | **November 2025**  
+*Complete solution for professional email signatures with modern features*
