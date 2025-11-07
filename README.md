@@ -399,5 +399,5 @@ When implementing new features or bug fixes:
 
 ---
 
-**Professional Email Signature Builder** | **Version 1.5.0** | **November 2025**  
+**Professional Email Signature Builder**
 *Complete solution for professional email signatures with modern features*
