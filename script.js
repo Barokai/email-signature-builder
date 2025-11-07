@@ -267,7 +267,6 @@ document.addEventListener('DOMContentLoaded', function () {
     signatureConfig.updateFromInputs();
 
     togglePrefixes(); // Initialize prefix state
-    updateColorPreviews(); // Initialize color previews
     updatePreview();
     bindEvents();
 });
@@ -378,6 +377,7 @@ function applyTheme() {
 function bindEvents() {
     // Input change events for live preview
     nameInput.addEventListener('input', updatePreview);
+    nameInput.addEventListener('input', updateLogoPlaceholder);
     titleInput.addEventListener('input', updatePreview);
     companyInput.addEventListener('input', updatePreview);
     addressInput.addEventListener('input', updatePreview);
@@ -386,10 +386,9 @@ function bindEvents() {
     websiteInput.addEventListener('input', updatePreview);
     logoInput.addEventListener('input', updatePreview);
     primaryColorInput.addEventListener('change', updatePreview);
-    primaryColorInput.addEventListener('change', updateColorPreviews);
     primaryColorInput.addEventListener('change', updateLogoPlaceholder);
     secondaryColorInput.addEventListener('change', updatePreview);
-    secondaryColorInput.addEventListener('change', updateColorPreviews);
+    secondaryColorInput.addEventListener('change', updateLogoPlaceholder);
     primaryFontInput.addEventListener('change', updatePreview);
     secondaryFontInput.addEventListener('change', updatePreview);
 
@@ -440,19 +439,6 @@ function bindEvents() {
     phonePrefixInput.addEventListener('change', autoSaveSettings);
     emailPrefixInput.addEventListener('change', autoSaveSettings);
     websitePrefixInput.addEventListener('change', autoSaveSettings);
-}
-
-// Update color previews
-function updateColorPreviews() {
-    const primaryColorPreview = document.getElementById('primaryColorPreview');
-    const secondaryColorPreview = document.getElementById('secondaryColorPreview');
-
-    if (primaryColorPreview) {
-        primaryColorPreview.style.backgroundColor = primaryColorInput.value;
-    }
-    if (secondaryColorPreview) {
-        secondaryColorPreview.style.backgroundColor = secondaryColorInput.value;
-    }
 }
 
 // Update preview
@@ -857,7 +843,7 @@ function loadSettings() {
         secondaryColorInput.value = settings.secondaryColor || '#7f8c8d';
 
         // Set logo after primary color to ensure dynamic placeholder
-        const defaultLogoUrl = generatePlaceholderLogoUrl(primaryColorInput.value);
+        const defaultLogoUrl = generatePlaceholderLogoUrl(primaryColorInput.value, secondaryColorInput.value, nameInput.value);
         logoInput.value = settings.logoUrl || defaultLogoUrl;
         logoInput.placeholder = defaultLogoUrl;
 
@@ -923,7 +909,7 @@ function resetForm() {
         secondaryColorInput.value = '#7f8c8d';
 
         // Set logo after primary color to ensure dynamic placeholder
-        const defaultLogoUrl = generatePlaceholderLogoUrl(primaryColorInput.value);
+        const defaultLogoUrl = generatePlaceholderLogoUrl(primaryColorInput.value, secondaryColorInput.value, nameInput.value);
         logoInput.value = defaultLogoUrl;
         logoInput.placeholder = defaultLogoUrl;
         primaryFontInput.value = 'Arial, sans-serif';
@@ -1042,17 +1028,50 @@ function loadTemplateExample(type) {
     updatePreview();
 }
 
-// Generate dynamic placeholder logo URL based on primary color
-function generatePlaceholderLogoUrl(primaryColor = '#3498db') {
-    // Remove the # from the color if present
-    const cleanColor = primaryColor.replace('#', '');
-    return `https://placehold.co/120x60/${cleanColor}/ffffff?text=LOGO`;
+// Generate initials from name for logo placeholder
+function generateInitials(name) {
+    if (!name || !name.trim()) return 'LOGO';
+
+    const parts = name.trim().split(/\s+/);
+    if (parts.length === 1) {
+        // Single word - just take first letter
+        return parts[0].charAt(0).toUpperCase();
+    }
+
+    // Multiple parts - take first letter of first part and handle last part specially
+    let initials = parts[0].charAt(0).toUpperCase();
+
+    const lastName = parts[parts.length - 1];
+    if (lastName.includes('-')) {
+        // Last name contains hyphen - take first letter of each hyphenated part
+        const hyphenatedParts = lastName.split('-');
+        initials += hyphenatedParts.map(part => part.charAt(0).toUpperCase()).join('');
+    } else {
+        // Regular last name - just take first letter
+        initials += lastName.charAt(0).toUpperCase();
+    }
+
+    return initials;
 }
 
-// Update logo placeholder when primary color changes
+// Generate dynamic placeholder logo URL based on colors and name
+function generatePlaceholderLogoUrl(primaryColor = '#3498db', secondaryColor = '#7f8c8d', name = '') {
+    // Remove the # from colors if present
+    const cleanPrimaryColor = primaryColor.replace('#', '');
+    const cleanSecondaryColor = secondaryColor.replace('#', '');
+
+    // Generate initials from name
+    const logoText = generateInitials(name);
+
+    return `https://placehold.co/120x60/${cleanPrimaryColor}/${cleanSecondaryColor}?text=${encodeURIComponent(logoText)}`;
+}
+
+// Update logo placeholder when colors or name changes
 function updateLogoPlaceholder() {
-    const currentColor = primaryColorInput.value;
-    const newPlaceholder = generatePlaceholderLogoUrl(currentColor);
+    const currentPrimaryColor = primaryColorInput.value;
+    const currentSecondaryColor = secondaryColorInput.value;
+    const currentName = nameInput.value;
+    const newPlaceholder = generatePlaceholderLogoUrl(currentPrimaryColor, currentSecondaryColor, currentName);
     logoInput.placeholder = newPlaceholder;
 
     // If the current value is a placeholder URL, update it too

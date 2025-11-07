@@ -208,7 +208,7 @@ body {
 }
 
 .color-input-group input[type="color"] {
-    width: 40px;
+    width: 100px;
     height: 40px;
     border: none;
     border-radius: 6px;
@@ -223,20 +223,11 @@ body {
 }
 
 .color-input-wrapper input[type="color"] {
-    width: 40px;
+    width: 100px;
     height: 40px;
     border: 2px solid #ddd;
     border-radius: 6px;
     cursor: pointer;
-    transition: border-color 0.3s ease;
-}
-
-.color-preview {
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: 2px solid #ddd;
     transition: border-color 0.3s ease;
 }
 
@@ -476,6 +467,11 @@ body {
     .layout-grid {
         grid-template-columns: 1fr;
         gap: 8px;
+    }
+
+    .color-input-group input[type="color"],
+    .color-input-wrapper input[type="color"] {
+        width: 60px;
     }
 }
 
@@ -821,6 +817,10 @@ body {
     }
 
     body:not(.light-theme) .controls-panel label {
+        color: #f0f0f0;
+    }
+
+    body:not(.light-theme) .form-group label {
         color: #f0f0f0;
     }
 
