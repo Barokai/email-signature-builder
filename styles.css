@@ -27,7 +27,7 @@ body {
     padding: 15px 20px;
     border-bottom: 1px solid #ddd;
     transition: background-color 0.3s ease, border-color 0.3s ease;
-    height: 80px; /* Explicit height for better positioning */
+    min-height: 80px; /* Use min-height instead of fixed height for flexibility */
 }
 
 .header-content {
@@ -36,6 +36,8 @@ body {
     align-items: center;
     max-width: 1200px;
     margin: 0 auto;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    gap: 10px; /* Add gap between wrapped items */
 }
 
 .logo-title h1 {
@@ -53,6 +55,8 @@ body {
     display: flex;
     align-items: center;
     gap: 15px;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    justify-content: center; /* Center on mobile when wrapped */
 }
 
 .lang-switch {
@@ -80,7 +84,7 @@ body {
 .container {
     display: flex;
     min-height: 100vh;
-    margin-top: 80px; /* Use margin instead of padding for cleaner layout */
+    margin-top: 100px; /* Increased margin to account for flexible header height */
     width: 100%;
 }
 
@@ -95,7 +99,7 @@ body {
     overflow-y: auto;
     position: fixed;
     left: 0;
-    top: 80px;
+    top: 100px; /* Adjusted to match container margin */
     bottom: 0;
     z-index: 999;
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
@@ -455,34 +459,6 @@ body {
     flex: 1;
 }
 
-/* Responsive: stack layout grid on smaller screens */
-@media (max-width: 768px) {
-    .layout-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-}
-
-@media (max-width: 480px) {
-    .layout-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-
-    .color-input-group input[type="color"],
-    .color-input-wrapper input[type="color"] {
-        width: 60px;
-    }
-}
-
-/* Responsive: stack preview content on smaller screens */
-@media (max-width: 1200px) {
-    .preview-content {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-}
-
 .preview-section,
 .code-section {
     display: flex;
@@ -697,20 +673,48 @@ body {
     }
 }
 
+/* Tablet and smaller desktop screens */
 @media (max-width: 768px) {
+    .header {
+        padding: 10px 15px;
+        min-height: 70px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .logo-title {
+        text-align: center;
+    }
+
+    .header-controls {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
     .container {
         flex-direction: column;
+        margin-top: 120px; /* Increased for taller header on mobile */
     }
 
     .controls-panel {
         position: relative;
         width: 100%;
+        max-width: 100%;
+        min-width: unset;
+        top: auto;
+        bottom: auto;
         height: auto;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     }
 
     .preview-panel {
         margin-left: 0;
         padding: 20px;
+        min-height: auto;
     }
 
     .preview-content {
@@ -731,6 +735,100 @@ body {
         right: auto;
         text-align: center;
         margin-bottom: 20px;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+    .header {
+        padding: 8px 12px;
+    }
+
+    .logo-title h1 {
+        font-size: 1.2rem;
+    }
+
+    .logo-title p {
+        font-size: 0.8rem;
+    }
+
+    .container {
+        margin-top: 130px; /* Further increased for even taller header */
+    }
+
+    .controls-panel {
+        padding: 15px;
+    }
+
+    .preview-panel {
+        padding: 15px;
+    }
+
+    .layout-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .color-input-group input[type="color"],
+    .color-input-wrapper input[type="color"] {
+        width: 60px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Ensure contact fields don't overflow */
+    .contact-field {
+        max-width: 100%;
+    }
+
+    .contact-field .prefix-select {
+        width: 50px;
+        max-width: 50px;
+        font-size: 10px;
+    }
+
+    /* Better text sizing for mobile */
+    .form-group label {
+        font-size: 0.85rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        font-size: 14px; /* Prevent zoom on iOS */
+        padding: 10px 8px;
+    }
+
+    /* Prevent horizontal scrolling */
+    body {
+        overflow-x: hidden;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+    .header {
+        padding: 6px 10px;
+    }
+
+    .container {
+        margin-top: 140px;
+    }
+
+    .controls-panel {
+        padding: 12px;
+    }
+
+    .preview-panel {
+        padding: 12px;
+    }
+
+    .contact-field .prefix-select {
+        width: 45px;
+        max-width: 45px;
     }
 }
 
