@@ -24,7 +24,8 @@ const translations = {
     website: "Website",
     website_placeholder: "https://www.example.com",
     prefixes_title: "Show prefixes in signature",
-    prefixes_help: "When disabled, prefixes (Address:, Tel:, Email:, Web:) are hidden in signature, but input fields remain active.",
+    prefixes_help:
+      "When disabled, prefixes (Address:, Tel:, Email:, Web:) are hidden in signature, but input fields remain active.",
     logo_enabled_title: "Show logo in signature",
     logo_enabled_help: "When disabled, the logo is hidden from the signature output.",
     address_prefix_label: "Address Prefix",
@@ -68,7 +69,8 @@ const translations = {
     custom_layout_title: "Custom Layout Editor",
     custom_template_label: "HTML Template",
     custom_template_placeholder: "Enter your custom HTML template here...",
-    custom_template_help: "Use placeholders like {{name}}, {{title}}, {{company}}, {{logoUrl}}, {{contactInfo}}, {{primaryColor}}, etc.",
+    custom_template_help:
+      "Use placeholders like {{name}}, {{title}}, {{company}}, {{logoUrl}}, {{contactInfo}}, {{primaryColor}}, etc.",
     template_examples_title: "Template Examples",
     example_simple: "Simple Template",
     example_corporate: "Corporate Template",
@@ -124,7 +126,8 @@ const translations = {
     website: "Website",
     website_placeholder: "https://www.example.com",
     prefixes_title: "Präfixe in Signatur anzeigen",
-    prefixes_help: "Wenn deaktiviert, werden die Präfixe (Adresse:, Tel:, E-Mail:, Web:) in der Signatur ausgeblendet, aber die Eingabefelder bleiben aktiv.",
+    prefixes_help:
+      "Wenn deaktiviert, werden die Präfixe (Adresse:, Tel:, E-Mail:, Web:) in der Signatur ausgeblendet, aber die Eingabefelder bleiben aktiv.",
     logo_enabled_title: "Logo in Signatur anzeigen",
     logo_enabled_help: "Wenn deaktiviert, wird das Logo in der Signatur ausgeblendet.",
     address_prefix_label: "Adresse Präfix",
@@ -139,7 +142,8 @@ const translations = {
     secondary_color: "Sekundär",
     text_color: "Text",
     disclaimer_section: "Disclaimer-Texte",
-    disclaimer_help: "Optional: Fügen Sie zusätzliche Texte am Ende der Signatur hinzu (z.B. Datenschutzhinweise, Impressum)",
+    disclaimer_help:
+      "Optional: Fügen Sie zusätzliche Texte am Ende der Signatur hinzu (z.B. Datenschutzhinweise, Impressum)",
     add_disclaimer: "Disclaimer-Text hinzufügen",
     disclaimer_text_label: "Disclaimer-Text",
     disclaimer_format_label: "Format",
@@ -168,7 +172,8 @@ const translations = {
     custom_layout_title: "Benutzerdefinierter Layout-Editor",
     custom_template_label: "HTML Template",
     custom_template_placeholder: "Geben Sie hier Ihr benutzerdefiniertes HTML-Template ein...",
-    custom_template_help: "Verwenden Sie Platzhalter wie {{name}}, {{title}}, {{company}}, {{logoUrl}}, {{contactInfo}}, {{primaryColor}}, etc.",
+    custom_template_help:
+      "Verwenden Sie Platzhalter wie {{name}}, {{title}}, {{company}}, {{logoUrl}}, {{contactInfo}}, {{primaryColor}}, etc.",
     template_examples_title: "Template-Beispiele",
     example_simple: "Einfaches Template",
     example_corporate: "Corporate Template",
@@ -208,36 +213,36 @@ const translations = {
 class SignatureConfig {
   constructor() {
     this.personal = {
-      name: '',
-      title: '',
-      company: '',
-      address: '',
+      name: "",
+      title: "",
+      company: "",
+      address: "",
       addressSingleLine: false,
-      phone: '',
-      email: '',
-      website: ''
+      phone: "",
+      email: "",
+      website: ""
     };
     this.design = {
-      logoUrl: '',
+      logoUrl: "",
       logoEnabled: true,
-      primaryColor: '#3498db',
-      secondaryColor: '#7f8c8d',
-      textColor: '#666666',
-      primaryFont: 'Arial, sans-serif',
-      secondaryFont: 'Arial, sans-serif'
+      primaryColor: "#3498db",
+      secondaryColor: "#7f8c8d",
+      textColor: "#666666",
+      primaryFont: "Arial, sans-serif",
+      secondaryFont: "Arial, sans-serif"
     };
     this.prefixes = {
       enabled: true,
-      address: '📍',
-      phone: 'Tel:',
-      email: 'E-Mail:',
-      website: 'Web:'
+      address: "📍",
+      phone: "Tel:",
+      email: "E-Mail:",
+      website: "Web:"
     };
     this.disclaimers = [];
-    this.layout = 'classic';
+    this.layout = "classic";
     this.customLayout = {
       enabled: false,
-      template: ''
+      template: ""
     };
   }
 
@@ -247,7 +252,7 @@ class SignatureConfig {
 
     this.personal.name = nameInput.value || t.name_placeholder;
     this.personal.title = titleInput.value || t.title_placeholder;
-    this.personal.company = companyInput.value || '';
+    this.personal.company = companyInput.value || "";
     this.personal.address = addressInput.value || t.address_placeholder;
     this.personal.addressSingleLine = addressSingleLineInput ? addressSingleLineInput.checked : false;
     this.personal.phone = phoneInput.value || t.phone_placeholder;
@@ -270,10 +275,10 @@ class SignatureConfig {
 
     // Update disclaimers from form
     this.disclaimers = [];
-    document.querySelectorAll('.disclaimer-item').forEach((item, index) => {
-      const text = item.querySelector('.disclaimer-text').value;
-      const format = item.querySelector('.disclaimer-format').value;
-      const color = item.querySelector('.disclaimer-color').value;
+    document.querySelectorAll(".disclaimer-item").forEach((item, index) => {
+      const text = item.querySelector(".disclaimer-text").value;
+      const format = item.querySelector(".disclaimer-format").value;
+      const color = item.querySelector(".disclaimer-color").value;
       if (text.trim()) {
         this.disclaimers.push({ text: text.trim(), format, color });
       }
@@ -284,20 +289,26 @@ class SignatureConfig {
 }
 
 // Global state
-let currentLanguage = localStorage.getItem('emailSignatureLanguage') || 'de';
-let currentTheme = localStorage.getItem('emailSignatureTheme') || 'system';
-let currentLayout = 'classic';
+let currentLanguage = localStorage.getItem("emailSignatureLanguage") || "de";
+let currentTheme = localStorage.getItem("emailSignatureTheme") || "system";
+let currentLayout = "classic";
 let signatureConfig = new SignatureConfig();
 
 // Input elements - will be initialized after DOM loads
 let nameInput, titleInput, companyInput, addressInput, addressSingleLineInput, phoneInput, emailInput, websiteInput;
-let logoInput, logoEnabledInput, primaryColorInput, secondaryColorInput, textColorInput, primaryFontInput, secondaryFontInput;
+let logoInput,
+  logoEnabledInput,
+  primaryColorInput,
+  secondaryColorInput,
+  textColorInput,
+  primaryFontInput,
+  secondaryFontInput;
 let previewContainer, usePrefixesInput, addressPrefixInput, phonePrefixInput, emailPrefixInput, websitePrefixInput;
 let layoutOptions, customTemplateInput, customLayoutSection;
 let disclaimersContainer, addDisclaimerBtn;
 
 // Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", function () {
   initializeElements();
   initializeLanguage();
   initializeTheme();
@@ -324,33 +335,33 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Initialize DOM elements
 function initializeElements() {
-  nameInput = document.getElementById('name');
-  titleInput = document.getElementById('title');
-  companyInput = document.getElementById('company');
-  addressInput = document.getElementById('address');
-  addressSingleLineInput = document.getElementById('addressSingleLine');
-  phoneInput = document.getElementById('phone');
-  emailInput = document.getElementById('email');
-  websiteInput = document.getElementById('website');
-  logoInput = document.getElementById('logoUrl');
-  logoEnabledInput = document.getElementById('logoEnabled');
-  primaryColorInput = document.getElementById('primaryColor');
-  secondaryColorInput = document.getElementById('secondaryColor');
-  textColorInput = document.getElementById('textColor');
-  primaryFontInput = document.getElementById('primaryFont');
-  secondaryFontInput = document.getElementById('secondaryFont');
-  previewContainer = document.getElementById('signaturePreview');
+  nameInput = document.getElementById("name");
+  titleInput = document.getElementById("title");
+  companyInput = document.getElementById("company");
+  addressInput = document.getElementById("address");
+  addressSingleLineInput = document.getElementById("addressSingleLine");
+  phoneInput = document.getElementById("phone");
+  emailInput = document.getElementById("email");
+  websiteInput = document.getElementById("website");
+  logoInput = document.getElementById("logoUrl");
+  logoEnabledInput = document.getElementById("logoEnabled");
+  primaryColorInput = document.getElementById("primaryColor");
+  secondaryColorInput = document.getElementById("secondaryColor");
+  textColorInput = document.getElementById("textColor");
+  primaryFontInput = document.getElementById("primaryFont");
+  secondaryFontInput = document.getElementById("secondaryFont");
+  previewContainer = document.getElementById("signaturePreview");
 
   // Prefix controls
-  usePrefixesInput = document.getElementById('usePrefixes');
-  addressPrefixInput = document.getElementById('addressPrefix');
-  phonePrefixInput = document.getElementById('phonePrefix');
-  emailPrefixInput = document.getElementById('emailPrefix');
-  websitePrefixInput = document.getElementById('websitePrefix');
+  usePrefixesInput = document.getElementById("usePrefixes");
+  addressPrefixInput = document.getElementById("addressPrefix");
+  phonePrefixInput = document.getElementById("phonePrefix");
+  emailPrefixInput = document.getElementById("emailPrefix");
+  websitePrefixInput = document.getElementById("websitePrefix");
 
   // Disclaimer controls
-  disclaimersContainer = document.getElementById('disclaimersContainer');
-  addDisclaimerBtn = document.getElementById('addDisclaimerBtn');
+  disclaimersContainer = document.getElementById("disclaimersContainer");
+  addDisclaimerBtn = document.getElementById("addDisclaimerBtn");
 
   // Debug: Check if elements exist
   if (!disclaimersContainer) {
@@ -361,9 +372,9 @@ function initializeElements() {
   }
 
   // Layout options
-  layoutOptions = document.querySelectorAll('.layout-option');
-  customTemplateInput = document.getElementById('customTemplate');
-  customLayoutSection = document.getElementById('customLayoutSection');
+  layoutOptions = document.querySelectorAll(".layout-option");
+  customTemplateInput = document.getElementById("customTemplate");
+  customLayoutSection = document.getElementById("customLayoutSection");
 }
 
 // Language functions
@@ -373,7 +384,7 @@ function initializeLanguage() {
 
 function switchLanguage(lang) {
   currentLanguage = lang;
-  localStorage.setItem('emailSignatureLanguage', lang);
+  localStorage.setItem("emailSignatureLanguage", lang);
   updateLanguage();
   updatePreview();
 }
@@ -382,10 +393,10 @@ function updateLanguage() {
   const t = translations[currentLanguage];
 
   // Update all translatable elements
-  document.querySelectorAll('[data-i18n]').forEach(element => {
-    const key = element.getAttribute('data-i18n');
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
     if (t[key]) {
-      if (element.tagName === 'INPUT' && element.type !== 'button') {
+      if (element.tagName === "INPUT" && element.type !== "button") {
         element.placeholder = t[key];
       } else {
         element.textContent = t[key];
@@ -394,8 +405,8 @@ function updateLanguage() {
   });
 
   // Update language toggle buttons
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.lang === currentLanguage);
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === currentLanguage);
   });
 
   // Update document title
@@ -408,72 +419,72 @@ function initializeTheme() {
 }
 
 function toggleTheme() {
-  if (currentTheme === 'system') {
-    currentTheme = 'dark';
-  } else if (currentTheme === 'dark') {
-    currentTheme = 'light';
+  if (currentTheme === "system") {
+    currentTheme = "dark";
+  } else if (currentTheme === "dark") {
+    currentTheme = "light";
   } else {
-    currentTheme = 'system';
+    currentTheme = "system";
   }
 
-  localStorage.setItem('emailSignatureTheme', currentTheme);
+  localStorage.setItem("emailSignatureTheme", currentTheme);
   applyTheme();
 }
 
 function applyTheme() {
   const body = document.body;
-  const themeBtn = document.querySelector('.theme-btn');
+  const themeBtn = document.querySelector(".theme-btn");
 
   // Remove existing theme classes
-  body.classList.remove('light-theme', 'dark-theme');
+  body.classList.remove("light-theme", "dark-theme");
 
-  if (currentTheme === 'light') {
-    body.classList.add('light-theme');
-    themeBtn.textContent = '☀️';
-  } else if (currentTheme === 'dark') {
-    body.classList.add('dark-theme');
-    themeBtn.textContent = '🌙';
+  if (currentTheme === "light") {
+    body.classList.add("light-theme");
+    themeBtn.textContent = "☀️";
+  } else if (currentTheme === "dark") {
+    body.classList.add("dark-theme");
+    themeBtn.textContent = "🌙";
   } else {
     // System preference
-    themeBtn.textContent = '💻';
+    themeBtn.textContent = "💻";
   }
 }
 
 // Bind event listeners
 function bindEvents() {
   // Input change events for live preview
-  nameInput.addEventListener('input', updatePreview);
-  nameInput.addEventListener('input', updateLogoPlaceholder);
-  titleInput.addEventListener('input', updatePreview);
-  companyInput.addEventListener('input', updatePreview);
-  addressInput.addEventListener('input', updatePreview);
-  addressSingleLineInput.addEventListener('change', updatePreview);
-  phoneInput.addEventListener('input', updatePreview);
-  emailInput.addEventListener('input', updatePreview);
-  websiteInput.addEventListener('input', updatePreview);
-  logoInput.addEventListener('input', updatePreview);
-  primaryColorInput.addEventListener('change', updatePreview);
-  primaryColorInput.addEventListener('change', updateLogoPlaceholder);
-  secondaryColorInput.addEventListener('change', updatePreview);
-  secondaryColorInput.addEventListener('change', updateLogoPlaceholder);
-  textColorInput.addEventListener('change', updatePreview);
-  primaryFontInput.addEventListener('change', updatePreview);
-  secondaryFontInput.addEventListener('change', updatePreview);
+  nameInput.addEventListener("input", updatePreview);
+  nameInput.addEventListener("input", updateLogoPlaceholder);
+  titleInput.addEventListener("input", updatePreview);
+  companyInput.addEventListener("input", updatePreview);
+  addressInput.addEventListener("input", updatePreview);
+  addressSingleLineInput.addEventListener("change", updatePreview);
+  phoneInput.addEventListener("input", updatePreview);
+  emailInput.addEventListener("input", updatePreview);
+  websiteInput.addEventListener("input", updatePreview);
+  logoInput.addEventListener("input", updatePreview);
+  primaryColorInput.addEventListener("change", updatePreview);
+  primaryColorInput.addEventListener("change", updateLogoPlaceholder);
+  secondaryColorInput.addEventListener("change", updatePreview);
+  secondaryColorInput.addEventListener("change", updateLogoPlaceholder);
+  textColorInput.addEventListener("change", updatePreview);
+  primaryFontInput.addEventListener("change", updatePreview);
+  secondaryFontInput.addEventListener("change", updatePreview);
 
   // Prefix controls
-  usePrefixesInput.addEventListener('change', updatePreview);
-  usePrefixesInput.addEventListener('change', togglePrefixes);
-  logoEnabledInput.addEventListener('change', updatePreview);
-  addressPrefixInput.addEventListener('change', updatePreview);
-  phonePrefixInput.addEventListener('change', updatePreview);
-  emailPrefixInput.addEventListener('change', updatePreview);
-  websitePrefixInput.addEventListener('change', updatePreview);
+  usePrefixesInput.addEventListener("change", updatePreview);
+  usePrefixesInput.addEventListener("change", togglePrefixes);
+  logoEnabledInput.addEventListener("change", updatePreview);
+  addressPrefixInput.addEventListener("change", updatePreview);
+  phonePrefixInput.addEventListener("change", updatePreview);
+  emailPrefixInput.addEventListener("change", updatePreview);
+  websitePrefixInput.addEventListener("change", updatePreview);
 
   // Layout selection
   layoutOptions.forEach(option => {
-    option.addEventListener('click', function () {
-      layoutOptions.forEach(opt => opt.classList.remove('active'));
-      this.classList.add('active');
+    option.addEventListener("click", function () {
+      layoutOptions.forEach(opt => opt.classList.remove("active"));
+      this.classList.add("active");
       currentLayout = this.dataset.layout;
       signatureConfig.layout = this.dataset.layout;
       toggleCustomLayoutSection();
@@ -484,7 +495,7 @@ function bindEvents() {
 
   // Custom template input
   if (customTemplateInput) {
-    customTemplateInput.addEventListener('input', function () {
+    customTemplateInput.addEventListener("input", function () {
       signatureConfig.customLayout.template = this.value;
       updatePreview();
       autoSaveSettings();
@@ -492,30 +503,30 @@ function bindEvents() {
   }
 
   // Auto-save on input changes
-  nameInput.addEventListener('input', autoSaveSettings);
-  titleInput.addEventListener('input', autoSaveSettings);
-  companyInput.addEventListener('input', autoSaveSettings);
-  addressInput.addEventListener('input', autoSaveSettings);
-  addressSingleLineInput.addEventListener('change', autoSaveSettings);
-  phoneInput.addEventListener('input', autoSaveSettings);
-  emailInput.addEventListener('input', autoSaveSettings);
-  websiteInput.addEventListener('input', autoSaveSettings);
-  logoInput.addEventListener('input', autoSaveSettings);
-  primaryColorInput.addEventListener('change', autoSaveSettings);
-  secondaryColorInput.addEventListener('change', autoSaveSettings);
-  textColorInput.addEventListener('change', autoSaveSettings);
-  primaryFontInput.addEventListener('change', autoSaveSettings);
-  secondaryFontInput.addEventListener('change', autoSaveSettings);
-  usePrefixesInput.addEventListener('change', autoSaveSettings);
-  logoEnabledInput.addEventListener('change', autoSaveSettings);
-  addressPrefixInput.addEventListener('change', autoSaveSettings);
-  phonePrefixInput.addEventListener('change', autoSaveSettings);
-  emailPrefixInput.addEventListener('change', autoSaveSettings);
-  websitePrefixInput.addEventListener('change', autoSaveSettings);
+  nameInput.addEventListener("input", autoSaveSettings);
+  titleInput.addEventListener("input", autoSaveSettings);
+  companyInput.addEventListener("input", autoSaveSettings);
+  addressInput.addEventListener("input", autoSaveSettings);
+  addressSingleLineInput.addEventListener("change", autoSaveSettings);
+  phoneInput.addEventListener("input", autoSaveSettings);
+  emailInput.addEventListener("input", autoSaveSettings);
+  websiteInput.addEventListener("input", autoSaveSettings);
+  logoInput.addEventListener("input", autoSaveSettings);
+  primaryColorInput.addEventListener("change", autoSaveSettings);
+  secondaryColorInput.addEventListener("change", autoSaveSettings);
+  textColorInput.addEventListener("change", autoSaveSettings);
+  primaryFontInput.addEventListener("change", autoSaveSettings);
+  secondaryFontInput.addEventListener("change", autoSaveSettings);
+  usePrefixesInput.addEventListener("change", autoSaveSettings);
+  logoEnabledInput.addEventListener("change", autoSaveSettings);
+  addressPrefixInput.addEventListener("change", autoSaveSettings);
+  phonePrefixInput.addEventListener("change", autoSaveSettings);
+  emailPrefixInput.addEventListener("change", autoSaveSettings);
+  websitePrefixInput.addEventListener("change", autoSaveSettings);
 
   // Disclaimer controls
   if (addDisclaimerBtn) {
-    addDisclaimerBtn.addEventListener('click', addDisclaimerField);
+    addDisclaimerBtn.addEventListener("click", addDisclaimerField);
   }
 }
 
@@ -524,7 +535,7 @@ function updatePreview() {
   // Update configuration from inputs
   signatureConfig.updateFromInputs();
 
-  let signatureHtml = '';
+  let signatureHtml = "";
 
   // Check if custom layout is enabled
   if (signatureConfig.customLayout.enabled && signatureConfig.customLayout.template) {
@@ -532,16 +543,16 @@ function updatePreview() {
   } else {
     // Generate email-client compatible table-based HTML
     switch (signatureConfig.layout) {
-      case 'classic':
+      case "classic":
         signatureHtml = generateClassicSignature(signatureConfig);
         break;
-      case 'modern':
+      case "modern":
         signatureHtml = generateModernSignature(signatureConfig);
         break;
-      case 'minimal':
+      case "minimal":
         signatureHtml = generateMinimalSignature(signatureConfig);
         break;
-      case 'card':
+      case "card":
         signatureHtml = generateCardSignature(signatureConfig);
         break;
     }
@@ -551,7 +562,7 @@ function updatePreview() {
   previewContainer.innerHTML = signatureHtml;
 
   // Update code display
-  const htmlCodeDisplay = document.getElementById('htmlCodeDisplay');
+  const htmlCodeDisplay = document.getElementById("htmlCodeDisplay");
   htmlCodeDisplay.textContent = signatureHtml;
 }
 
@@ -572,65 +583,68 @@ function addDisclaimerField() {
 }
 
 function removeDisclaimerField(button) {
-  button.closest('.disclaimer-item').remove();
+  button.closest(".disclaimer-item").remove();
   updatePreview();
   autoSaveSettings();
 }
 
-function addDisclaimerFieldWithData(text = '', format = 'normal', color = 'text') {
+function addDisclaimerFieldWithData(text = "", format = "normal", color = "text") {
   const t = translations[currentLanguage];
-  const disclaimerIndex = document.querySelectorAll('.disclaimer-item').length;
+  const disclaimerIndex = document.querySelectorAll(".disclaimer-item").length;
 
-  const disclaimerItem = document.createElement('div');
-  disclaimerItem.className = 'disclaimer-item';
+  const disclaimerItem = document.createElement("div");
+  disclaimerItem.className = "disclaimer-item";
   disclaimerItem.innerHTML = `
         <div class="disclaimer-form">
             <div class="form-group">
                 <label for="disclaimerText${disclaimerIndex}">${t.disclaimer_text_label}:</label>
-                <input type="text" class="disclaimer-text" id="disclaimerText${disclaimerIndex}" placeholder="${t.disclaimer_text_label}" value="${text}">
+                <input type="text" class="disclaimer-text" id="disclaimerText${disclaimerIndex}" placeholder="${t.disclaimer_text_label
+    }" value="${text}">
             </div>
             <div class="form-row">
                 <div class="form-group">
                     <label for="disclaimerFormat${disclaimerIndex}">${t.disclaimer_format_label}:</label>
                     <select class="disclaimer-format" id="disclaimerFormat${disclaimerIndex}">
-                        <option value="normal" ${format === 'normal' ? 'selected' : ''}>${t.format_normal}</option>
-                        <option value="bold" ${format === 'bold' ? 'selected' : ''}>${t.format_bold}</option>
-                        <option value="italic" ${format === 'italic' ? 'selected' : ''}>${t.format_italic}</option>
+                        <option value="normal" ${format === "normal" ? "selected" : ""}>${t.format_normal}</option>
+                        <option value="bold" ${format === "bold" ? "selected" : ""}>${t.format_bold}</option>
+                        <option value="italic" ${format === "italic" ? "selected" : ""}>${t.format_italic}</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label for="disclaimerColor${disclaimerIndex}">${t.disclaimer_color_label}:</label>
                     <select class="disclaimer-color" id="disclaimerColor${disclaimerIndex}">
-                        <option value="primary" ${color === 'primary' ? 'selected' : ''}>${t.color_primary}</option>
-                        <option value="secondary" ${color === 'secondary' ? 'selected' : ''}>${t.color_secondary}</option>
-                        <option value="text" ${color === 'text' ? 'selected' : ''}>${t.color_text}</option>
+                        <option value="primary" ${color === "primary" ? "selected" : ""}>${t.color_primary}</option>
+                        <option value="secondary" ${color === "secondary" ? "selected" : ""}>${t.color_secondary
+    }</option>
+                        <option value="text" ${color === "text" ? "selected" : ""}>${t.color_text}</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <button type="button" class="btn btn-danger btn-small remove-disclaimer-btn" onclick="removeDisclaimerField(this)">${t.remove_disclaimer}</button>
+                    <button type="button" class="btn btn-danger btn-small remove-disclaimer-btn" onclick="removeDisclaimerField(this)">${t.remove_disclaimer
+    }</button>
                 </div>
             </div>
         </div>
     `;
 
   if (!disclaimersContainer) {
-    console.error('disclaimersContainer element not found - cannot add disclaimer field');
+    console.error("disclaimersContainer element not found - cannot add disclaimer field");
     return;
   }
 
   disclaimersContainer.appendChild(disclaimerItem);
 
   // Add event listeners for the new disclaimer fields
-  const textInput = disclaimerItem.querySelector('.disclaimer-text');
-  const formatSelect = disclaimerItem.querySelector('.disclaimer-format');
-  const colorSelect = disclaimerItem.querySelector('.disclaimer-color');
+  const textInput = disclaimerItem.querySelector(".disclaimer-text");
+  const formatSelect = disclaimerItem.querySelector(".disclaimer-format");
+  const colorSelect = disclaimerItem.querySelector(".disclaimer-color");
 
-  textInput.addEventListener('input', updatePreview);
-  textInput.addEventListener('input', autoSaveSettings);
-  formatSelect.addEventListener('change', updatePreview);
-  formatSelect.addEventListener('change', autoSaveSettings);
-  colorSelect.addEventListener('change', updatePreview);
-  colorSelect.addEventListener('change', autoSaveSettings);
+  textInput.addEventListener("input", updatePreview);
+  textInput.addEventListener("input", autoSaveSettings);
+  formatSelect.addEventListener("change", updatePreview);
+  formatSelect.addEventListener("change", autoSaveSettings);
+  colorSelect.addEventListener("change", updatePreview);
+  colorSelect.addEventListener("change", autoSaveSettings);
 
   if (text) {
     updatePreview();
@@ -640,18 +654,18 @@ function addDisclaimerFieldWithData(text = '', format = 'normal', color = 'text'
 
 function generateDisclaimersHtml(config) {
   if (!config.disclaimers || config.disclaimers.length === 0) {
-    return '';
+    return "";
   }
 
-  let disclaimersHtml = '';
+  let disclaimersHtml = "";
   config.disclaimers.forEach(disclaimer => {
     if (disclaimer.text.trim()) {
       let color = config.design.primaryColor;
       switch (disclaimer.color) {
-        case 'secondary':
+        case "secondary":
           color = config.design.secondaryColor;
           break;
-        case 'text':
+        case "text":
           color = config.design.textColor;
           break;
         default:
@@ -659,10 +673,10 @@ function generateDisclaimersHtml(config) {
       }
 
       let style = `color: ${color}; font-size: 11px; margin-top: 8px;`;
-      if (disclaimer.format === 'bold') {
-        style += ' font-weight: bold;';
-      } else if (disclaimer.format === 'italic') {
-        style += ' font-style: italic;';
+      if (disclaimer.format === "bold") {
+        style += " font-weight: bold;";
+      } else if (disclaimer.format === "italic") {
+        style += " font-style: italic;";
       }
 
       disclaimersHtml += `<div style="${style}">${disclaimer.text}</div>`;
@@ -676,11 +690,11 @@ function generateDisclaimersHtml(config) {
 // Helper function to format website URL for display (strip https://)
 function formatWebsiteDisplay(website) {
   if (!website || !website.trim()) return website;
-  return website.replace(/^https?:\/\//, '');
+  return website.replace(/^https?:\/\//, "");
 }
 
 function generateContactInfo(config) {
-  let contactHtml = '';
+  let contactHtml = "";
   const { personal, design, prefixes } = config;
 
   // Create table for aligned contact info (address, phone, email, website)
@@ -688,17 +702,23 @@ function generateContactInfo(config) {
 
   // Address
   if (personal.address && personal.address.trim()) {
-    const addressPrefix = prefixes.enabled ? prefixes.address : '';
+    const addressPrefix = prefixes.enabled ? prefixes.address : "";
     let addressContent;
 
     if (personal.addressSingleLine) {
       // Single line: join with commas
-      const addressLines = personal.address.split('\n').map(line => line.trim()).filter(line => line);
-      addressContent = addressLines.join(', ');
+      const addressLines = personal.address
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line);
+      addressContent = addressLines.join(", ");
     } else {
       // Multi-line: join with <br> tags
-      const addressLines = personal.address.split('\n').map(line => line.trim()).filter(line => line);
-      addressContent = addressLines.join('<br>');
+      const addressLines = personal.address
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line);
+      addressContent = addressLines.join("<br>");
     }
 
     contactItems.push({
@@ -709,8 +729,8 @@ function generateContactInfo(config) {
 
   // Phone
   if (personal.phone && personal.phone.trim()) {
-    const phonePrefix = prefixes.enabled ? prefixes.phone : '';
-    const phoneLink = personal.phone.replace(/\s+/g, '').replace(/[^\d+]/g, '');
+    const phonePrefix = prefixes.enabled ? prefixes.phone : "";
+    const phoneLink = personal.phone.replace(/\s+/g, "").replace(/[^\d+]/g, "");
     contactItems.push({
       prefix: phonePrefix,
       content: `<a href="tel:${phoneLink}" style="color: ${design.textColor}; text-decoration: none; font-family: ${design.secondaryFont};">${personal.phone}</a>`
@@ -719,7 +739,7 @@ function generateContactInfo(config) {
 
   // Email
   if (personal.email && personal.email.trim()) {
-    const emailPrefix = prefixes.enabled ? prefixes.email : '';
+    const emailPrefix = prefixes.enabled ? prefixes.email : "";
     contactItems.push({
       prefix: emailPrefix,
       content: `<a href="mailto:${personal.email}" style="color: ${design.textColor}; text-decoration: none; font-family: ${design.secondaryFont};">${personal.email}</a>`
@@ -728,9 +748,9 @@ function generateContactInfo(config) {
 
   // Website
   if (personal.website && personal.website.trim()) {
-    const websiteUrl = personal.website.startsWith('http') ? personal.website : `https://${personal.website}`;
+    const websiteUrl = personal.website.startsWith("http") ? personal.website : `https://${personal.website}`;
     const websiteDisplayText = formatWebsiteDisplay(personal.website);
-    const websitePrefix = prefixes.enabled ? prefixes.website : '';
+    const websitePrefix = prefixes.enabled ? prefixes.website : "";
     contactItems.push({
       prefix: websitePrefix,
       content: `<a href="${websiteUrl}" style="color: ${design.textColor}; text-decoration: none; font-family: ${design.secondaryFont};" target="_blank">${websiteDisplayText}</a>`
@@ -747,7 +767,7 @@ function generateContactInfo(config) {
           // Estimate content width only: emojis ~16px, regular chars ~7px
           const emojiCount = (item.prefix.match(/[\u{1F300}-\u{1F9FF}]/gu) || []).length;
           const regularChars = item.prefix.length - emojiCount;
-          const estimatedWidth = (emojiCount * 16) + (regularChars * 7); // Content width only, CSS handles padding
+          const estimatedWidth = emojiCount * 16 + regularChars * 7; // Content width only, CSS handles padding
           maxPrefixLength = Math.max(maxPrefixLength, estimatedWidth);
         }
       });
@@ -760,17 +780,18 @@ function generateContactInfo(config) {
 
     contactHtml += '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; margin: 0;">';
     contactItems.forEach(item => {
-      const prefixCell = prefixes.enabled && item.prefix ?
-        `<td style="padding: 0 4px 0 0; vertical-align: top; width: ${prefixWidth}px; color: ${design.textColor}; font-size: 13px; line-height: 1.4; font-family: ${design.secondaryFont};">${item.prefix}</td>` :
-        '';
-      const contentPadding = prefixes.enabled && item.prefix ? 'padding: 0;' : 'padding: 0;';
+      const prefixCell =
+        prefixes.enabled && item.prefix
+          ? `<td style="padding: 0 4px 0 0; vertical-align: top; width: ${prefixWidth}px; color: ${design.textColor}; font-size: 13px; line-height: 1.4; font-family: ${design.secondaryFont};">${item.prefix}</td>`
+          : "";
+      const contentPadding = prefixes.enabled && item.prefix ? "padding: 0;" : "padding: 0;";
 
       contactHtml += `<tr>
                 ${prefixCell}
                 <td style="${contentPadding} vertical-align: top; color: ${design.textColor}; font-size: 13px; line-height: 1.4; font-family: ${design.secondaryFont};">${item.content}</td>
             </tr>`;
     });
-    contactHtml += '</table>';
+    contactHtml += "</table>";
   }
 
   return contactHtml;
@@ -783,16 +804,19 @@ function generateClassicSignature(config) {
   const { personal, design } = config;
 
   // Company line (only shown if company is provided)
-  const companyLine = personal.company && personal.company.trim() ?
-    `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>` : '';
+  const companyLine =
+    personal.company && personal.company.trim()
+      ? `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>`
+      : "";
 
   // Logo cell (only shown if logo is enabled)
-  const logoCell = design.logoEnabled ?
-    `<td style="padding: 0; vertical-align: middle; width: 90px;">
+  const logoCell = design.logoEnabled
+    ? `<td style="padding: 0; vertical-align: middle; width: 90px;">
             <img src="${design.logoUrl}" alt="Logo" style="display: block; width: 80px; height: auto; border: 0; border-radius: 4px;" width="80">
-        </td>` : '';
+        </td>`
+    : "";
 
-  const textPadding = design.logoEnabled ? 'padding: 0 0 0 20px;' : 'padding: 0;';
+  const textPadding = design.logoEnabled ? "padding: 0 0 0 20px;" : "padding: 0;";
 
   return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important;">
     <tr>
@@ -822,12 +846,15 @@ function generateModernSignature(config) {
   const { personal, design } = config;
 
   // Company line (only shown if company is provided)
-  const companyLine = personal.company && personal.company.trim() ?
-    `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>` : '';
+  const companyLine =
+    personal.company && personal.company.trim()
+      ? `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>`
+      : "";
 
   // Logo section (only shown if logo is enabled)
-  const logoSection = design.logoEnabled ?
-    `<img src="${design.logoUrl}" alt="Logo" style="display: block; width: 120px; height: auto; border: 0; border-radius: 6px; margin: 0 0 15px 0;" width="120">` : '';
+  const logoSection = design.logoEnabled
+    ? `<img src="${design.logoUrl}" alt="Logo" style="display: block; width: 120px; height: auto; border: 0; border-radius: 6px; margin: 0 0 15px 0;" width="120">`
+    : "";
 
   return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important;">
     <tr>
@@ -857,7 +884,7 @@ function generateCustomSignature(config) {
   customHtml = customHtml.replace(/{{name}}/g, personal.name);
   customHtml = customHtml.replace(/{{title}}/g, personal.title);
   customHtml = customHtml.replace(/{{company}}/g, personal.company);
-  customHtml = customHtml.replace(/{{address}}/g, personal.address.replace(/\n/g, '<br>'));
+  customHtml = customHtml.replace(/{{address}}/g, personal.address.replace(/\n/g, "<br>"));
   customHtml = customHtml.replace(/{{phone}}/g, personal.phone);
   customHtml = customHtml.replace(/{{email}}/g, personal.email);
   customHtml = customHtml.replace(/{{website}}/g, personal.website);
@@ -877,8 +904,10 @@ function generateCustomSignature(config) {
   customHtml = customHtml.replace(/{{disclaimers}}/g, disclaimersHtml);
 
   // Company line (conditional)
-  const companyLine = personal.company && personal.company.trim() ?
-    `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>` : '';
+  const companyLine =
+    personal.company && personal.company.trim()
+      ? `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>`
+      : "";
   customHtml = customHtml.replace(/{{companyLine}}/g, companyLine);
 
   return customHtml;
@@ -890,12 +919,15 @@ function generateMinimalSignature(config) {
   const disclaimersHtml = generateDisclaimersHtml(config);
 
   // Company line (only shown if company is provided)
-  const companyLine = config.personal.company && config.personal.company.trim() ?
-    `<div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.secondaryFont};">${config.personal.company}</div>` : '';
+  const companyLine =
+    config.personal.company && config.personal.company.trim()
+      ? `<div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.secondaryFont};">${config.personal.company}</div>`
+      : "";
 
   // Logo section (only shown if logo is enabled)
-  const logoSection = config.design.logoEnabled ?
-    `<img src="${config.design.logoUrl}" alt="Logo" style="display: block; width: 60px; height: 60px; border: 0; border-radius: 50%; margin: 10px 0 0 0; object-fit: cover;" width="60" height="60">` : '';
+  const logoSection = config.design.logoEnabled
+    ? `<img src="${config.design.logoUrl}" alt="Logo" style="display: block; width: 60px; height: 60px; border: 0; border-radius: 50%; margin: 10px 0 0 0; object-fit: cover;" width="60" height="60">`
+    : "";
 
   return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border-left: 4px solid ${config.design.primaryColor};">
     <tr>
@@ -917,17 +949,20 @@ function generateCardSignature(config) {
   const disclaimersHtml = generateDisclaimersHtml(config);
 
   // Company line (only shown if company is provided)
-  const companyLine = config.personal.company && config.personal.company.trim() ?
-    `<div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.secondaryFont};">${config.personal.company}</div>` : '';
+  const companyLine =
+    config.personal.company && config.personal.company.trim()
+      ? `<div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.secondaryFont};">${config.personal.company}</div>`
+      : "";
 
   // Logo section (only shown if logo is enabled)
-  const logoColumn = config.design.logoEnabled ?
-    `<td style="padding: 0; vertical-align: top; width: 90px;">
+  const logoColumn = config.design.logoEnabled
+    ? `<td style="padding: 0; vertical-align: top; width: 90px;">
             <img src="${config.design.logoUrl}" alt="Logo" style="display: block; width: 70px; height: auto; border: 0; border-radius: 8px;" width="70">
-        </td>` : '';
+        </td>`
+    : "";
 
   // Adjust content column padding based on logo visibility
-  const contentPadding = config.design.logoEnabled ? '0 0 0 20px' : '0';
+  const contentPadding = config.design.logoEnabled ? "0 0 0 20px" : "0";
 
   return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fafafa; padding: 20px; max-width: 500px; margin: 15px;">
     <tr>
@@ -953,8 +988,8 @@ function generateCardSignature(config) {
 // Copy signature to clipboard
 async function copySignature() {
   const t = translations[currentLanguage];
-  const previewContainer = document.getElementById('previewContainer');
-  const htmlCodeDisplay = document.getElementById('htmlCodeDisplay');
+  const previewContainer = document.getElementById("previewContainer");
+  const htmlCodeDisplay = document.getElementById("htmlCodeDisplay");
 
   try {
     // Get the clean HTML code from the code display
@@ -962,11 +997,11 @@ async function copySignature() {
 
     // For modern browsers with Clipboard API
     if (navigator.clipboard && window.ClipboardItem) {
-      const blob = new Blob([htmlToCopy], { type: 'text/html' });
-      const textBlob = new Blob([htmlToCopy], { type: 'text/plain' });
+      const blob = new Blob([htmlToCopy], { type: "text/html" });
+      const textBlob = new Blob([htmlToCopy], { type: "text/plain" });
       const clipboardItem = new ClipboardItem({
-        'text/html': blob,
-        'text/plain': textBlob
+        "text/html": blob,
+        "text/plain": textBlob
       });
       await navigator.clipboard.write([clipboardItem]);
     } else {
@@ -975,39 +1010,38 @@ async function copySignature() {
     }
 
     // Visual feedback
-    previewContainer.classList.add('copying');
-    const copyButton = document.querySelector('.preview-panel .btn-primary');
+    previewContainer.classList.add("copying");
+    const copyButton = document.querySelector(".preview-panel .btn-primary");
     const originalText = copyButton.textContent;
     copyButton.textContent = t.copied;
 
     setTimeout(() => {
-      previewContainer.classList.remove('copying');
+      previewContainer.classList.remove("copying");
       copyButton.textContent = originalText;
     }, 1500);
-
   } catch (err) {
-    console.error('Error copying signature:', err);
+    console.error("Error copying signature:", err);
 
     // Fallback: Copy the HTML code text
     try {
-      const htmlCodeDisplay = document.getElementById('htmlCodeDisplay');
+      const htmlCodeDisplay = document.getElementById("htmlCodeDisplay");
       const range = document.createRange();
       range.selectNode(htmlCodeDisplay);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
 
-      document.execCommand('copy');
+      document.execCommand("copy");
       selection.removeAllRanges();
 
       // Visual feedback
-      previewContainer.classList.add('copying');
-      const copyButton = document.querySelector('.preview-panel .btn-primary');
+      previewContainer.classList.add("copying");
+      const copyButton = document.querySelector(".preview-panel .btn-primary");
       const originalText = copyButton.textContent;
       copyButton.textContent = t.copied;
 
       setTimeout(() => {
-        previewContainer.classList.remove('copying');
+        previewContainer.classList.remove("copying");
         copyButton.textContent = originalText;
       }, 1500);
     } catch (fallbackErr) {
@@ -1022,10 +1056,10 @@ function saveSettings() {
 
   // Get disclaimers from the form
   const disclaimers = [];
-  document.querySelectorAll('.disclaimer-item').forEach(item => {
-    const text = item.querySelector('.disclaimer-text').value;
-    const format = item.querySelector('.disclaimer-format').value;
-    const color = item.querySelector('.disclaimer-color').value;
+  document.querySelectorAll(".disclaimer-item").forEach(item => {
+    const text = item.querySelector(".disclaimer-text").value;
+    const format = item.querySelector(".disclaimer-format").value;
+    const color = item.querySelector(".disclaimer-color").value;
     if (text.trim()) {
       disclaimers.push({ text: text.trim(), format, color });
     }
@@ -1058,10 +1092,10 @@ function saveSettings() {
     theme: currentTheme
   };
 
-  localStorage.setItem('emailSignatureSettings', JSON.stringify(settings));
+  localStorage.setItem("emailSignatureSettings", JSON.stringify(settings));
 
   // Visual feedback
-  const saveBtn = document.querySelector('.btn-success');
+  const saveBtn = document.querySelector(".btn-success");
   const originalText = saveBtn.textContent;
   saveBtn.textContent = t.saved;
 
@@ -1095,32 +1129,36 @@ function autoSaveSettings() {
       language: currentLanguage,
       theme: currentTheme
     };
-    localStorage.setItem('emailSignatureSettings', JSON.stringify(settings));
+    localStorage.setItem("emailSignatureSettings", JSON.stringify(settings));
   }, 1000);
 }
 
 // Load settings from localStorage
 function loadSettings() {
-  const saved = localStorage.getItem('emailSignatureSettings');
+  const saved = localStorage.getItem("emailSignatureSettings");
   if (!saved) return;
 
   try {
     const settings = JSON.parse(saved);
 
-    nameInput.value = settings.name || '';
-    titleInput.value = settings.title || '';
-    companyInput.value = settings.company || '';
-    addressInput.value = settings.address || '';
+    nameInput.value = settings.name || "";
+    titleInput.value = settings.title || "";
+    companyInput.value = settings.company || "";
+    addressInput.value = settings.address || "";
     addressSingleLineInput.checked = settings.addressSingleLine || false;
-    phoneInput.value = settings.phone || '';
-    emailInput.value = settings.email || '';
-    websiteInput.value = settings.website || '';
-    primaryColorInput.value = settings.primaryColor || '#3498db';
-    secondaryColorInput.value = settings.secondaryColor || '#7f8c8d';
-    textColorInput.value = settings.textColor || '#666666';
+    phoneInput.value = settings.phone || "";
+    emailInput.value = settings.email || "";
+    websiteInput.value = settings.website || "";
+    primaryColorInput.value = settings.primaryColor || "#3498db";
+    secondaryColorInput.value = settings.secondaryColor || "#7f8c8d";
+    textColorInput.value = settings.textColor || "#666666";
 
     // Set logo after primary color to ensure dynamic placeholder
-    const defaultLogoUrl = generatePlaceholderLogoUrl(primaryColorInput.value, secondaryColorInput.value, nameInput.value);
+    const defaultLogoUrl = generatePlaceholderLogoUrl(
+      primaryColorInput.value,
+      secondaryColorInput.value,
+      nameInput.value
+    );
     logoInput.value = settings.logoUrl || defaultLogoUrl;
     logoInput.placeholder = defaultLogoUrl;
 
@@ -1154,7 +1192,7 @@ function loadSettings() {
     // Load disclaimers
     if (settings.disclaimers && Array.isArray(settings.disclaimers)) {
       // Clear existing disclaimers
-      disclaimersContainer.innerHTML = '';
+      disclaimersContainer.innerHTML = "";
       // Add saved disclaimers
       settings.disclaimers.forEach(disclaimer => {
         addDisclaimerFieldWithData(disclaimer.text, disclaimer.format, disclaimer.color);
@@ -1165,23 +1203,22 @@ function loadSettings() {
       currentLayout = settings.layout;
       signatureConfig.layout = settings.layout;
       layoutOptions.forEach(option => {
-        option.classList.toggle('active', option.dataset.layout === currentLayout);
+        option.classList.toggle("active", option.dataset.layout === currentLayout);
       });
     }
 
     // Load language and theme
     if (settings.language) {
       currentLanguage = settings.language;
-      localStorage.setItem('emailSignatureLanguage', currentLanguage);
+      localStorage.setItem("emailSignatureLanguage", currentLanguage);
     }
 
     if (settings.theme) {
       currentTheme = settings.theme;
-      localStorage.setItem('emailSignatureTheme', currentTheme);
+      localStorage.setItem("emailSignatureTheme", currentTheme);
     }
-
   } catch (e) {
-    console.error('Error loading settings:', e);
+    console.error("Error loading settings:", e);
   }
 }
 
@@ -1189,34 +1226,38 @@ function loadSettings() {
 function resetForm() {
   const t = translations[currentLanguage];
   if (confirm(t.reset_confirm)) {
-    nameInput.value = '';
-    titleInput.value = '';
-    addressInput.value = '';
-    phoneInput.value = '';
-    emailInput.value = '';
-    websiteInput.value = '';
-    primaryColorInput.value = '#3498db';
-    secondaryColorInput.value = '#7f8c8d';
+    nameInput.value = "";
+    titleInput.value = "";
+    addressInput.value = "";
+    phoneInput.value = "";
+    emailInput.value = "";
+    websiteInput.value = "";
+    primaryColorInput.value = "#3498db";
+    secondaryColorInput.value = "#7f8c8d";
 
     // Set logo after primary color to ensure dynamic placeholder
-    const defaultLogoUrl = generatePlaceholderLogoUrl(primaryColorInput.value, secondaryColorInput.value, nameInput.value);
+    const defaultLogoUrl = generatePlaceholderLogoUrl(
+      primaryColorInput.value,
+      secondaryColorInput.value,
+      nameInput.value
+    );
     logoInput.value = defaultLogoUrl;
     logoInput.placeholder = defaultLogoUrl;
-    primaryFontInput.value = 'Arial, sans-serif';
-    secondaryFontInput.value = 'Arial, sans-serif';
+    primaryFontInput.value = "Arial, sans-serif";
+    secondaryFontInput.value = "Arial, sans-serif";
 
-    currentLayout = 'classic';
+    currentLayout = "classic";
     layoutOptions.forEach(option => {
-      option.classList.toggle('active', option.dataset.layout === currentLayout);
+      option.classList.toggle("active", option.dataset.layout === currentLayout);
     });
 
     // Reset prefix settings
     usePrefixesInput.checked = true;
-    phonePrefixInput.value = 'Tel:';
-    emailPrefixInput.value = 'E-Mail:';
-    websitePrefixInput.value = 'Web:';
+    phonePrefixInput.value = "Tel:";
+    emailPrefixInput.value = "E-Mail:";
+    websitePrefixInput.value = "Web:";
 
-    localStorage.removeItem('emailSignatureSettings');
+    localStorage.removeItem("emailSignatureSettings");
     togglePrefixes();
     updatePreview();
   }
@@ -1225,32 +1266,32 @@ function resetForm() {
 // Tab switching functionality
 function showTab(tabName) {
   // Hide all tab contents
-  document.querySelectorAll('.tab-content').forEach(content => {
-    content.classList.remove('active');
+  document.querySelectorAll(".tab-content").forEach(content => {
+    content.classList.remove("active");
   });
 
   // Remove active class from all tabs
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.classList.remove('active');
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.remove("active");
   });
 
   // Show selected tab content
-  const selectedContent = document.getElementById(tabName + '-tab');
+  const selectedContent = document.getElementById(tabName + "-tab");
   if (selectedContent) {
-    selectedContent.classList.add('active');
+    selectedContent.classList.add("active");
   }
 
   // Add active class to clicked tab
   const clickedTab = event ? event.target : document.querySelector(`[onclick="showTab('${tabName}')"]`);
   if (clickedTab) {
-    clickedTab.classList.add('active');
+    clickedTab.classList.add("active");
   }
 }
 
 // Custom Layout Functions
 function toggleCustomLayoutSection() {
-  const isCustomLayout = currentLayout === 'custom';
-  customLayoutSection.style.display = isCustomLayout ? 'block' : 'none';
+  const isCustomLayout = currentLayout === "custom";
+  customLayoutSection.style.display = isCustomLayout ? "block" : "none";
 
   if (isCustomLayout) {
     signatureConfig.customLayout.enabled = true;
@@ -1264,10 +1305,10 @@ function toggleCustomLayoutSection() {
 
 // Load template examples
 function loadTemplateExample(type) {
-  let template = '';
+  let template = "";
 
   switch (type) {
-    case 'simple':
+    case "simple":
       template = `<div style="font-family: {{primaryFont}}; color: {{primaryColor}}; padding: 10px;">
     <h2 style="margin: 0; font-size: 18px;">{{name}}</h2>
     <p style="margin: 5px 0; color: {{secondaryColor}};">{{title}}</p>
@@ -1278,7 +1319,7 @@ function loadTemplateExample(type) {
 </div>`;
       break;
 
-    case 'corporate':
+    case "corporate":
       template = `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; font-family: {{secondaryFont}};">
     <tr>
         <td style="padding: 0; vertical-align: top; border-right: 3px solid {{primaryColor}}; padding-right: 15px;">
@@ -1296,7 +1337,7 @@ function loadTemplateExample(type) {
 </table>`;
       break;
 
-    case 'creative':
+    case "creative":
       template = `<div style="background: linear-gradient(135deg, {{primaryColor}}22 0%, {{secondaryColor}}22 100%); padding: 20px; border-radius: 10px; font-family: {{primaryFont}};">
     <div style="display: flex; align-items: center; margin-bottom: 15px;">
         <img src="{{logoUrl}}" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; margin-right: 15px;">
@@ -1320,7 +1361,7 @@ function loadTemplateExample(type) {
 
 // Generate initials from name for logo placeholder
 function generateInitials(name) {
-  if (!name || !name.trim()) return 'LOGO';
+  if (!name || !name.trim()) return "LOGO";
 
   const parts = name.trim().split(/\s+/);
   if (parts.length === 1) {
@@ -1332,10 +1373,10 @@ function generateInitials(name) {
   let initials = parts[0].charAt(0).toUpperCase();
 
   const lastName = parts[parts.length - 1];
-  if (lastName.includes('-')) {
+  if (lastName.includes("-")) {
     // Last name contains hyphen - take first letter of each hyphenated part
-    const hyphenatedParts = lastName.split('-');
-    initials += hyphenatedParts.map(part => part.charAt(0).toUpperCase()).join('');
+    const hyphenatedParts = lastName.split("-");
+    initials += hyphenatedParts.map(part => part.charAt(0).toUpperCase()).join("");
   } else {
     // Regular last name - just take first letter
     initials += lastName.charAt(0).toUpperCase();
@@ -1345,10 +1386,10 @@ function generateInitials(name) {
 }
 
 // Generate dynamic placeholder logo URL based on colors and name
-function generatePlaceholderLogoUrl(primaryColor = '#3498db', secondaryColor = '#7f8c8d', name = '') {
+function generatePlaceholderLogoUrl(primaryColor = "#3498db", secondaryColor = "#7f8c8d", name = "") {
   // Remove the # from colors if present
-  const cleanPrimaryColor = primaryColor.replace('#', '');
-  const cleanSecondaryColor = secondaryColor.replace('#', '');
+  const cleanPrimaryColor = primaryColor.replace("#", "");
+  const cleanSecondaryColor = secondaryColor.replace("#", "");
 
   // Generate initials from name
   const logoText = generateInitials(name);
@@ -1365,7 +1406,7 @@ function updateLogoPlaceholder() {
   logoInput.placeholder = newPlaceholder;
 
   // If the current value is a placeholder URL, update it too
-  if (logoInput.value.includes('placehold.co') || logoInput.value === '') {
+  if (logoInput.value.includes("placehold.co") || logoInput.value === "") {
     logoInput.value = newPlaceholder;
     signatureConfig.design.logoUrl = newPlaceholder;
     updatePreview();

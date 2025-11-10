@@ -1,6 +1,7 @@
 # 📧 Email Signature Builder
 
-A professional email signature generator with live preview, internationalization, dark mode, and multiple predefined layouts.
+A professional email signature generator with live preview, internationalization, dark mode, and multiple predefined
+layouts.
 
 ## 🚀 Core Features
 
@@ -25,7 +26,7 @@ A professional email signature generator with live preview, internationalization
 - **Maintainable Codebase**: Well-organized code with clear separation of concerns
 - **External Stylesheets**: `styles.css` with comprehensive styling and responsive design
 - **External Scripts**: `script.js` with complete application logic and internationalization
-- **Version Management**: Semantic versioning with proper cache busting (currently v1.5.0)
+- **Version Management**: Semantic versioning with proper cache busting (currently v1.7.0)
 - **Easy Customization**: Simple to modify, extend, and maintain
 
 ## 📧 **Signature Features**
@@ -40,16 +41,33 @@ A professional email signature generator with live preview, internationalization
 ### 📝 **Comprehensive Input Fields**
 
 - **Personal Information**:
+
   - **Full Name**: Primary identifier with customizable font
   - **Title/Position**: Professional designation with secondary font options
-  - **Multi-line Address**: Company address with textarea support
+  - **Company Name**: Optional company field with conditional display in signatures
+  - **Multi-line Address**: Company address with textarea support, prefix options, and single-line toggle
 
 - **Contact Information System**:
-  - **📞 Phone**: Dedicated field with extensive prefix options including emojis (📞, Tel:, Phone:, t:, p:, m:)
+  - **� Address**: Multi-line company address with textarea support, prefix options (📍, 🏢, Address:, Adresse:,
+    Location:, Office:, Büro:, A:, a:), and single-line display option
+  - **�📞 Phone**: Dedicated field with extensive prefix options including emojis (📞, Tel:, Phone:, t:, p:, m:)
   - **📧 Email**: Separate field with mailto links and diverse prefixes (📧, ✉️, E-Mail:, @:, e:)
   - **🌐 Website**: URL field with automatic link generation and prefixes (🌐, 🔗, Web:, www:, w:)
   - **Emoji Support**: Modern emoji prefixes for enhanced visual appeal in supported email clients
   - **Prefix Toggle System**: Show/hide prefixes while keeping input fields active
+  - **Address Display Options**: Choose between multi-line (with `<br>` tags) or single-line (comma-separated) format
+
+### ⚠️ **Dynamic Disclaimer System**
+
+- **Multiple Disclaimers**: Add unlimited disclaimer texts to signature footer
+- **Rich Formatting Options**:
+  - **Normal Text**: Standard disclaimer text
+  - **Bold Text**: Emphasized disclaimers for important notices
+  - **Italic Text**: Subtle disclaimers for secondary information
+- **Color Customization**: Choose from primary, secondary, or text colors for each disclaimer
+- **Dynamic Management**: Add and remove disclaimer fields as needed
+- **Legal Compliance**: Perfect for required legal notices, privacy statements, and company disclaimers
+- **Responsive Design**: Disclaimer formatting adapts to different screen sizes and email clients
 
 ### 🎨 **Advanced Styling Options**
 
@@ -57,14 +75,16 @@ A professional email signature generator with live preview, internationalization
 
 - **Primary Color** (Default: #3498db): Name, main accents, borders, and highlights
 - **Secondary Color** (Default: #7f8c8d): Title/position, secondary text elements, subtle accents
+- **Text Color** (Default: #666666): Contact information, body text, customizable for brand consistency
 - **Color Previews**: Visual circles showing selected colors in real-time
-- **Side-by-Side Layout**: Primary and secondary color selectors positioned together
+- **Three-Column Layout**: Primary, secondary, and text color selectors positioned together for efficient workflow
 
 #### **Typography**
 
 - **Web-Safe Fonts**: 10 carefully selected fonts for maximum email client compatibility
 - **Dual Font Control**:
-  - **Main Text (Name)**: Arial, Times New Roman, Georgia, Trebuchet MS, Verdana, Courier New, Helvetica, Lucida Sans, Tahoma, Palatino
+  - **Main Text (Name)**: Arial, Times New Roman, Georgia, Trebuchet MS, Verdana, Courier New, Helvetica, Lucida Sans,
+    Tahoma, Palatino
   - **Secondary Text (Title/Contact)**: Separate font selection for professional hierarchy
 - **Email Client Tested**: All fonts work reliably across major email platforms
 
@@ -121,14 +141,15 @@ Create fully customized signature layouts using HTML templates with dynamic plac
 **Available Placeholders:**
 
 - `{{name}}` - Person's name
-- `{{title}}` - Job title  
+- `{{title}}` - Job title
 - `{{company}}` - Company name (conditional display)
 - `{{address}}` - Address with automatic line breaks
 - `{{phone}}`, `{{email}}`, `{{website}}` - Contact information
 - `{{logoUrl}}` - Logo image URL
-- `{{primaryColor}}`, `{{secondaryColor}}` - Design colors
+- `{{primaryColor}}`, `{{secondaryColor}}`, `{{textColor}}` - Design colors
 - `{{primaryFont}}`, `{{secondaryFont}}` - Font families
 - `{{contactInfo}}` - Pre-formatted contact information block
+- `{{disclaimers}}` - Dynamic disclaimer texts with formatting
 - `{{companyLine}}` - Conditional company line (only if company field filled)
 
 **Template Examples Included:**
@@ -141,19 +162,17 @@ Create fully customized signature layouts using HTML templates with dynamic plac
 
 ```html
 <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; font-family: {{secondaryFont}};">
-    <tr>
-        <td style="padding: 0; vertical-align: top; border-right: 3px solid {{primaryColor}}; padding-right: 15px;">
-            <img src="{{logoUrl}}" alt="Logo" style="width: 80px; height: auto; display: block;">
-        </td>
-        <td style="padding: 0 0 0 15px; vertical-align: top;">
-            <div style="color: {{primaryColor}}; font-size: 20px; font-weight: bold;">{{name}}</div>
-            <div style="color: {{secondaryColor}}; font-size: 14px;">{{title}}</div>
-            {{companyLine}}
-            <div style="margin-top: 10px; border-top: 1px solid #ddd; padding-top: 8px;">
-                {{contactInfo}}
-            </div>
-        </td>
-    </tr>
+  <tr>
+    <td style="padding: 0; vertical-align: top; border-right: 3px solid {{primaryColor}}; padding-right: 15px;">
+      <img src="{{logoUrl}}" alt="Logo" style="width: 80px; height: auto; display: block;" />
+    </td>
+    <td style="padding: 0 0 0 15px; vertical-align: top;">
+      <div style="color: {{primaryColor}}; font-size: 20px; font-weight: bold;">{{name}}</div>
+      <div style="color: {{secondaryColor}}; font-size: 14px;">{{title}}</div>
+      {{companyLine}}
+      <div style="margin-top: 10px; border-top: 1px solid #ddd; padding-top: 8px;">{{contactInfo}}</div>
+    </td>
+  </tr>
 </table>
 ```
 
@@ -264,8 +283,8 @@ case 'newlayout':
 ```css
 /* Add custom color schemes in styles.css */
 .custom-colors {
-    --primary: #your-color;
-    --secondary: #your-secondary;
+  --primary: #your-color;
+  --secondary: #your-secondary;
 }
 ```
 
@@ -274,8 +293,8 @@ case 'newlayout':
 ```html
 <!-- Add new form groups in HTML -->
 <div class="form-group">
-    <label for="newField" data-i18n="new_field">New Field</label>
-    <input type="text" id="newField" data-i18n="new_placeholder">
+  <label for="newField" data-i18n="new_field">New Field</label>
+  <input type="text" id="newField" data-i18n="new_placeholder" />
 </div>
 ```
 
@@ -329,10 +348,23 @@ case 'newlayout':
 
 ## 📈 **Version History**
 
-- **v1.6.0 (Current)**: Major code architecture improvements and custom layout system
+- **v1.7.0 (Current)**: Comprehensive feature enhancements and UI improvements
+  - **Third Color Picker**: Added dedicated text color customization (replaces hardcoded #666666)
+  - **Dynamic Disclaimer System**: Multiple disclaimer fields with rich formatting (normal/bold/italic) and color
+    options
+  - **Address Prefix Support**: Full prefix system for addresses with emoji and text options (📍, 🏢, Address:, etc.)
+  - **Single-line Address Option**: Toggle between multi-line and comma-separated address display
+  - **Enhanced UI Layout**: Three-column color picker layout, disclaimer section repositioned above logo settings
+  - **Improved Responsiveness**: Optimized color picker widths (100px→80px desktop, 60px→50px mobile)
+  - **Smart Prefix Sizing**: Dynamic prefix column width calculation (85px desktop, 70px mobile)
+  - **Enhanced Dark Mode**: Complete dark mode support for new disclaimer components
+  - **Technical Improvements**: Fixed JavaScript signature generation width limits (45px→85px max), improved CSS
+    specificity
+  - **UX Enhancements**: Copy button moved closer to preview, condensed layout spacing, improved mobile experience
+- **v1.6.0**: Major code architecture improvements and custom layout system
   - **Refactored codebase**: Replaced parameter-heavy functions with clean configuration objects
   - **Custom Layout System**: User-defined HTML templates with dynamic placeholders
-  - **Template Examples**: Built-in simple, corporate, and creative template examples  
+  - **Template Examples**: Built-in simple, corporate, and creative template examples
   - **Placeholder System**: Comprehensive placeholder support for all signature elements
   - **Improved Maintainability**: Object-oriented configuration management for easier development
   - **Enhanced Code Quality**: Cleaner function signatures and better separation of concerns
@@ -399,5 +431,4 @@ When implementing new features or bug fixes:
 
 ---
 
-**Professional Email Signature Builder**
-*Complete solution for professional email signatures with modern features*
+**Professional Email Signature Builder** _Complete solution for professional email signatures with modern features_

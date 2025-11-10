@@ -1,323 +1,417 @@
 <!DOCTYPE html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Email Signature Builder - Professional Email Signatures</title>
-    <link rel="stylesheet" href="styles.css?v=1.5.0">
+    <link rel="stylesheet" href="styles.css?v=1.7.0" />
     <script src="version.js"></script>
-</head>
-<body>
+  </head>
+  <body>
     <!-- Header with Language and Theme Controls -->
     <header class="header">
-        <div class="header-content">
-            <div class="logo-title">
-                <h1 data-i18n="title">Email Signature Builder</h1>
-                <p data-i18n="subtitle">Professional Email Signatures</p>
-            </div>
-            <div class="header-controls">
-                <div class="lang-switch">
-                    <button class="lang-btn" data-lang="de" onclick="switchLanguage('de')">DE</button>
-                    <button class="lang-btn" data-lang="en" onclick="switchLanguage('en')">EN</button>
-                </div>
-                <button class="theme-btn" onclick="toggleTheme()" data-i18n="dark_mode">🌙</button>
-            </div>
+      <div class="header-content">
+        <div class="logo-title">
+          <h1 data-i18n="title">Email Signature Builder</h1>
+          <p data-i18n="subtitle">Professional Email Signatures</p>
         </div>
+        <div class="header-controls">
+          <div class="lang-switch">
+            <button class="lang-btn" data-lang="de" onclick="switchLanguage('de')">DE</button>
+            <button class="lang-btn" data-lang="en" onclick="switchLanguage('en')">EN</button>
+          </div>
+          <button class="theme-btn" onclick="toggleTheme()" data-i18n="dark_mode">🌙</button>
+        </div>
+      </div>
     </header>
 
     <main class="container">
-        <!-- Controls Panel -->
-        <div class="controls-panel">
-            <h2>⚙️ <span data-i18n="personal_info">Personal Information</span></h2>
+      <!-- Controls Panel -->
+      <div class="controls-panel">
+        <h2>⚙️ <span data-i18n="personal_info">Personal Information</span></h2>
 
-            <!-- Personal Information -->
-            <section class="section">
-                <div class="form-group">
-                    <label for="name" data-i18n="name">Name</label>
-                    <input type="text" id="name" data-i18n="name_placeholder" placeholder="Max Mustermann">
-                </div>
+        <!-- Personal Information -->
+        <section class="section">
+          <div class="form-group">
+            <label for="name" data-i18n="name">Name</label>
+            <input type="text" id="name" data-i18n="name_placeholder" placeholder="Max Mustermann" />
+          </div>
 
-                <div class="form-group">
-                    <label for="title" data-i18n="title_position">Title/Position</label>
-                    <input type="text" id="title" data-i18n="title_placeholder" placeholder="Senior Developer">
-                </div>
+          <div class="form-group">
+            <label for="title" data-i18n="title_position">Title/Position</label>
+            <input type="text" id="title" data-i18n="title_placeholder" placeholder="Senior Developer" />
+          </div>
 
-                <div class="form-group">
-                    <label for="company" data-i18n="company">Company</label>
-                    <input type="text" id="company" data-i18n="company_placeholder" placeholder="Your Company Name">
-                    <div class="input-help" data-i18n="company_help">Optional company name, appears bold above address.</div>
-                </div>
+          <div class="form-group">
+            <label for="company" data-i18n="company">Company</label>
+            <input type="text" id="company" data-i18n="company_placeholder" placeholder="Your Company Name" />
+            <div class="input-help" data-i18n="company_help">Optional company name, appears bold above address.</div>
+          </div>
 
-                <div class="form-group">
-                    <label for="address" data-i18n="address">Address</label>
-                    <div class="contact-field">
-                        <select id="addressPrefix" class="prefix-select">
-                            <option value="📍">📍</option>
-                            <option value="🏢">🏢</option>
-                            <option value="Address:">Address:</option>
-                            <option value="Adresse:">Adresse:</option>
-                            <option value="Location:">Location:</option>
-                            <option value="Office:">Office:</option>
-                            <option value="Büro:">Büro:</option>
-                            <option value="A:">A:</option>
-                            <option value="a:">a:</option>
-                        </select>
-                        <textarea id="address" class="contact-input" data-i18n="address_placeholder" placeholder="Musterstraße 123&#10;1234 Wien"></textarea>
-                    </div>
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="addressSingleLine">
-                        <label for="addressSingleLine" data-i18n="address_single_line">Show address in single line</label>
-                    </div>
-                    <div class="input-help" data-i18n="address_help">Company address, multi-line input possible. Single line option combines lines with commas.</div>
-                </div>
-
-                <div class="form-group">
-                    <label for="phone" data-i18n="phone">Phone</label>
-                    <div class="contact-field">
-                        <select id="phonePrefix" class="prefix-select">
-                            <option value="📞">📞</option>
-                            <option value="Tel:">Tel:</option>
-                            <option value="Phone:">Phone:</option>
-                            <option value="Telefon:">Telefon:</option>
-                            <option value="Mobile:">Mobile:</option>
-                            <option value="Mobil:">Mobil:</option>
-                            <option value="M:">M:</option>
-                            <option value="T:">T:</option>
-                            <option value="P:">P:</option>
-                            <option value="t:">t:</option>
-                            <option value="p:">p:</option>
-                            <option value="m:">m:</option>
-                        </select>
-                        <input type="tel" id="phone" class="contact-input" data-i18n="phone_placeholder" placeholder="+43 123 456 789">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="email" data-i18n="email">Email</label>
-                    <div class="contact-field">
-                        <select id="emailPrefix" class="prefix-select">
-                            <option value="📧">📧</option>
-                            <option value="✉️">✉️</option>
-                            <option value="E-Mail:">E-Mail:</option>
-                            <option value="Email:">Email:</option>
-                            <option value="Mail:">Mail:</option>
-                            <option value="@:">@:</option>
-                            <option value="E:">E:</option>
-                            <option value="e:">e:</option>
-                        </select>
-                        <input type="email" id="email" class="contact-input" data-i18n="email_placeholder" placeholder="max@example.com">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="website" data-i18n="website">Website</label>
-                    <div class="contact-field">
-                        <select id="websitePrefix" class="prefix-select">
-                            <option value="🌐">🌐</option>
-                            <option value="🔗">🔗</option>
-                            <option value="Web:">Web:</option>
-                            <option value="Website:">Website:</option>
-                            <option value="URL:">URL:</option>
-                            <option value="Link:">Link:</option>
-                            <option value="www:">www:</option>
-                            <option value="W:">W:</option>
-                            <option value="w:">w:</option>
-                        </select>
-                        <input type="url" id="website" class="contact-input" data-i18n="website_placeholder" placeholder="https://www.example.com">
-                    </div>
-                </div>
-
-                <div class="checkbox-group">
-                    <input type="checkbox" id="usePrefixes" checked onchange="f()">
-                    <label for="usePrefixes" data-i18n="prefixes_title">Show prefixes in signature</label>
-                </div>
-                <div class="input-help" data-i18n="prefixes_help">When disabled, prefixes (Address:, Tel:, Email:, Web:) are hidden in signature, but input fields remain active.</div>
-            </section>
-
-            <!-- Disclaimer/Append Text -->
-            <section class="section">
-                <h3 data-i18n="disclaimer_section">Disclaimer & Append Text</h3>
-                <div class="input-help" data-i18n="disclaimer_help">Add optional text that appears at the end of your signature (disclaimers, legal notices, etc.).</div>
-
-                <div id="disclaimersContainer">
-                    <!-- Disclaimer items will be added here dynamically -->
-                </div>
-
-                <button type="button" id="addDisclaimerBtn" class="btn btn-secondary btn-small add-disclaimer-btn">
-                    <span data-i18n="add_disclaimer">+ Add Disclaimer Text</span>
-                </button>
-            </section>
-
-            <!-- Logo Settings -->
-            <section class="section">
-                <h3 data-i18n="logo_settings">Logo Settings</h3>
-
+          <div class="form-group">
+            <label for="address" data-i18n="address">Address</label>
+            <div class="contact-field">
+              <select id="addressPrefix" class="prefix-select">
+                <option value="📍">📍</option>
+                <option value="🏢">🏢</option>
+                <option value="Address:">Address:</option>
+                <option value="Adresse:">Adresse:</option>
+                <option value="Location:">Location:</option>
+                <option value="Office:">Office:</option>
+                <option value="Büro:">Büro:</option>
+                <option value="A:">A:</option>
+                <option value="a:">a:</option>
+              </select>
+              <textarea
+                id="address"
+                class="contact-input"
+                data-i18n="address_placeholder"
+                placeholder="Musterstraße 123&#10;1234 Wien"
+              ></textarea>
+            </div>
             <div class="checkbox-group">
-                <input type="checkbox" id="logoEnabled" checked>
-                <label for="logoEnabled" data-i18n="logo_enabled_title">Show logo in signature</label>
+              <input type="checkbox" id="addressSingleLine" />
+              <label for="addressSingleLine" data-i18n="address_single_line">Show address in single line</label>
             </div>
-            <div class="input-help" data-i18n="logo_enabled_help">When disabled, the logo is hidden from the signature output.</div>
-                <div class="form-group">
-                    <label for="logoUrl" data-i18n="logo_url">Logo URL</label>
-                    <input type="url" id="logoUrl" placeholder="https://placehold.co/120x60/3498db/ffffff?text=LOGO">
-                    <div class="input-help" data-i18n="logo_help">Absolute URL to logo image. Recommended size: 120x60px</div>
-                </div>
-            </section>
-
-            <!-- Color Scheme -->
-            <section class="section">
-                <h3 data-i18n="color_scheme">Color Scheme</h3>
-
-                <div class="color-row color-row-three">
-                    <div class="form-group">
-                        <label for="primaryColor" data-i18n="primary_color">Primary Color</label>
-                        <div class="color-input-wrapper">
-                            <input type="color" id="primaryColor" value="#3498db">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="secondaryColor" data-i18n="secondary_color">Secondary Color</label>
-                        <div class="color-input-wrapper">
-                            <input type="color" id="secondaryColor" value="#7f8c8d">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="textColor" data-i18n="text_color">Text Color</label>
-                        <div class="color-input-wrapper">
-                            <input type="color" id="textColor" value="#666666">
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Fonts -->
-            <section class="section">
-                <h3 data-i18n="fonts">Fonts</h3>
-
-                <div class="form-group">
-                    <label for="primaryFont" data-i18n="primary_font">Main Text (Name)</label>
-                    <select id="primaryFont">
-                        <option value="Arial, sans-serif">Arial</option>
-                        <option value="Georgia, serif">Georgia</option>
-                        <option value="Times New Roman, serif">Times New Roman</option>
-                        <option value="Helvetica, sans-serif">Helvetica</option>
-                        <option value="Verdana, sans-serif">Verdana</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="secondaryFont" data-i18n="secondary_font">Secondary Text (Title/Contact)</label>
-                    <select id="secondaryFont">
-                        <option value="Arial, sans-serif">Arial</option>
-                        <option value="Georgia, serif">Georgia</option>
-                        <option value="Times New Roman, serif">Times New Roman</option>
-                        <option value="Helvetica, sans-serif">Helvetica</option>
-                        <option value="Verdana, sans-serif">Verdana</option>
-                    </select>
-                </div>
-            </section>
-
-            <!-- Action Buttons -->
-            <div class="button-group">
-                <button class="btn btn-success" onclick="saveSettings()" data-i18n="save_settings">💾 Save Settings</button>
-                <button class="btn btn-secondary" onclick="resetForm()" data-i18n="reset">🔄 Reset</button>
+            <div class="input-help" data-i18n="address_help">
+              Company address, multi-line input possible. Single line option combines lines with commas.
             </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone" data-i18n="phone">Phone</label>
+            <div class="contact-field">
+              <select id="phonePrefix" class="prefix-select">
+                <option value="📞">📞</option>
+                <option value="Tel:">Tel:</option>
+                <option value="Phone:">Phone:</option>
+                <option value="Telefon:">Telefon:</option>
+                <option value="Mobile:">Mobile:</option>
+                <option value="Mobil:">Mobil:</option>
+                <option value="M:">M:</option>
+                <option value="T:">T:</option>
+                <option value="P:">P:</option>
+                <option value="t:">t:</option>
+                <option value="p:">p:</option>
+                <option value="m:">m:</option>
+              </select>
+              <input
+                type="tel"
+                id="phone"
+                class="contact-input"
+                data-i18n="phone_placeholder"
+                placeholder="+43 123 456 789"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email" data-i18n="email">Email</label>
+            <div class="contact-field">
+              <select id="emailPrefix" class="prefix-select">
+                <option value="📧">📧</option>
+                <option value="✉️">✉️</option>
+                <option value="E-Mail:">E-Mail:</option>
+                <option value="Email:">Email:</option>
+                <option value="Mail:">Mail:</option>
+                <option value="@:">@:</option>
+                <option value="E:">E:</option>
+                <option value="e:">e:</option>
+              </select>
+              <input
+                type="email"
+                id="email"
+                class="contact-input"
+                data-i18n="email_placeholder"
+                placeholder="max@example.com"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="website" data-i18n="website">Website</label>
+            <div class="contact-field">
+              <select id="websitePrefix" class="prefix-select">
+                <option value="🌐">🌐</option>
+                <option value="🔗">🔗</option>
+                <option value="Web:">Web:</option>
+                <option value="Website:">Website:</option>
+                <option value="URL:">URL:</option>
+                <option value="Link:">Link:</option>
+                <option value="www:">www:</option>
+                <option value="W:">W:</option>
+                <option value="w:">w:</option>
+              </select>
+              <input
+                type="url"
+                id="website"
+                class="contact-input"
+                data-i18n="website_placeholder"
+                placeholder="https://www.example.com"
+              />
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="usePrefixes" checked />
+            <label for="usePrefixes" data-i18n="prefixes_title">Show prefixes in signature</label>
+          </div>
+          <div class="input-help" data-i18n="prefixes_help">
+            When disabled, prefixes (Address:, Tel:, Email:, Web:) are hidden in signature, but input fields remain
+            active.
+          </div>
+        </section>
+
+        <!-- Disclaimer/Append Text -->
+        <section class="section">
+          <h3 data-i18n="disclaimer_section">Disclaimer & Append Text</h3>
+          <div class="input-help" data-i18n="disclaimer_help">
+            Add optional text that appears at the end of your signature (disclaimers, legal notices, etc.).
+          </div>
+
+          <div id="disclaimersContainer">
+            <!-- Disclaimer items will be added here dynamically -->
+          </div>
+
+          <button type="button" id="addDisclaimerBtn" class="btn btn-secondary btn-small add-disclaimer-btn">
+            <span data-i18n="add_disclaimer">+ Add Disclaimer Text</span>
+          </button>
+        </section>
+
+        <!-- Logo Settings -->
+        <section class="section">
+          <h3 data-i18n="logo_settings">Logo Settings</h3>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="logoEnabled" checked />
+            <label for="logoEnabled" data-i18n="logo_enabled_title">Show logo in signature</label>
+          </div>
+          <div class="input-help" data-i18n="logo_enabled_help">
+            When disabled, the logo is hidden from the signature output.
+          </div>
+          <div class="form-group">
+            <label for="logoUrl" data-i18n="logo_url">Logo URL</label>
+            <input type="url" id="logoUrl" placeholder="https://placehold.co/120x60/3498db/ffffff?text=LOGO" />
+            <div class="input-help" data-i18n="logo_help">Absolute URL to logo image. Recommended size: 120x60px</div>
+          </div>
+        </section>
+
+        <!-- Color Scheme -->
+        <section class="section">
+          <h3 data-i18n="color_scheme">Color Scheme</h3>
+
+          <div class="color-row color-row-three">
+            <div class="form-group">
+              <label for="primaryColor" data-i18n="primary_color">Primary Color</label>
+              <div class="color-input-wrapper">
+                <input type="color" id="primaryColor" value="#3498db" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="secondaryColor" data-i18n="secondary_color">Secondary Color</label>
+              <div class="color-input-wrapper">
+                <input type="color" id="secondaryColor" value="#7f8c8d" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="textColor" data-i18n="text_color">Text Color</label>
+              <div class="color-input-wrapper">
+                <input type="color" id="textColor" value="#666666" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fonts -->
+        <section class="section">
+          <h3 data-i18n="fonts">Fonts</h3>
+
+          <div class="form-group">
+            <label for="primaryFont" data-i18n="primary_font">Main Text (Name)</label>
+            <select id="primaryFont">
+              <option value="Arial, sans-serif">Arial</option>
+              <option value="Georgia, serif">Georgia</option>
+              <option value="Times New Roman, serif">Times New Roman</option>
+              <option value="Helvetica, sans-serif">Helvetica</option>
+              <option value="Verdana, sans-serif">Verdana</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="secondaryFont" data-i18n="secondary_font">Secondary Text (Title/Contact)</label>
+            <select id="secondaryFont">
+              <option value="Arial, sans-serif">Arial</option>
+              <option value="Georgia, serif">Georgia</option>
+              <option value="Times New Roman, serif">Times New Roman</option>
+              <option value="Helvetica, sans-serif">Helvetica</option>
+              <option value="Verdana, sans-serif">Verdana</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+          <button class="btn btn-success" onclick="saveSettings()" data-i18n="save_settings">💾 Save Settings</button>
+          <button class="btn btn-secondary" onclick="resetForm()" data-i18n="reset">🔄 Reset</button>
         </div>
+      </div>
 
-        <!-- Preview Panel -->
-        <div class="preview-panel">
-            <h2>📧 <span data-i18n="preview_title">Live Preview & HTML Code</span></h2>
+      <!-- Preview Panel -->
+      <div class="preview-panel">
+        <h2>📧 <span data-i18n="preview_title">Live Preview & HTML Code</span></h2>
 
-            <!-- Layout Selection -->
-            <section class="layout-selection-section">
-                <h3 data-i18n="layout_choose">Choose Layout</h3>
+        <!-- Layout Selection -->
+        <section class="layout-selection-section">
+          <h3 data-i18n="layout_choose">Choose Layout</h3>
 
-                <div class="layout-grid">
-                    <div class="layout-option active" data-layout="classic">
-                        <h4 data-i18n="layout_classic">🏛️ Classic</h4>
-                        <p data-i18n="layout_classic_desc">Logo left</p>
-                    </div>
-                    <div class="layout-option" data-layout="modern">
-                        <h4 data-i18n="layout_modern">🎨 Modern</h4>
-                        <p data-i18n="layout_modern_desc">Logo top</p>
-                    </div>
-                    <div class="layout-option" data-layout="minimal">
-                        <h4 data-i18n="layout_minimal">✨ Minimal</h4>
-                        <p data-i18n="layout_minimal_desc">Clean look</p>
-                    </div>
-                    <div class="layout-option" data-layout="card">
-                        <h4 data-i18n="layout_card">📋 Professional</h4>
-                        <p data-i18n="layout_card_desc">Card style</p>
-                    </div>
-                    <div class="layout-option" data-layout="custom">
-                        <h4 data-i18n="layout_custom">🛠️ Custom</h4>
-                        <p data-i18n="layout_custom_desc">Your template</p>
-                    </div>
-                </div>
-
-                <!-- Custom Layout Editor -->
-                <div id="customLayoutSection" class="section custom-layout-section" style="display: none;">
-                    <h4 data-i18n="custom_layout_title">Custom Layout Editor</h4>
-                    <div class="form-group">
-                        <label for="customTemplate" data-i18n="custom_template_label">HTML Template</label>
-                        <textarea id="customTemplate" class="custom-template-textarea" rows="8" data-i18n="custom_template_placeholder" placeholder="Enter your custom HTML template here..."></textarea>
-                        <div class="input-help" data-i18n="custom_template_help">Use placeholders like {{name}}, {{title}}, {{company}}, {{logoUrl}}, {{contactInfo}}, {{primaryColor}}, etc.</div>
-                    </div>
-
-                    <div class="template-examples">
-                        <h5 data-i18n="template_examples_title">Template Examples</h5>
-                        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('simple')" data-i18n="example_simple">Simple Template</button>
-                        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('corporate')" data-i18n="example_corporate">Corporate Template</button>
-                        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('creative')" data-i18n="example_creative">Creative Template</button>
-                    </div>
-
-                    <div class="placeholder-reference">
-                        <h5 data-i18n="placeholder_reference_title">Available Placeholders</h5>
-                        <div class="placeholder-grid">
-                            <div class="placeholder-item"><code>{{name}}</code> - <span data-i18n="placeholder_name">Person's name</span></div>
-                            <div class="placeholder-item"><code>{{title}}</code> - <span data-i18n="placeholder_title">Job title</span></div>
-                            <div class="placeholder-item"><code>{{company}}</code> - <span data-i18n="placeholder_company">Company name</span></div>
-                            <div class="placeholder-item"><code>{{address}}</code> - <span data-i18n="placeholder_address">Address (with &lt;br&gt; tags)</span></div>
-                            <div class="placeholder-item"><code>{{phone}}</code> - <span data-i18n="placeholder_phone">Phone number</span></div>
-                            <div class="placeholder-item"><code>{{email}}</code> - <span data-i18n="placeholder_email">Email address</span></div>
-                            <div class="placeholder-item"><code>{{website}}</code> - <span data-i18n="placeholder_website">Website URL</span></div>
-                            <div class="placeholder-item"><code>{{logoUrl}}</code> - <span data-i18n="placeholder_logo">Logo URL</span></div>
-                            <div class="placeholder-item"><code>{{primaryColor}}</code> - <span data-i18n="placeholder_primary_color">Primary color</span></div>
-                            <div class="placeholder-item"><code>{{secondaryColor}}</code> - <span data-i18n="placeholder_secondary_color">Secondary color</span></div>
-                            <div class="placeholder-item"><code>{{primaryFont}}</code> - <span data-i18n="placeholder_primary_font">Primary font</span></div>
-                            <div class="placeholder-item"><code>{{secondaryFont}}</code> - <span data-i18n="placeholder_secondary_font">Secondary font</span></div>
-                            <div class="placeholder-item"><code>{{contactInfo}}</code> - <span data-i18n="placeholder_contact_info">Formatted contact information block</span></div>
-                            <div class="placeholder-item"><code>{{companyLine}}</code> - <span data-i18n="placeholder_company_line">Conditional company line (only if company is filled)</span></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <p data-i18n="preview_subtitle">How your email signature will look and the HTML code:</p>
-            <div class="preview-content">
-                <div class="preview-section">
-                    <h3 class="section-title"><span data-i18n="visual_preview">Visual Preview</span></h3>
-                    <div class="preview-container" id="previewContainer">
-                        <div id="signaturePreview" class="signature-preview">
-                            <!-- Preview will be generated here -->
-                        </div>
-                    </div>
-                    <div style="text-align: center; margin: 1.5rem 0;">
-                        <button class="btn btn-primary" onclick="copySignature()" data-i18n="copy_signature">📋 Copy Signature</button>
-                    </div>
-                </div>
-
-                <div class="code-section">
-                    <h3 class="section-title"><span data-i18n="html_code">HTML Code</span></h3>
-                    <div class="code-container">
-                        <pre id="htmlCodeDisplay">
-                            <!-- HTML code will be displayed here -->
-                        </pre>
-                    </div>
-                </div>
+          <div class="layout-grid">
+            <div class="layout-option active" data-layout="classic">
+              <h4 data-i18n="layout_classic">🏛️ Classic</h4>
+              <p data-i18n="layout_classic_desc">Logo left</p>
             </div>
+            <div class="layout-option" data-layout="modern">
+              <h4 data-i18n="layout_modern">🎨 Modern</h4>
+              <p data-i18n="layout_modern_desc">Logo top</p>
+            </div>
+            <div class="layout-option" data-layout="minimal">
+              <h4 data-i18n="layout_minimal">✨ Minimal</h4>
+              <p data-i18n="layout_minimal_desc">Clean look</p>
+            </div>
+            <div class="layout-option" data-layout="card">
+              <h4 data-i18n="layout_card">📋 Professional</h4>
+              <p data-i18n="layout_card_desc">Card style</p>
+            </div>
+            <div class="layout-option" data-layout="custom">
+              <h4 data-i18n="layout_custom">🛠️ Custom</h4>
+              <p data-i18n="layout_custom_desc">Your template</p>
+            </div>
+          </div>
+
+          <!-- Custom Layout Editor -->
+          <div id="customLayoutSection" class="section custom-layout-section" style="display: none">
+            <h4 data-i18n="custom_layout_title">Custom Layout Editor</h4>
+            <div class="form-group">
+              <label for="customTemplate" data-i18n="custom_template_label">HTML Template</label>
+              <textarea
+                id="customTemplate"
+                class="custom-template-textarea"
+                rows="8"
+                data-i18n="custom_template_placeholder"
+                placeholder="Enter your custom HTML template here..."
+              ></textarea>
+              <div class="input-help" data-i18n="custom_template_help">
+                Use placeholders like {{name}}, {{title}}, {{company}}, {{logoUrl}}, {{contactInfo}}, {{primaryColor}},
+                etc.
+              </div>
+            </div>
+
+            <div class="template-examples">
+              <h5 data-i18n="template_examples_title">Template Examples</h5>
+              <button
+                type="button"
+                class="btn-secondary template-example-btn"
+                onclick="loadTemplateExample('simple')"
+                data-i18n="example_simple"
+              >
+                Simple Template
+              </button>
+              <button
+                type="button"
+                class="btn-secondary template-example-btn"
+                onclick="loadTemplateExample('corporate')"
+                data-i18n="example_corporate"
+              >
+                Corporate Template
+              </button>
+              <button
+                type="button"
+                class="btn-secondary template-example-btn"
+                onclick="loadTemplateExample('creative')"
+                data-i18n="example_creative"
+              >
+                Creative Template
+              </button>
+            </div>
+
+            <div class="placeholder-reference">
+              <h5 data-i18n="placeholder_reference_title">Available Placeholders</h5>
+              <div class="placeholder-grid">
+                <div class="placeholder-item">
+                  <code>{{name}}</code> - <span data-i18n="placeholder_name">Person's name</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{title}}</code> - <span data-i18n="placeholder_title">Job title</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{company}}</code> - <span data-i18n="placeholder_company">Company name</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{address}}</code> - <span data-i18n="placeholder_address">Address (with &lt;br&gt; tags)</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{phone}}</code> - <span data-i18n="placeholder_phone">Phone number</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{email}}</code> - <span data-i18n="placeholder_email">Email address</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{website}}</code> - <span data-i18n="placeholder_website">Website URL</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{logoUrl}}</code> - <span data-i18n="placeholder_logo">Logo URL</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{primaryColor}}</code> - <span data-i18n="placeholder_primary_color">Primary color</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{secondaryColor}}</code> - <span data-i18n="placeholder_secondary_color">Secondary color</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{primaryFont}}</code> - <span data-i18n="placeholder_primary_font">Primary font</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{secondaryFont}}</code> - <span data-i18n="placeholder_secondary_font">Secondary font</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{contactInfo}}</code> -
+                  <span data-i18n="placeholder_contact_info">Formatted contact information block</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{companyLine}}</code> -
+                  <span data-i18n="placeholder_company_line">Conditional company line (only if company is filled)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p data-i18n="preview_subtitle">How your email signature will look and the HTML code:</p>
+        <div class="preview-content">
+          <div class="preview-section">
+            <h3 class="section-title"><span data-i18n="visual_preview">Visual Preview</span></h3>
+            <div class="preview-container" id="previewContainer">
+              <div id="signaturePreview" class="signature-preview">
+                <!-- Preview will be generated here -->
+              </div>
+            </div>
+            <div style="text-align: center; margin: 1.5rem 0">
+              <button class="btn btn-primary" onclick="copySignature()" data-i18n="copy_signature">
+                📋 Copy Signature
+              </button>
+            </div>
+          </div>
+
+          <div class="code-section">
+            <h3 class="section-title"><span data-i18n="html_code">HTML Code</span></h3>
+            <div class="code-container">
+              <pre id="htmlCodeDisplay">
+              <!-- HTML code will be displayed here -->
+            </pre>
+            </div>
+          </div>
         </div>
+      </div>
     </main>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
