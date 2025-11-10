@@ -50,8 +50,25 @@
 
                 <div class="form-group">
                     <label for="address" data-i18n="address">Address</label>
-                    <textarea id="address" data-i18n="address_placeholder" placeholder="Musterstraße 123&#10;1234 Wien"></textarea>
-                    <div class="input-help" data-i18n="address_help">Company address, multi-line input possible.</div>
+                    <div class="contact-field">
+                        <select id="addressPrefix" class="prefix-select">
+                            <option value="📍">📍</option>
+                            <option value="🏢">🏢</option>
+                            <option value="Address:">Address:</option>
+                            <option value="Adresse:">Adresse:</option>
+                            <option value="Location:">Location:</option>
+                            <option value="Office:">Office:</option>
+                            <option value="Büro:">Büro:</option>
+                            <option value="A:">A:</option>
+                            <option value="a:">a:</option>
+                        </select>
+                        <textarea id="address" class="contact-input" data-i18n="address_placeholder" placeholder="Musterstraße 123&#10;1234 Wien"></textarea>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="addressSingleLine">
+                        <label for="addressSingleLine" data-i18n="address_single_line">Show address in single line</label>
+                    </div>
+                    <div class="input-help" data-i18n="address_help">Company address, multi-line input possible. Single line option combines lines with commas.</div>
                 </div>
 
                 <div class="form-group">
@@ -111,10 +128,24 @@
                 </div>
 
                 <div class="checkbox-group">
-                    <input type="checkbox" id="usePrefixes" checked onchange="togglePrefixes()">
+                    <input type="checkbox" id="usePrefixes" checked onchange="f()">
                     <label for="usePrefixes" data-i18n="prefixes_title">Show prefixes in signature</label>
                 </div>
-                <div class="input-help" data-i18n="prefixes_help">When disabled, prefixes (Tel:, Email:, Web:) are hidden in signature, but input fields remain active.</div>
+                <div class="input-help" data-i18n="prefixes_help">When disabled, prefixes (Address:, Tel:, Email:, Web:) are hidden in signature, but input fields remain active.</div>
+            </section>
+
+            <!-- Disclaimer/Append Text -->
+            <section class="section">
+                <h3 data-i18n="disclaimer_section">Disclaimer & Append Text</h3>
+                <div class="input-help" data-i18n="disclaimer_help">Add optional text that appears at the end of your signature (disclaimers, legal notices, etc.).</div>
+
+                <div id="disclaimersContainer">
+                    <!-- Disclaimer items will be added here dynamically -->
+                </div>
+
+                <button type="button" id="addDisclaimerBtn" class="btn btn-secondary btn-small add-disclaimer-btn">
+                    <span data-i18n="add_disclaimer">+ Add Disclaimer Text</span>
+                </button>
             </section>
 
             <!-- Logo Settings -->
@@ -137,7 +168,7 @@
             <section class="section">
                 <h3 data-i18n="color_scheme">Color Scheme</h3>
 
-                <div class="color-row">
+                <div class="color-row color-row-three">
                     <div class="form-group">
                         <label for="primaryColor" data-i18n="primary_color">Primary Color</label>
                         <div class="color-input-wrapper">
@@ -148,6 +179,12 @@
                         <label for="secondaryColor" data-i18n="secondary_color">Secondary Color</label>
                         <div class="color-input-wrapper">
                             <input type="color" id="secondaryColor" value="#7f8c8d">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="textColor" data-i18n="text_color">Text Color</label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="textColor" value="#666666">
                         </div>
                     </div>
                 </div>
@@ -264,6 +301,9 @@
                             <!-- Preview will be generated here -->
                         </div>
                     </div>
+                    <div style="text-align: center; margin: 1.5rem 0;">
+                        <button class="btn btn-primary" onclick="copySignature()" data-i18n="copy_signature">📋 Copy Signature</button>
+                    </div>
                 </div>
 
                 <div class="code-section">
@@ -274,10 +314,6 @@
                         </pre>
                     </div>
                 </div>
-            </div>
-
-            <div style="text-align: center; margin: 2rem 0;">
-                <button class="btn btn-primary" onclick="copySignature()" data-i18n="copy_signature">📋 Copy Signature</button>
             </div>
         </div>
     </main>

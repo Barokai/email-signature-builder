@@ -137,34 +137,37 @@ body {
 .controls-panel h2 {
     color: #2c3e50;
     font-size: 1.3rem;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     transition: color 0.3s ease;
 }
 
 .controls-panel h3 {
     color: #34495e;
     font-size: 1.1rem;
-    margin-bottom: 10px;
-    margin-top: 20px;
+    margin-bottom: 6px;
+    margin-top: 15px;
     transition: color 0.3s ease;
 }
 
 .controls-panel label {
     display: block;
-    margin-bottom: 5px;
     font-weight: 600;
     color: #2c3e50;
     font-size: 0.9rem;
     transition: color 0.3s ease;
 }
 
+.section {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+}
+
 .form-group {
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 4px;
     font-weight: 600;
     color: #2c3e50;
     transition: color 0.3s ease;
@@ -199,6 +202,11 @@ body {
     gap: 15px;
 }
 
+.color-row-three {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
 .color-group {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -212,7 +220,7 @@ body {
 }
 
 .color-input-group input[type="color"] {
-    width: 100px;
+    width: 80px;
     height: 40px;
     border: none;
     border-radius: 6px;
@@ -227,7 +235,7 @@ body {
 }
 
 .color-input-wrapper input[type="color"] {
-    width: 100px;
+    width: 80px;
     height: 40px;
     border: 2px solid #ddd;
     border-radius: 6px;
@@ -270,7 +278,7 @@ body {
 .contact-field {
     display: flex;
     gap: 6px;
-    align-items: center;
+    align-items: flex-start; /* Changed from center to flex-start for textarea */
     width: 100%;
     max-width: 100%;
     overflow: hidden;
@@ -278,14 +286,33 @@ body {
 
 .contact-field .prefix-select {
     flex: 0 0 auto;
-    width: 60px;
-    max-width: 60px;
+    width: 85px;
+    min-width: 85px;
+    max-width: 85px;
+    white-space: nowrap !important;
+    text-overflow: clip;
+    font-size: 14px;
+    word-wrap: normal;
+    word-break: keep-all;
+}
+
+.contact-field .prefix-select option {
+    white-space: nowrap !important;
+    text-overflow: clip;
+    word-wrap: normal;
+    word-break: keep-all;
 }
 
 .contact-field .contact-input {
     flex: 1;
     min-width: 0; /* Allow input to shrink below its natural width */
     max-width: 100%;
+}
+
+.contact-field .contact-input[type="textarea"],
+.contact-field textarea.contact-input {
+    resize: vertical;
+    min-height: 60px;
 }
 
 .contact-field select {
@@ -310,7 +337,6 @@ body {
 .input-help {
     font-size: 0.8rem;
     color: #666;
-    margin-top: 4px;
     line-height: 1.4;
 }
 
@@ -318,7 +344,6 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 8px;
 }
 
 .checkbox-group input[type="checkbox"] {
@@ -410,6 +435,91 @@ body {
 
 .btn-secondary:hover {
     background: #7f8c8d;
+}
+
+/* Disclaimer Styles */
+.disclaimer-item {
+    background: #f8f9fa;
+    border: 1px solid #e3e6ea;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 10px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.disclaimer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.disclaimer-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.disclaimer-form .form-group:first-child {
+    grid-column: 1 / -1;
+}
+
+.disclaimer-form .form-group:first-child input {
+    width: 100%;
+}
+
+.disclaimer-form .form-row .form-group {
+    margin-bottom: 0;
+}
+
+.disclaimer-form .form-row select {
+    min-width: 120px;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 12px;
+    min-width: auto;
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+.remove-disclaimer-btn {
+    white-space: nowrap;
+    align-self: flex-end;
+}
+
+.add-disclaimer-btn {
+    align-self: flex-start;
+    margin-top: 10px;
+}
+
+/* Mobile responsive disclaimer styles */
+@media (max-width: 768px) {
+    .disclaimer-form .form-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .disclaimer-form .form-group:first-child {
+        grid-column: 1;
+    }
+
+    .remove-disclaimer-btn {
+        align-self: stretch;
+    }
+
+    .color-row-three {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
 }
 
 .button-group {
@@ -771,7 +881,7 @@ body {
 
     .color-input-group input[type="color"],
     .color-input-wrapper input[type="color"] {
-        width: 60px;
+        width: 50px;
     }
 
     .button-group {
@@ -785,9 +895,12 @@ body {
     }
 
     .contact-field .prefix-select {
-        width: 50px;
-        max-width: 50px;
-        font-size: 10px;
+        width: 70px;
+        min-width: 70px;
+        max-width: 70px;
+        font-size: 11px;
+        white-space: nowrap !important;
+        text-overflow: clip;
     }
 
     /* Better text sizing for mobile */
@@ -827,8 +940,11 @@ body {
     }
 
     .contact-field .prefix-select {
-        width: 45px;
-        max-width: 45px;
+        width: 70px !important;
+        min-width: 70px !important;
+        max-width: 70px !important;
+        font-size: 10px;
+        white-space: nowrap !important;
     }
 }
 
@@ -1005,6 +1121,31 @@ body {
     body:not(.light-theme) .section-divider {
         border-color: #555;
     }
+
+    body:not(.light-theme) .disclaimer-item {
+        background: #2a2a2a;
+        border-color: #555;
+        color: #ccc;
+    }
+
+    body:not(.light-theme) .disclaimer-form .form-group label {
+        color: #ccc;
+    }
+
+    body:not(.light-theme) .disclaimer-text,
+    body:not(.light-theme) .disclaimer-format,
+    body:not(.light-theme) .disclaimer-color {
+        background: #333;
+        border-color: #555;
+        color: #ccc;
+    }
+
+    body:not(.light-theme) .disclaimer-text:focus,
+    body:not(.light-theme) .disclaimer-format:focus,
+    body:not(.light-theme) .disclaimer-color:focus {
+        background: #3a3a3a;
+        border-color: #64B5F6;
+    }
 }
 
 /* Force light theme */
@@ -1096,6 +1237,31 @@ body.light-theme .help-text {
 
 body.light-theme .section-divider {
     border-color: #e0e0e0;
+}
+
+body.light-theme .disclaimer-item {
+    background: #f8f9fa;
+    border-color: #e3e6ea;
+    color: #333;
+}
+
+body.light-theme .disclaimer-form .form-group label {
+    color: #2c3e50;
+}
+
+body.light-theme .disclaimer-text,
+body.light-theme .disclaimer-format,
+body.light-theme .disclaimer-color {
+    background: white;
+    border-color: #ddd;
+    color: #333;
+}
+
+body.light-theme .disclaimer-text:focus,
+body.light-theme .disclaimer-format:focus,
+body.light-theme .disclaimer-color:focus {
+    border-color: #3498db;
+    background: #ffffff;
 }
 
 /* Custom Layout Section Styles */
