@@ -330,6 +330,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   togglePrefixes(); // Initialize prefix state
   updatePreview();
+  updateColorIndicators(); // Initialize color indicators
   bindEvents();
 });
 
@@ -465,9 +466,12 @@ function bindEvents() {
   logoInput.addEventListener("input", updatePreview);
   primaryColorInput.addEventListener("change", updatePreview);
   primaryColorInput.addEventListener("change", updateLogoPlaceholder);
+  primaryColorInput.addEventListener("change", updateColorIndicators);
   secondaryColorInput.addEventListener("change", updatePreview);
   secondaryColorInput.addEventListener("change", updateLogoPlaceholder);
+  secondaryColorInput.addEventListener("change", updateColorIndicators);
   textColorInput.addEventListener("change", updatePreview);
+  textColorInput.addEventListener("change", updateColorIndicators);
   primaryFontInput.addEventListener("change", updatePreview);
   secondaryFontInput.addEventListener("change", updatePreview);
 
@@ -531,6 +535,63 @@ function bindEvents() {
 }
 
 // Update preview
+// Format HTML with proper indentation (2 spaces)
+function formatHtml(html) {
+  // Remove existing whitespace and newlines
+  let cleaned = html.replace(/>\s+</g, "><").trim();
+
+  let formatted = "";
+  let indent = 0;
+  const indentSize = 2;
+  let i = 0;
+
+  while (i < cleaned.length) {
+    if (cleaned[i] === "<") {
+      // Find the end of the tag
+      let tagEnd = cleaned.indexOf(">", i);
+      if (tagEnd === -1) break;
+
+      let tag = cleaned.substring(i, tagEnd + 1);
+      let isClosingTag = tag.startsWith("</");
+      let isSelfClosing = tag.endsWith("/>") || tag.includes("<br") || tag.includes("<img");
+
+      // Decrease indent for closing tags
+      if (isClosingTag) {
+        indent = Math.max(0, indent - indentSize);
+      }
+
+      // Add newline and indentation (except for first element)
+      if (formatted.length > 0) {
+        formatted += "\n" + " ".repeat(indent);
+      } else {
+        formatted += " ".repeat(indent);
+      }
+
+      formatted += tag;
+
+      // Increase indent for opening tags (but not self-closing)
+      if (!isClosingTag && !isSelfClosing) {
+        indent += indentSize;
+      }
+
+      i = tagEnd + 1;
+    } else {
+      // Find text content until next tag
+      let nextTag = cleaned.indexOf("<", i);
+      if (nextTag === -1) nextTag = cleaned.length;
+
+      let textContent = cleaned.substring(i, nextTag).trim();
+      if (textContent) {
+        formatted += textContent;
+      }
+
+      i = nextTag;
+    }
+  }
+
+  return formatted;
+}
+
 function updatePreview() {
   // Update configuration from inputs
   signatureConfig.updateFromInputs();
@@ -561,9 +622,10 @@ function updatePreview() {
   // Update preview
   previewContainer.innerHTML = signatureHtml;
 
-  // Update code display
+  // Update code display with formatted HTML
   const htmlCodeDisplay = document.getElementById("htmlCodeDisplay");
-  htmlCodeDisplay.textContent = signatureHtml;
+  const formattedHtml = formatHtml(signatureHtml);
+  htmlCodeDisplay.textContent = formattedHtml;
 }
 
 // Toggle prefix settings visibility
@@ -588,6 +650,20 @@ function removeDisclaimerField(button) {
   autoSaveSettings();
 }
 
+// Update color indicators with actual color values
+function updateColorIndicators() {
+  const primaryColor = primaryColorInput.value;
+  const secondaryColor = secondaryColorInput.value;
+  const textColor = textColorInput.value;
+
+  // Update CSS custom properties for all disclaimer forms
+  document.querySelectorAll(".disclaimer-form").forEach(form => {
+    form.style.setProperty("--primary-color", primaryColor);
+    form.style.setProperty("--secondary-color", secondaryColor);
+    form.style.setProperty("--text-color", textColor);
+  });
+}
+
 function addDisclaimerFieldWithData(text = "", format = "normal", color = "text") {
   const t = translations[currentLanguage];
   const disclaimerIndex = document.querySelectorAll(".disclaimer-item").length;
@@ -598,8 +674,9 @@ function addDisclaimerFieldWithData(text = "", format = "normal", color = "text"
         <div class="disclaimer-form">
             <div class="form-group">
                 <label for="disclaimerText${disclaimerIndex}">${t.disclaimer_text_label}:</label>
-                <input type="text" class="disclaimer-text" id="disclaimerText${disclaimerIndex}" placeholder="${t.disclaimer_text_label
-    }" value="${text}">
+                <input type="text" class="disclaimer-text" id="disclaimerText${disclaimerIndex}" placeholder="${
+    t.disclaimer_text_label
+  }" value="${text}">
             </div>
             <div class="form-row">
                 <div class="form-group">
@@ -610,18 +687,31 @@ function addDisclaimerFieldWithData(text = "", format = "normal", color = "text"
                         <option value="italic" ${format === "italic" ? "selected" : ""}>${t.format_italic}</option>
                     </select>
                 </div>
-                <div class="form-group">
+                <div class="form-group disclaimer-color-group">
                     <label for="disclaimerColor${disclaimerIndex}">${t.disclaimer_color_label}:</label>
-                    <select class="disclaimer-color" id="disclaimerColor${disclaimerIndex}">
-                        <option value="primary" ${color === "primary" ? "selected" : ""}>${t.color_primary}</option>
-                        <option value="secondary" ${color === "secondary" ? "selected" : ""}>${t.color_secondary
-    }</option>
-                        <option value="text" ${color === "text" ? "selected" : ""}>${t.color_text}</option>
-                    </select>
+                    <div class="color-select-wrapper">
+                        <select class="disclaimer-color" id="disclaimerColor${disclaimerIndex}">
+                            <option value="primary" ${color === "primary" ? "selected" : ""}>${t.color_primary}</option>
+                            <option value="secondary" ${color === "secondary" ? "selected" : ""}>${
+    t.color_secondary
+  }</option>
+                            <option value="text" ${color === "text" ? "selected" : ""}>${t.color_text}</option>
+                        </select>
+                        <div class="color-indicator-group">
+                            <div class="color-indicator primary-indicator" data-color="primary" title="${
+                              t.color_primary
+                            }"></div>
+                            <div class="color-indicator secondary-indicator" data-color="secondary" title="${
+                              t.color_secondary
+                            }"></div>
+                            <div class="color-indicator text-indicator" data-color="text" title="${t.color_text}"></div>
+                        </div>
+                    </div>
                 </div>
                 <div class="form-group">
-                    <button type="button" class="btn btn-danger btn-small remove-disclaimer-btn" onclick="removeDisclaimerField(this)">${t.remove_disclaimer
-    }</button>
+                    <button type="button" class="btn btn-danger btn-small remove-disclaimer-btn" onclick="removeDisclaimerField(this)">${
+                      t.remove_disclaimer
+                    }</button>
                 </div>
             </div>
         </div>
@@ -646,6 +736,9 @@ function addDisclaimerFieldWithData(text = "", format = "normal", color = "text"
   colorSelect.addEventListener("change", updatePreview);
   colorSelect.addEventListener("change", autoSaveSettings);
 
+  // Update color indicators for the new disclaimer
+  updateColorIndicators();
+
   if (text) {
     updatePreview();
     autoSaveSettings();
@@ -658,7 +751,7 @@ function generateDisclaimersHtml(config) {
   }
 
   let disclaimersHtml = "";
-  config.disclaimers.forEach(disclaimer => {
+  config.disclaimers.forEach((disclaimer, index) => {
     if (disclaimer.text.trim()) {
       let color = config.design.primaryColor;
       switch (disclaimer.color) {
@@ -672,7 +765,12 @@ function generateDisclaimersHtml(config) {
           color = config.design.primaryColor;
       }
 
-      let style = `color: ${color}; font-size: 11px; margin-top: 8px;`;
+      // Only add margin-top to first disclaimer, not subsequent ones
+      let style = `color: ${color}; font-size: 11px;`;
+      if (index === 0) {
+        style += " margin-top: 8px;";
+      }
+
       if (disclaimer.format === "bold") {
         style += " font-weight: bold;";
       } else if (disclaimer.format === "italic") {
