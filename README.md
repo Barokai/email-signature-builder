@@ -50,7 +50,7 @@ layouts.
 - **Contact Information System**:
   - **📍 Address**: Multi-line company address with textarea support, prefix options (📍, 🏢, Address:, Adresse:,
     Location:, Office:, Büro:, A:, a:), and single-line display option
-  - \*�📞 Phone\*\*: Dedicated field with extensive prefix options including emojis (📞, Tel:, Phone:, t:, p:, m:)
+  - **📞 Phone**: Dedicated field with extensive prefix options including emojis (📞, Tel:, Phone:, t:, p:, m:)
   - **📧 Email**: Separate field with mailto links and diverse prefixes (📧, ✉️, E-Mail:, @:, e:)
   - **🌐 Website**: URL field with automatic link generation and prefixes (🌐, 🔗, Web:, www:, w:)
   - **Emoji Support**: Modern emoji prefixes for enhanced visual appeal in supported email clients
