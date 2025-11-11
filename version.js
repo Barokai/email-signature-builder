@@ -1,6 +1,6 @@
 // Version Management for Email Signature Builder
-const VERSION = "1.7.0";
-const BUILD_DATE = "2025-11-10";
+const VERSION = "1.7.1";
+const BUILD_DATE = "2025-11-11";
 
 // Apply version to CSS and track in console
 if (typeof document !== "undefined") {

@@ -48,9 +48,9 @@ layouts.
   - **Multi-line Address**: Company address with textarea support, prefix options, and single-line toggle
 
 - **Contact Information System**:
-  - **� Address**: Multi-line company address with textarea support, prefix options (📍, 🏢, Address:, Adresse:,
+  - **📍 Address**: Multi-line company address with textarea support, prefix options (📍, 🏢, Address:, Adresse:,
     Location:, Office:, Büro:, A:, a:), and single-line display option
-  - **�📞 Phone**: Dedicated field with extensive prefix options including emojis (📞, Tel:, Phone:, t:, p:, m:)
+  - \*�📞 Phone\*\*: Dedicated field with extensive prefix options including emojis (📞, Tel:, Phone:, t:, p:, m:)
   - **📧 Email**: Separate field with mailto links and diverse prefixes (📧, ✉️, E-Mail:, @:, e:)
   - **🌐 Website**: URL field with automatic link generation and prefixes (🌐, 🔗, Web:, www:, w:)
   - **Emoji Support**: Modern emoji prefixes for enhanced visual appeal in supported email clients
@@ -348,7 +348,15 @@ case 'newlayout':
 
 ## 📈 **Version History**
 
-- **v1.7.0 (Current)**: Comprehensive feature enhancements and UI improvements
+- **v1.7.1 (Current)**: UI polish and consistency improvements
+
+  - **Perfect Color Indicator Positioning**: Fine-tuned disclaimer color indicators for precise vertical centering (56%
+    position)
+  - **Global Scrollbar Styling**: Extended custom scrollbar design to all scrollable elements throughout the application
+  - **Consistent UI Theme**: All scrollbars now match the light/dark theme styling with proper colors and transitions
+  - **Enhanced User Experience**: Improved visual consistency across all interface elements
+
+- **v1.7.0**: Comprehensive feature enhancements and UI improvements
   - **Third Color Picker**: Added dedicated text color customization (replaces hardcoded #666666)
   - **Dynamic Disclaimer System**: Multiple disclaimer fields with rich formatting (normal/bold/italic) and color
     options

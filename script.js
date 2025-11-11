@@ -678,41 +678,35 @@ function addDisclaimerFieldWithData(text = "", format = "normal", color = "text"
     t.disclaimer_text_label
   }" value="${text}">
             </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="disclaimerFormat${disclaimerIndex}">${t.disclaimer_format_label}:</label>
-                    <select class="disclaimer-format" id="disclaimerFormat${disclaimerIndex}">
-                        <option value="normal" ${format === "normal" ? "selected" : ""}>${t.format_normal}</option>
-                        <option value="bold" ${format === "bold" ? "selected" : ""}>${t.format_bold}</option>
-                        <option value="italic" ${format === "italic" ? "selected" : ""}>${t.format_italic}</option>
-                    </select>
+            <div class="form-group">
+                <label for="disclaimerFormat${disclaimerIndex}">${t.disclaimer_format_label}:</label>
+                <select class="disclaimer-format" id="disclaimerFormat${disclaimerIndex}">
+                    <option value="normal" ${format === "normal" ? "selected" : ""}>${t.format_normal}</option>
+                    <option value="bold" ${format === "bold" ? "selected" : ""}>${t.format_bold}</option>
+                    <option value="italic" ${format === "italic" ? "selected" : ""}>${t.format_italic}</option>
+                </select>
+            </div>
+            <div class="form-group disclaimer-color-group">
+                <label for="disclaimerColor${disclaimerIndex}">${t.disclaimer_color_label}:</label>
+                <select class="disclaimer-color" id="disclaimerColor${disclaimerIndex}">
+                    <option value="primary" ${color === "primary" ? "selected" : ""}>${t.color_primary}</option>
+                    <option value="secondary" ${color === "secondary" ? "selected" : ""}>${t.color_secondary}</option>
+                    <option value="text" ${color === "text" ? "selected" : ""}>${t.color_text}</option>
+                </select>
+                <div class="color-indicator-group">
+                    <div class="color-indicator primary-indicator" data-color="primary" title="${
+                      t.color_primary
+                    }"></div>
+                    <div class="color-indicator secondary-indicator" data-color="secondary" title="${
+                      t.color_secondary
+                    }"></div>
+                    <div class="color-indicator text-indicator" data-color="text" title="${t.color_text}"></div>
                 </div>
-                <div class="form-group disclaimer-color-group">
-                    <label for="disclaimerColor${disclaimerIndex}">${t.disclaimer_color_label}:</label>
-                    <div class="color-select-wrapper">
-                        <select class="disclaimer-color" id="disclaimerColor${disclaimerIndex}">
-                            <option value="primary" ${color === "primary" ? "selected" : ""}>${t.color_primary}</option>
-                            <option value="secondary" ${color === "secondary" ? "selected" : ""}>${
-    t.color_secondary
-  }</option>
-                            <option value="text" ${color === "text" ? "selected" : ""}>${t.color_text}</option>
-                        </select>
-                        <div class="color-indicator-group">
-                            <div class="color-indicator primary-indicator" data-color="primary" title="${
-                              t.color_primary
-                            }"></div>
-                            <div class="color-indicator secondary-indicator" data-color="secondary" title="${
-                              t.color_secondary
-                            }"></div>
-                            <div class="color-indicator text-indicator" data-color="text" title="${t.color_text}"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <button type="button" class="btn btn-danger btn-small remove-disclaimer-btn" onclick="removeDisclaimerField(this)">${
-                      t.remove_disclaimer
-                    }</button>
-                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-danger btn-small remove-disclaimer-btn" onclick="removeDisclaimerField(this)">${
+                  t.remove_disclaimer
+                }</button>
             </div>
         </div>
     `;
