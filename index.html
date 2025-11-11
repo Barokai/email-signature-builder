@@ -6,6 +6,7 @@
     <title>Email Signature Builder - Professional Email Signatures</title>
     <link rel="stylesheet" href="styles.css?v=1.7.1" />
     <script src="version.js"></script>
+    <script src="template-manager.js"></script>
   </head>
   <body>
     <!-- Header with Language and Theme Controls -->
@@ -289,6 +290,74 @@
           <!-- Custom Layout Editor -->
           <div id="customLayoutSection" class="section custom-layout-section" style="display: none">
             <h4 data-i18n="custom_layout_title">Custom Layout Editor</h4>
+
+            <!-- Current Template Info -->
+            <div id="currentTemplateInfo" class="current-template-info" style="display: none">
+              <div class="template-info-header">
+                <span class="template-name" id="currentTemplateName"></span>
+                <span class="template-source" id="currentTemplateSource"></span>
+              </div>
+              <div class="template-description" id="currentTemplateDescription"></div>
+            </div>
+
+            <!-- Template Management -->
+            <div class="template-management">
+              <h5 data-i18n="template_management_title">Template Management</h5>
+
+              <!-- Template Selection -->
+              <div class="form-group">
+                <label for="templateSelector" data-i18n="select_template">Select Template</label>
+                <select id="templateSelector" class="template-selector">
+                  <option value="" data-i18n="template_select_placeholder">Choose a template...</option>
+                </select>
+              </div>
+
+              <!-- File Upload -->
+              <div class="form-group">
+                <label for="templateUpload" data-i18n="upload_template">Upload Template File</label>
+                <input type="file" id="templateUpload" accept=".json" />
+                <div class="input-help" data-i18n="upload_template_help">
+                  Upload a JSON template file for temporary use. It will be saved to your browser storage.
+                </div>
+              </div>
+
+              <!-- Template Actions -->
+              <div class="template-actions">
+                <button
+                  type="button"
+                  class="btn-secondary btn-small"
+                  onclick="saveCurrentTemplate()"
+                  data-i18n="save_current_template"
+                >
+                  💾 Save Current
+                </button>
+                <button
+                  type="button"
+                  class="btn-secondary btn-small"
+                  onclick="exportCurrentTemplate()"
+                  data-i18n="export_template"
+                >
+                  📤 Export
+                </button>
+                <button
+                  type="button"
+                  class="btn-secondary btn-small"
+                  onclick="clearCurrentTemplate()"
+                  data-i18n="clear_template"
+                >
+                  🗑️ Clear
+                </button>
+              </div>
+
+              <!-- Built-in Template Examples -->
+              <div class="template-examples-section">
+                <h6 data-i18n="template_examples_title">Template Examples</h6>
+                <div id="templateExamplesContainer">
+                  <!-- Template buttons will be populated dynamically -->
+                </div>
+              </div>
+            </div>
+
             <div class="form-group">
               <label for="customTemplate" data-i18n="custom_template_label">HTML Template</label>
               <textarea
@@ -304,45 +373,15 @@
               </div>
             </div>
 
-            <div class="template-examples">
-              <h5 data-i18n="template_examples_title">Template Examples</h5>
-              <button
-                type="button"
-                class="btn-secondary template-example-btn"
-                onclick="loadTemplateExample('simple')"
-                data-i18n="example_simple"
-              >
-                Simple Template
-              </button>
-              <button
-                type="button"
-                class="btn-secondary template-example-btn"
-                onclick="loadTemplateExample('corporate')"
-                data-i18n="example_corporate"
-              >
-                Corporate Template
-              </button>
-              <button
-                type="button"
-                class="btn-secondary template-example-btn"
-                onclick="loadTemplateExample('creative')"
-                data-i18n="example_creative"
-              >
-                Creative Template
-              </button>
-              <button
-                type="button"
-                class="btn-secondary template-example-btn"
-                onclick="loadTemplateExample('maximum')"
-                data-i18n="example_maximum"
-              >
-                Maximum Showcase
-              </button>
-            </div>
-
             <div class="placeholder-reference">
-              <h5 data-i18n="placeholder_reference_title">Available Placeholders</h5>
-              <div class="placeholder-grid">
+              <h5
+                class="collapsible-header"
+                onclick="togglePlaceholderReference()"
+                data-i18n="placeholder_reference_title"
+              >
+                <span class="collapse-icon">▶</span> Available Placeholders
+              </h5>
+              <div class="placeholder-grid" id="placeholderGrid" style="display: none">
                 <div class="placeholder-item">
                   <code>{{name}}</code> - <span data-i18n="placeholder_name">Person's name</span>
                 </div>

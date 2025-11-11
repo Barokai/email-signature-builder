@@ -34,7 +34,6 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1200px;
   margin: 0 auto;
   flex-wrap: wrap; /* Allow wrapping on small screens */
   gap: 10px; /* Add gap between wrapped items */
@@ -664,11 +663,12 @@ body:not(.light-theme) .color-indicator {
 .preview-panel {
   flex: 1;
   margin-left: 350px;
-  padding: 40px;
+  padding: 40px 40px 0 40px; /* Remove bottom padding, keep top/left/right */
   background: white;
   display: flex;
   flex-direction: column;
   transition: background-color 0.3s ease;
+  overflow-y: auto; /* Allow vertical scrolling for the entire panel */
   overflow-x: auto;
   height: calc(100vh - 80px); /* Full height minus header */
 }
@@ -676,6 +676,7 @@ body:not(.light-theme) .color-indicator {
 .layout-selection-section {
   margin-bottom: 20px;
   border-bottom: 1px solid #eee;
+  flex-shrink: 0; /* Prevent this section from shrinking */
 }
 
 .layout-selection-section h3 {
@@ -691,8 +692,8 @@ body:not(.light-theme) .color-indicator {
   grid-template-rows: auto 1fr;
   gap: 30px;
   flex: 1;
-  height: calc(100vh - 200px); /* Adjusted for header and padding */
-  overflow: hidden; /* Prevent grid container from expanding */
+  min-height: 600px; /* Minimum height to ensure content is always visible */
+  /* Remove fixed height constraint to allow natural growth */
 }
 
 .preview-section,
@@ -700,7 +701,7 @@ body:not(.light-theme) .color-indicator {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  overflow: hidden; /* Prevent sections from expanding beyond grid container */
+  min-height: 400px; /* Ensure minimum height for visibility */
 }
 
 .section-title {
@@ -752,8 +753,8 @@ body:not(.light-theme) .color-indicator {
   transition: background-color 0.3s ease, border-color 0.3s ease;
   overflow-x: auto;
   overflow-y: auto;
-  min-height: 200px;
-  max-height: 100%; /* Use full available height in grid container */
+  min-height: 300px;
+  max-height: 500px; /* Set reasonable max height with scrollbar */
   flex: 1; /* Allow it to grow within its grid cell */
 }
 
@@ -1448,6 +1449,104 @@ body.light-theme .disclaimer-color:focus {
   box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
 }
 
+/* Template Management Styles */
+.current-template-info {
+  background: #e8f4f8;
+  border: 1px solid #b3d9e8;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+.template-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.template-name {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+.template-source {
+  background: #3498db;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.template-description {
+  color: #666;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.template-management {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.template-management h5 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.template-selector {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.template-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.template-actions .btn-small {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.template-examples-section {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e9ecef;
+}
+
+.template-examples-section h6 {
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.template-examples-section .btn-secondary {
+  font-size: 11px;
+  padding: 4px 8px;
+  margin: 2px;
+}
+
 .template-examples {
   margin: 15px 0;
   padding: 15px;
@@ -1497,24 +1596,97 @@ body.light-theme .disclaimer-color:focus {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 8px;
   margin-top: 10px;
+  padding: 10px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 1000px;
+  }
 }
 
 .placeholder-item {
-  padding: 6px 8px;
-  background: #f8f9fa;
+  padding: 8px 10px;
+  background: white;
   border-radius: 4px;
   font-size: 12px;
   border: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+}
+
+.placeholder-item:hover {
+  border-color: #007bff;
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.1);
+  transform: translateY(-1px);
 }
 
 .placeholder-item code {
   background: #e9ecef;
-  padding: 2px 4px;
+  padding: 3px 6px;
   border-radius: 3px;
   font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
   font-size: 11px;
   color: #495057;
-  font-weight: 500;
+  font-weight: 600;
+  border: 1px solid #dee2e6;
+}
+
+/* Collapsible placeholder reference */
+.placeholder-reference {
+  margin: 15px 0;
+}
+
+.collapsible-header {
+  cursor: pointer !important;
+  user-select: none;
+  display: flex !important;
+  align-items: center;
+  margin: 0 0 10px 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 2px solid #007bff;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  font-weight: 600;
+  color: #007bff;
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.1);
+}
+
+.collapsible-header:hover {
+  background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+  border-color: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+  color: #0056b3;
+}
+
+.collapsible-header:active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.15);
+}
+
+.collapse-icon {
+  margin-right: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: transform 0.3s ease, color 0.3s ease;
+  display: inline-block !important;
+  width: 20px;
+  color: #007bff;
+  transform-origin: center;
+  text-align: center;
 }
 
 /* Dark mode styles for custom layout */
@@ -1551,15 +1723,96 @@ body:not(.light-theme) .template-example-btn:hover {
   border-color: #666;
 }
 
-body:not(.light-theme) .placeholder-item {
+body:not(.light-theme) .placeholder-grid {
   background: #2a2a2a;
   border-color: #555;
+}
+
+body:not(.light-theme) .placeholder-item {
+  background: #3c3c3c;
+  border-color: #555;
   color: #f0f0f0;
+}
+
+body:not(.light-theme) .placeholder-item:hover {
+  border-color: #64b5f6;
+  box-shadow: 0 2px 4px rgba(100, 181, 246, 0.2);
 }
 
 body:not(.light-theme) .placeholder-item code {
   background: #444;
   color: #f0f0f0;
+  border-color: #666;
+}
+
+body:not(.light-theme) .collapsible-header {
+  background: linear-gradient(135deg, #3c3c3c 0%, #2a2a2a 100%);
+  border-color: #64b5f6;
+  color: #64b5f6;
+  box-shadow: 0 2px 4px rgba(100, 181, 246, 0.1);
+}
+
+body:not(.light-theme) .collapsible-header:hover {
+  background: linear-gradient(135deg, #4a4a4a 0%, #3c3c3c 100%);
+  border-color: #90caf9;
+  box-shadow: 0 4px 8px rgba(100, 181, 246, 0.2);
+  color: #90caf9;
+}
+
+body:not(.light-theme) .collapse-icon {
+  color: #64b5f6;
+}
+
+body:not(.light-theme) .collapsible-header:hover .collapse-icon {
+  color: #90caf9;
+}
+
+/* Dark mode template examples section */
+body:not(.light-theme) .template-examples-section {
+  border-top-color: #555;
+}
+
+body:not(.light-theme) .template-examples-section h6 {
+  color: #f0f0f0;
+}
+
+/* Dark mode styles for template management */
+body:not(.light-theme) .current-template-info {
+  background: #2a2a2a;
+  border-color: #555;
+}
+
+body:not(.light-theme) .template-name {
+  color: #f0f0f0;
+}
+
+body:not(.light-theme) .template-description {
+  color: #ccc;
+}
+
+body:not(.light-theme) .template-management {
+  background: #2a2a2a;
+  border-color: #555;
+}
+
+body:not(.light-theme) .template-management h5 {
+  color: #f0f0f0;
+}
+
+body:not(.light-theme) .template-selector {
+  background: #333;
+  color: #f0f0f0;
+  border-color: #555;
+}
+
+body:not(.light-theme) .template-selector option {
+  background: #333;
+  color: #f0f0f0;
+}
+
+body:not(.light-theme) .template-selector optgroup {
+  background: #2a2a2a;
+  color: #ccc;
 }
 
 /* Light theme overrides for custom layout */
@@ -1578,4 +1831,52 @@ body.light-theme .template-examples,
 body.light-theme .placeholder-reference {
   background: white;
   border-color: #e0e0e0;
+}
+
+/* Light theme overrides for template management */
+body.light-theme .current-template-info {
+  background: #e8f4f8;
+  border-color: #b3d9e8;
+}
+
+body.light-theme .template-name {
+  color: #2c3e50;
+}
+
+body.light-theme .template-description {
+  color: #666;
+}
+
+body.light-theme .template-management {
+  background: #f8f9fa;
+  border-color: #e9ecef;
+}
+
+body.light-theme .template-management h5 {
+  color: #2c3e50;
+}
+
+body.light-theme .template-selector {
+  background: white;
+  color: #333;
+  border-color: #ddd;
+}
+
+body.light-theme .template-selector option {
+  background: white;
+  color: #333;
+}
+
+body.light-theme .template-selector optgroup {
+  background: #f8f9fa;
+  color: #666;
+}
+
+/* Light theme template examples section */
+body.light-theme .template-examples-section {
+  border-top-color: #e9ecef;
+}
+
+body.light-theme .template-examples-section h6 {
+  color: #2c3e50;
 }

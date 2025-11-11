@@ -1,0 +1,22 @@
+{
+  "name": "Simple Template",
+  "description": "A clean, minimal template with basic placeholders",
+  "tags": ["minimal", "clean", "basic"],
+  "author": "Email Signature Builder",
+  "version": "1.0.0",
+  "category": "basic",
+  "placeholders": [
+    "name",
+    "title",
+    "company",
+    "logoUrl",
+    "contactInfo",
+    "primaryColor",
+    "secondaryColor",
+    "textColor",
+    "primaryFont",
+    "secondaryFont"
+  ],
+  "preview": "Simple layout with name, title, and contact information",
+  "content": "<div style=\"font-family: {{primaryFont}}; line-height: 1.4;\">\n  <div style=\"color: {{primaryColor}}; font-size: 18px; font-weight: bold; margin-bottom: 5px;\">{{name}}</div>\n  <div style=\"color: {{secondaryColor}}; font-size: 14px; margin-bottom: 10px;\">{{title}}</div>\n  <div style=\"margin-bottom: 10px;\">{{contactInfo}}</div>\n  <img src=\"{{logoUrl}}\" alt=\"Logo\" style=\"width: 80px; height: auto; margin-top: 10px;\">\n</div>"
+}

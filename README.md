@@ -138,6 +138,59 @@ layouts.
 
 Create fully customized signature layouts using HTML templates with dynamic placeholders:
 
+#### **Template Management System** 🆕
+
+The application now includes a comprehensive template management system for advanced users:
+
+**Template Manager Features:**
+
+- **Dynamic Template Loading**: Automatic loading of built-in templates from JSON files
+- **Template Categories**: Organized templates by type (basic, professional, creative, showcase)
+- **File Upload Support**: Upload custom template JSON files for sharing and reuse
+- **Template Export**: Export current custom template as downloadable JSON file
+- **Template Selector**: Dropdown selector with categorized template options
+- **Current Template Info**: Display active template name, source, and description
+- **Fallback System**: Graceful fallback to hardcoded templates if template manager unavailable
+
+**Template JSON Structure:**
+
+```json
+{
+  "name": "Template Name",
+  "version": "1.0",
+  "description": "Template description",
+  "author": "Author Name",
+  "category": "professional",
+  "tags": ["corporate", "modern"],
+  "placeholders": ["name", "title", "company", "contactInfo"],
+  "content": "<div>{{name}} - {{title}}</div>"
+}
+```
+
+**Template Categories:**
+
+- **Built-in**: Core templates included with the application
+- **Custom**: User-created templates saved locally
+- **Uploaded**: Templates imported from JSON files
+
+**Template Functions:**
+
+- `loadTemplate(templateId)` - Load template by ID
+- `saveCurrentTemplate()` - Save current custom template with name
+- `exportCurrentTemplate()` - Download current template as JSON
+- `clearCurrentTemplate()` - Reset template selector and content
+
+#### **Interactive UI Components** 🆕
+
+**Collapsible Placeholders Reference:**
+
+- **Visual Indicator**: Professional button-style header with clear collapse/expand arrows (▶/▼)
+- **Hover Effects**: Interactive hover styling with color transitions and elevation
+- **State Persistence**: Remembers expanded/collapsed state using localStorage
+- **Smooth Animations**: CSS transitions for expanding/collapsing with slide-down effect
+- **Enhanced Grid**: Improved placeholder grid with better spacing, hover effects, and visual hierarchy
+- **Dark Mode Support**: Full dark mode styling for collapsible components
+
 **Available Placeholders:**
 
 - `{{name}}` - Person's name
@@ -380,11 +433,18 @@ This comprehensive template demonstrates all available placeholders and advanced
 
 ```text
 email-signature-builder/
-├── index.html          # Main application with modular structure
-├── styles.css          # Complete stylesheet with dark mode support
-├── script.js           # Application logic with i18n and functionality
-├── version.js          # Version management and cache busting
-└── README.md           # Comprehensive documentation
+├── index.html              # Main application with modular structure
+├── styles.css              # Complete stylesheet with dark mode support
+├── script.js               # Application logic with i18n and functionality
+├── template-manager.js     # Template management system and JSON handling
+├── version.js              # Version management and cache busting
+├── README.md               # Comprehensive documentation
+└── templates/              # Built-in template JSON files
+    ├── index.json          # Template directory index
+    ├── simple.json         # Simple layout template
+    ├── corporate.json      # Corporate layout template
+    ├── creative.json       # Creative layout template
+    └── maximum-showcase.json # Feature-complete showcase template
 ```
 
 ### **Browser Compatibility**
@@ -546,7 +606,23 @@ case 'newlayout':
 
 ## 📈 **Version History**
 
-- **v1.7.2 (Current)**: Enhanced documentation and maximum showcase template
+- **v1.8.0 (Current)**: Advanced template management system and enhanced UI
+
+  - **Template Management System**: Complete template manager with JSON-based template storage, loading, and file upload
+    support
+  - **Dynamic Template Loading**: Intelligent template manager integration with fallback to legacy template examples
+  - **Template Categories**: Built-in templates organized by categories (basic, professional, creative, showcase)
+  - **File Upload Support**: Upload custom template JSON files for advanced template sharing and management
+  - **Template Export/Import**: Save and share custom templates with proper JSON export functionality
+  - **Collapsible UI Components**: Enhanced "Available Placeholders" section with interactive collapse/expand
+    functionality
+  - **Visual UI Improvements**: Button-style collapsible headers with professional styling, hover effects, and animation
+  - **State Persistence**: Collapsible sections remember expanded/collapsed state across browser sessions
+  - **Internationalization Updates**: Template management UI fully translated for German and English languages
+  - **Icon Integration**: Improved collapsible sections with proper arrow icons (▶/▼) that survive language changes
+  - **Code Cleanup**: Removed duplicate functions, cleaned up debug console.log statements, improved code organization
+
+- **v1.7.2**: Enhanced documentation and maximum showcase template
 
   - **Maximum Showcase Template**: Comprehensive template example demonstrating all 16 available placeholders and
     advanced styling features

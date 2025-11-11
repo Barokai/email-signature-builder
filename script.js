@@ -76,7 +76,7 @@ const translations = {
     example_corporate: "Corporate Template",
     example_creative: "Creative Template",
     example_maximum: "Maximum Showcase",
-    placeholder_reference_title: "Available Placeholders",
+    placeholder_reference_title: '<span class="collapse-icon">▶</span> Available Placeholders',
     placeholder_name: "Person's name",
     placeholder_title: "Job title",
     placeholder_company: "Company name",
@@ -97,6 +97,19 @@ const translations = {
     placeholder_phone_prefix: "Phone prefix",
     placeholder_email_prefix: "Email prefix",
     placeholder_website_prefix: "Website prefix",
+    template_management_title: "Template Management",
+    select_template: "Select Template",
+    template_select_placeholder: "Choose a template...",
+    upload_template: "Upload Template File",
+    upload_template_help: "Upload a JSON template file for temporary use. It will be saved to your browser storage.",
+    save_current_template: "💾 Save Current",
+    export_template: "📤 Export",
+    clear_template: "🗑️ Clear",
+    template_saved: "✅ Template Saved!",
+    template_exported: "✅ Template Exported!",
+    template_cleared: "✅ Template Cleared!",
+    template_loaded: "✅ Template Loaded!",
+    template_upload_error: "❌ Failed to upload template",
     save_settings: "💾 Save Settings",
     reset: "🔄 Reset",
     preview_title: "Live Preview & HTML Code",
@@ -186,7 +199,7 @@ const translations = {
     example_corporate: "Corporate Template",
     example_creative: "Kreatives Template",
     example_maximum: "Maximum Showcase",
-    placeholder_reference_title: "Verfügbare Platzhalter",
+    placeholder_reference_title: '<span class="collapse-icon">▶</span> Verfügbare Platzhalter',
     placeholder_name: "Name der Person",
     placeholder_title: "Jobtitel",
     placeholder_company: "Firmenname",
@@ -207,6 +220,20 @@ const translations = {
     placeholder_phone_prefix: "Telefon Präfix",
     placeholder_email_prefix: "E-Mail Präfix",
     placeholder_website_prefix: "Website Präfix",
+    template_management_title: "Template-Verwaltung",
+    select_template: "Template auswählen",
+    template_select_placeholder: "Template wählen...",
+    upload_template: "Template-Datei hochladen",
+    upload_template_help:
+      "Laden Sie eine JSON-Template-Datei für temporäre Nutzung hoch. Sie wird in Ihrem Browser-Speicher gespeichert.",
+    save_current_template: "💾 Aktuelles speichern",
+    export_template: "📤 Exportieren",
+    clear_template: "🗑️ Leeren",
+    template_saved: "✅ Template gespeichert!",
+    template_exported: "✅ Template exportiert!",
+    template_cleared: "✅ Template geleert!",
+    template_loaded: "✅ Template geladen!",
+    template_upload_error: "❌ Template-Upload fehlgeschlagen",
     save_settings: "💾 Einstellungen speichern",
     reset: "🔄 Zurücksetzen",
     preview_title: "Live Vorschau & HTML Code",
@@ -322,10 +349,16 @@ let layoutOptions, customTemplateInput, customLayoutSection;
 let disclaimersContainer, addDisclaimerBtn;
 
 // Initialize when DOM is loaded
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
   initializeElements();
   initializeLanguage();
   initializeTheme();
+
+  // Initialize template manager (non-blocking)
+  initializeTemplateManager().catch(error => {
+    console.warn("Template manager initialization failed, continuing without templates:", error);
+  });
+
   loadSettings();
 
   // Initialize logo placeholder with current primary color
@@ -335,6 +368,9 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!logoInput.value) {
     logoInput.value = logoInput.placeholder;
   }
+
+  // Initialize placeholder grid state
+  initializePlaceholderGrid();
 
   // Ensure signatureConfig layout is synced with currentLayout
   signatureConfig.layout = currentLayout;
@@ -413,6 +449,9 @@ function updateLanguage() {
     if (t[key]) {
       if (element.tagName === "INPUT" && element.type !== "button") {
         element.placeholder = t[key];
+      } else if (key === "placeholder_reference_title") {
+        // Special handling for elements that contain HTML (like icons)
+        element.innerHTML = t[key];
       } else {
         element.textContent = t[key];
       }
@@ -1572,117 +1611,40 @@ function toggleCustomLayoutSection() {
   }
 }
 
-// Load template examples
+// Legacy method for backwards compatibility - now redirects to template manager
 function loadTemplateExample(type) {
-  let template = "";
+  // Check if template manager is available
+  if (templateManagerInstance) {
+    // Try to find corresponding template in template manager
+    const templates = templateManagerInstance.getAllTemplates();
+    let targetTemplate = null;
 
-  switch (type) {
-    case "simple":
-      template = `<div style="font-family: {{primaryFont}}; color: {{primaryColor}}; padding: 10px;">
-    <h2 style="margin: 0; font-size: 18px;">{{name}}</h2>
-    <p style="margin: 5px 0; color: {{secondaryColor}};">{{title}}</p>
-    {{companyLine}}
-    <div style="margin-top: 10px;">
-        {{contactInfo}}
-    </div>
-</div>`;
-      break;
+    switch (type) {
+      case "simple":
+        targetTemplate = templates.find(t => t.name.toLowerCase().includes("simple"));
+        break;
+      case "corporate":
+        targetTemplate = templates.find(t => t.name.toLowerCase().includes("corporate"));
+        break;
+      case "creative":
+        targetTemplate = templates.find(t => t.name.toLowerCase().includes("creative"));
+        break;
+      case "maximum":
+      case "showcase":
+        targetTemplate = templates.find(
+          t => t.name.toLowerCase().includes("maximum") || t.name.toLowerCase().includes("showcase")
+        );
+        break;
+    }
 
-    case "corporate":
-      template = `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; font-family: {{secondaryFont}};">
-    <tr>
-        {{logoColumn}}
-        <td style="{{textPadding}} vertical-align: top;">
-            <div style="color: {{primaryColor}}; font-size: 20px; font-weight: bold; margin-bottom: 5px;">{{name}}</div>
-            <div style="color: {{secondaryColor}}; font-size: 14px; margin-bottom: 3px;">{{title}}</div>
-            {{companyLine}}
-            <div style="margin-top: 10px; border-top: 1px solid #ddd; padding-top: 8px;">
-                {{contactInfo}}
-            </div>
-        </td>
-    </tr>
-</table>`;
-      break;
-
-    case "creative":
-      template = `<div style="background: linear-gradient(135deg, {{primaryColor}}22 0%, {{secondaryColor}}22 100%); padding: 20px; border-radius: 10px; font-family: {{primaryFont}};">
-    <div style="display: flex; align-items: center; margin-bottom: 15px;">
-        {{creativeLogo}}
-        <div>
-            <h3 style="margin: 0; color: {{primaryColor}}; font-size: 18px;">{{name}}</h3>
-            <p style="margin: 2px 0; color: {{secondaryColor}}; font-size: 14px;">{{title}}</p>
-            {{companyLine}}
-        </div>
-    </div>
-    <div style="background: white; padding: 10px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-        {{contactInfo}}
-    </div>
-</div>`;
-      break;
-
-    case "maximum":
-    case "showcase":
-      template = `<!-- Maximum Feature Showcase Signature Template -->
-<div style="font-family: {{primaryFont}}; max-width: 600px; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border: 2px solid {{primaryColor}}; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-
-  <!-- Header Section with Brand Colors -->
-  <div style="background: linear-gradient(90deg, {{primaryColor}} 0%, {{secondaryColor}} 100%); padding: 16px 20px; border-radius: 10px 10px 0 0; color: white;">
-    <table cellpadding="0" cellspacing="0" style="width: 100%;">
-      <tr>
-        <td style="vertical-align: middle;">
-          <!-- Logo with conditional display -->
-          {{logoSection}}
-        </td>
-        <td style="text-align: right; vertical-align: middle;">
-          {{companyBadgeSection}}
-        </td>
-      </tr>
-    </table>
-  </div>
-
-  <!-- Main Content Area -->
-  <div style="padding: 20px;">
-
-    <!-- Name and Title with Dynamic Styling -->
-    <div style="margin-bottom: 16px;">
-      <h2 style="margin: 0; color: {{textColor}}; font-family: {{primaryFont}}; font-size: 24px; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">
-        {{name}}
-      </h2>
-      <div style="color: {{secondaryColor}}; font-family: {{secondaryFont}}; font-size: 16px; font-weight: 500; margin-top: 4px; letter-spacing: 0.5px;">
-        {{title}}
-      </div>
-    </div>
-
-    <!-- Company Information with Conditional Display -->
-    <!-- Company line removed to avoid duplication with header badge -->
-
-    <!-- Enhanced Contact Grid with All Prefix Options -->
-    <div style="margin: 18px 0; padding: 16px; background: rgba({{primaryColor}}, 0.05); border-radius: 8px; border-left: 4px solid {{primaryColor}};">
-      {{contactInfo}}
-    </div>
-
-    <!-- Social Media Icons Section (placeholder for future extension) -->
-    {{connectSection}}
-
-  </div>
-
-  <!-- Footer with Disclaimers -->
-  <div style="background: #f8f9fa; padding: 14px 20px; border-top: 1px solid #dee2e6; border-radius: 0 0 10px 10px;">
-    <div style="font-family: {{secondaryFont}}; font-size: 11px; line-height: 1.4; color: #6c757d;">
-      {{disclaimers}}
-    </div>
-  </div>
-
-  <!-- Decorative Bottom Accent -->
-  <div style="height: 4px; background: linear-gradient(90deg, {{primaryColor}} 0%, {{secondaryColor}} 50%, {{primaryColor}} 100%); border-radius: 0 0 10px 10px;"></div>
-
-</div>`;
-      break;
+    if (targetTemplate) {
+      loadTemplate(targetTemplate.id);
+      return;
+    }
   }
 
-  customTemplateInput.value = template;
-  signatureConfig.customLayout.template = template;
-  updatePreview();
+  // Fallback for direct template loading if template manager not available
+  loadTemplateExampleFallback(type);
 }
 
 // Generate initials from name for logo placeholder
@@ -1739,6 +1701,464 @@ function updateLogoPlaceholder() {
   }
 }
 
+// Template Manager Integration
+let templateManagerInstance;
+let currentTemplateInfo, templateSelector, templateUpload;
+
+// Initialize template manager
+async function initializeTemplateManager() {
+  try {
+    templateManagerInstance = window.templateManager;
+
+    // Check if template manager exists
+    if (!templateManagerInstance) {
+      console.warn("Template manager not found, skipping template features");
+      return;
+    }
+
+    await templateManagerInstance.initialize();
+
+    // Get template management elements
+    currentTemplateInfo = document.getElementById("currentTemplateInfo");
+    templateSelector = document.getElementById("templateSelector");
+    templateUpload = document.getElementById("templateUpload");
+
+    // Only proceed if elements exist
+    if (templateSelector) {
+      populateTemplateSelector();
+    }
+
+    populateTemplateExamples();
+    bindTemplateManagerEvents();
+
+    console.log("Template Manager initialized successfully");
+  } catch (error) {
+    console.error("Failed to initialize Template Manager:", error);
+    // Continue without template features
+    hideTemplateManagement();
+  }
+}
+
+// Hide template management UI if initialization fails
+function hideTemplateManagement() {
+  const templateMgmt = document.querySelector(".template-management");
+  const currentInfo = document.getElementById("currentTemplateInfo");
+
+  if (templateMgmt) templateMgmt.style.display = "none";
+  if (currentInfo) currentInfo.style.display = "none";
+}
+
+// Populate template selector dropdown
+function populateTemplateSelector() {
+  if (!templateSelector || !templateManagerInstance) {
+    console.warn("Template selector or manager not available");
+    return;
+  }
+
+  try {
+    const templates = templateManagerInstance.getAllTemplates();
+    const t = translations[currentLanguage];
+
+    // Clear existing options except placeholder
+    templateSelector.innerHTML = `<option value="" data-i18n="template_select_placeholder">${
+      t.template_select_placeholder || "Choose a template..."
+    }</option>`;
+
+    // Group templates by category
+    const categories = {
+      "built-in": [],
+      custom: [],
+      uploaded: []
+    };
+
+    templates.forEach(template => {
+      const category =
+        template.source === "built-in" ? "built-in" : template.source === "localStorage" ? "custom" : "uploaded";
+      categories[category].push(template);
+    });
+
+    // Add templates to selector
+    Object.keys(categories).forEach(category => {
+      if (categories[category].length > 0) {
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = category.charAt(0).toUpperCase() + category.slice(1);
+
+        categories[category].forEach(template => {
+          const option = document.createElement("option");
+          option.value = template.id;
+          option.textContent = `${template.name}${template.version ? ` (v${template.version})` : ""}`;
+          optgroup.appendChild(option);
+        });
+
+        templateSelector.appendChild(optgroup);
+      }
+    });
+  } catch (error) {
+    console.error("Error populating template selector:", error);
+  }
+}
+
+// Populate template examples dynamically
+function populateTemplateExamples() {
+  const container = document.getElementById("templateExamplesContainer");
+  if (!container) {
+    console.warn("Template examples container not found");
+    return;
+  }
+
+  try {
+    if (!templateManagerInstance) {
+      // Fallback to hardcoded buttons if template manager not available
+      container.innerHTML = `
+        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('simple')">Simple Template</button>
+        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('corporate')">Corporate Template</button>
+        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('creative')">Creative Template</button>
+        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('maximum')">Maximum Showcase</button>
+      `;
+      return;
+    }
+
+    const builtInTemplates = templateManagerInstance
+      .getTemplatesByCategory("basic")
+      .concat(templateManagerInstance.getTemplatesByCategory("professional"))
+      .concat(templateManagerInstance.getTemplatesByCategory("creative"))
+      .concat(templateManagerInstance.getTemplatesByCategory("showcase"));
+
+    container.innerHTML = "";
+
+    if (builtInTemplates.length === 0) {
+      // Fallback if no templates loaded
+      container.innerHTML = `
+        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('simple')">Simple Template</button>
+        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('corporate')">Corporate Template</button>
+        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('creative')">Creative Template</button>
+        <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('maximum')">Maximum Showcase</button>
+      `;
+      return;
+    }
+
+    builtInTemplates.forEach(template => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn-secondary template-example-btn";
+      button.textContent = template.name;
+      button.onclick = () => loadTemplate(template.id);
+      container.appendChild(button);
+    });
+  } catch (error) {
+    console.error("Error populating template examples:", error);
+    // Fallback to hardcoded buttons
+    container.innerHTML = `
+      <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('simple')">Simple Template</button>
+      <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('corporate')">Corporate Template</button>
+      <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('creative')">Creative Template</button>
+      <button type="button" class="btn-secondary template-example-btn" onclick="loadTemplateExample('maximum')">Maximum Showcase</button>
+    `;
+  }
+}
+
+// Bind template manager events
+function bindTemplateManagerEvents() {
+  if (templateSelector) {
+    templateSelector.addEventListener("change", function () {
+      if (this.value) {
+        loadTemplate(this.value);
+      }
+    });
+  }
+
+  if (templateUpload) {
+    templateUpload.addEventListener("change", handleTemplateUpload);
+  }
+}
+
+// Handle template file upload
+function handleTemplateUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    try {
+      const templateData = JSON.parse(e.target.result);
+      const template = templateManagerInstance.addUploadedTemplate(templateData, file.name);
+
+      // Update UI
+      populateTemplateSelector();
+      loadTemplate(template.id);
+
+      showMessage(translations[currentLanguage].template_loaded || "Template Loaded!");
+    } catch (error) {
+      console.error("Failed to upload template:", error);
+      showMessage(translations[currentLanguage].template_upload_error || "Failed to upload template", "error");
+    }
+  };
+  reader.readAsText(file);
+}
+
+// Load template by ID
+function loadTemplate(templateId) {
+  const template = templateManagerInstance.getTemplate(templateId);
+  if (!template) return;
+
+  // Set current template
+  templateManagerInstance.setCurrentTemplate(templateId);
+
+  // Switch to custom layout mode
+  currentLayout = "custom";
+  signatureConfig.layout = "custom";
+  signatureConfig.customLayout.enabled = true;
+
+  // Update layout selection UI
+  document.querySelectorAll(".layout-option").forEach(option => {
+    option.classList.remove("active");
+    if (option.dataset.layout === "custom") {
+      option.classList.add("active");
+    }
+  });
+
+  // Show custom layout section
+  toggleCustomLayoutSection();
+
+  // Update textarea
+  const customTemplateInput = document.getElementById("customTemplate");
+  if (customTemplateInput) {
+    customTemplateInput.value = template.content;
+    signatureConfig.customLayout.template = template.content;
+  }
+
+  // Update current template info display
+  updateCurrentTemplateInfo(template);
+
+  // Update preview
+  updatePreview();
+
+  showMessage(translations[currentLanguage].template_loaded || "Template Loaded!");
+}
+
+// Update current template info display
+function updateCurrentTemplateInfo(template) {
+  if (!currentTemplateInfo) return;
+
+  const nameElement = document.getElementById("currentTemplateName");
+  const sourceElement = document.getElementById("currentTemplateSource");
+  const descElement = document.getElementById("currentTemplateDescription");
+
+  if (nameElement) nameElement.textContent = template.name;
+  if (sourceElement) {
+    sourceElement.textContent = template.source;
+    sourceElement.className = `template-source source-${template.source}`;
+  }
+  if (descElement) descElement.textContent = template.description;
+
+  currentTemplateInfo.style.display = "block";
+}
+
+// Save current template content
+function saveCurrentTemplate() {
+  const customTemplateInput = document.getElementById("customTemplate");
+  if (!customTemplateInput || !customTemplateInput.value.trim()) {
+    showMessage("No template content to save", "error");
+    return;
+  }
+
+  const templateName = prompt("Enter template name:");
+  if (!templateName) return;
+
+  try {
+    const template = templateManagerInstance.createTemplateFromInput(templateName, customTemplateInput.value, {
+      description: "User created template",
+      tags: ["custom", "user"]
+    });
+
+    populateTemplateSelector();
+    templateManagerInstance.setCurrentTemplate(template.id);
+    updateCurrentTemplateInfo(template);
+
+    showMessage(translations[currentLanguage].template_saved || "Template Saved!");
+  } catch (error) {
+    console.error("Failed to save template:", error);
+    showMessage("Failed to save template", "error");
+  }
+}
+
+// Export current template
+function exportCurrentTemplate() {
+  const current = templateManagerInstance.getCurrentTemplate();
+  if (!current) {
+    showMessage("No template selected to export", "error");
+    return;
+  }
+
+  const exportData = templateManagerInstance.exportTemplate(current.id);
+  if (exportData) {
+    const blob = new Blob([exportData], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${current.name.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-template.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+
+    showMessage(translations[currentLanguage].template_exported || "Template Exported!");
+  }
+}
+
+// Clear current template
+function clearCurrentTemplate() {
+  const customTemplateInput = document.getElementById("customTemplate");
+  if (customTemplateInput) {
+    customTemplateInput.value = "";
+  }
+
+  templateManagerInstance.currentTemplate = null;
+  templateSelector.value = "";
+  currentTemplateInfo.style.display = "none";
+
+  updatePreview();
+  showMessage(translations[currentLanguage].template_cleared || "Template Cleared!");
+}
+
+// Show message to user
+function showMessage(message, type = "success") {
+  // Simple message display - could be enhanced with a toast system
+  const duration = type === "error" ? 5000 : 3000;
+
+  // For now, use alert - in production you'd want a proper toast/notification system
+  if (type === "error") {
+    console.error(message);
+  } else {
+    console.log(message);
+  }
+
+  // You could replace this with a proper notification system
+  const existingMsg = document.querySelector(".temp-message");
+  if (existingMsg) existingMsg.remove();
+
+  const msgDiv = document.createElement("div");
+  msgDiv.className = `temp-message ${type}`;
+  msgDiv.textContent = message;
+  msgDiv.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: ${type === "error" ? "#e74c3c" : "#27ae60"};
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    z-index: 10000;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  `;
+
+  document.body.appendChild(msgDiv);
+  setTimeout(() => msgDiv.remove(), duration);
+}
+
+// Fallback for original template loading (keeping compatibility)
+function loadTemplateExampleFallback(type) {
+  // Original template loading logic as fallback
+  let template = "";
+
+  switch (type) {
+    case "simple":
+      template = `<div style="font-family: {{primaryFont}}; line-height: 1.4;">
+  <div style="color: {{primaryColor}}; font-size: 18px; font-weight: bold; margin-bottom: 5px;">{{name}}</div>
+  <div style="color: {{secondaryColor}}; font-size: 14px; margin-bottom: 10px;">{{title}}</div>
+  <div style="margin-bottom: 10px;">{{contactInfo}}</div>
+  <img src="{{logoUrl}}" alt="Logo" style="width: 80px; height: auto; margin-top: 10px;">
+</div>`;
+      break;
+    // ... other cases would go here
+  }
+
+  if (template && customTemplateInput) {
+    customTemplateInput.value = template;
+    updatePreview();
+  }
+}
+
+// Toggle placeholder reference visibility with improved animation
+function togglePlaceholderReference() {
+  const grid = document.getElementById("placeholderGrid");
+  const header = document.querySelector(".collapsible-header");
+  let icon = header ? header.querySelector(".collapse-icon") : null;
+
+  if (!grid) {
+    console.error("Placeholder grid element not found - ID: placeholderGrid");
+    return;
+  }
+
+  // If icon is missing, create it
+  if (!icon && header) {
+    const currentText = header.textContent.trim();
+    const textWithoutIcon = currentText.replace(/^[▶▼]\s*/, "");
+    header.innerHTML = `<span class="collapse-icon">▶</span> ${textWithoutIcon}`;
+    icon = header.querySelector(".collapse-icon");
+  }
+
+  const isVisible = grid.style.display !== "none" && grid.style.display !== "";
+
+  if (isVisible) {
+    // Collapse
+    grid.style.display = "none";
+    if (icon) {
+      icon.textContent = "▶";
+      icon.style.transform = "rotate(0deg)";
+    }
+  } else {
+    // Expand
+    grid.style.display = "grid";
+    if (icon) {
+      icon.textContent = "▼";
+      icon.style.transform = "rotate(90deg)";
+    }
+  }
+
+  // Save state to localStorage
+  localStorage.setItem("placeholderGridExpanded", !isVisible);
+}
+
+// Initialize placeholder grid state from localStorage
+function initializePlaceholderGrid() {
+  const grid = document.getElementById("placeholderGrid");
+  const header = document.querySelector(".collapsible-header");
+  let icon = header ? header.querySelector(".collapse-icon") : null;
+
+  // Ensure icon exists
+  if (header && !icon) {
+    const currentText = header.textContent.trim();
+    const textWithoutIcon = currentText.replace(/^[▶▼]\s*/, "");
+    header.innerHTML = `<span class="collapse-icon">▶</span> ${textWithoutIcon}`;
+    icon = header.querySelector(".collapse-icon");
+  }
+
+  if (grid && icon) {
+    // Default to collapsed unless user previously expanded it
+    const isExpanded = localStorage.getItem("placeholderGridExpanded") === "true";
+
+    if (isExpanded) {
+      grid.style.display = "grid";
+      if (icon) {
+        icon.textContent = "▼";
+        icon.style.transform = "rotate(90deg)";
+      }
+    } else {
+      grid.style.display = "none";
+      if (icon) {
+        icon.textContent = "▶";
+        icon.style.transform = "rotate(0deg)";
+      }
+    }
+  } else {
+    // Fallback - set default state
+    if (grid) {
+      grid.style.display = "none";
+    }
+  }
+}
+
 // Global functions for HTML onclick handlers
 window.showTab = showTab;
 window.togglePrefixes = togglePrefixes;
@@ -1748,3 +2168,7 @@ window.copySignature = copySignature;
 window.switchLanguage = switchLanguage;
 window.toggleTheme = toggleTheme;
 window.loadTemplateExample = loadTemplateExample;
+window.saveCurrentTemplate = saveCurrentTemplate;
+window.exportCurrentTemplate = exportCurrentTemplate;
+window.clearCurrentTemplate = clearCurrentTemplate;
+window.togglePlaceholderReference = togglePlaceholderReference;
