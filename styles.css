@@ -83,8 +83,8 @@ body {
 
 .container {
   display: flex;
-  min-height: 100vh;
-  margin-top: 100px; /* Increased margin to account for flexible header height */
+  min-height: calc(100vh - 80px); /* Full height minus header */
+  margin-top: 80px; /* Match header min-height */
   width: 100%;
 }
 
@@ -99,7 +99,7 @@ body {
   overflow-y: auto;
   position: fixed;
   left: 0;
-  top: 100px; /* Adjusted to match container margin */
+  top: 80px; /* Match header height and container margin-top */
   bottom: 0;
   z-index: 999;
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
@@ -146,6 +146,10 @@ body {
   background: #a8a8a8;
 }
 
+::-webkit-scrollbar-corner {
+  background: #f1f1f1;
+}
+
 /* Dark theme scrollbar for all elements */
 body:not(.light-theme) ::-webkit-scrollbar-track {
   background: #2a2a2a;
@@ -157,6 +161,10 @@ body:not(.light-theme) ::-webkit-scrollbar-thumb {
 
 body:not(.light-theme) ::-webkit-scrollbar-thumb:hover {
   background: #666;
+}
+
+body:not(.light-theme) ::-webkit-scrollbar-corner {
+  background: #2a2a2a;
 }
 
 .controls-panel h1 {
@@ -662,6 +670,7 @@ body:not(.light-theme) .color-indicator {
   flex-direction: column;
   transition: background-color 0.3s ease;
   overflow-x: auto;
+  height: calc(100vh - 80px); /* Full height minus header */
 }
 
 .layout-selection-section {
@@ -682,6 +691,8 @@ body:not(.light-theme) .color-indicator {
   grid-template-rows: auto 1fr;
   gap: 30px;
   flex: 1;
+  height: calc(100vh - 200px); /* Adjusted for header and padding */
+  overflow: hidden; /* Prevent grid container from expanding */
 }
 
 .preview-section,
@@ -689,6 +700,7 @@ body:not(.light-theme) .color-indicator {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  overflow: hidden; /* Prevent sections from expanding beyond grid container */
 }
 
 .section-title {
@@ -699,6 +711,13 @@ body:not(.light-theme) .color-indicator {
   border-bottom: 2px solid #3498db;
   padding-bottom: 8px;
   transition: color 0.3s ease;
+}
+
+.layout-indicator {
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: normal;
+  font-style: italic;
 }
 
 .preview-header {
@@ -733,8 +752,9 @@ body:not(.light-theme) .color-indicator {
   transition: background-color 0.3s ease, border-color 0.3s ease;
   overflow-x: auto;
   overflow-y: auto;
-  min-height: 300px;
-  max-height: calc(100vh - 200px);
+  min-height: 200px;
+  max-height: 100%; /* Use full available height in grid container */
+  flex: 1; /* Allow it to grow within its grid cell */
 }
 
 .code-container pre {
@@ -922,7 +942,7 @@ body:not(.light-theme) .color-indicator {
 
   .container {
     flex-direction: column;
-    margin-top: 120px; /* Increased for taller header on mobile */
+    margin-top: 80px; /* Match desktop header height */
   }
 
   .controls-panel {
@@ -978,7 +998,7 @@ body:not(.light-theme) .color-indicator {
   }
 
   .container {
-    margin-top: 130px; /* Further increased for even taller header */
+    margin-top: 80px; /* Consistent with other breakpoints */
   }
 
   .controls-panel {
@@ -1043,7 +1063,7 @@ body:not(.light-theme) .color-indicator {
   }
 
   .container {
-    margin-top: 140px;
+    margin-top: 80px; /* Consistent across all breakpoints */
   }
 
   .controls-panel {

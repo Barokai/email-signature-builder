@@ -330,6 +330,14 @@
               >
                 Creative Template
               </button>
+              <button
+                type="button"
+                class="btn-secondary template-example-btn"
+                onclick="loadTemplateExample('maximum')"
+                data-i18n="example_maximum"
+              >
+                Maximum Showcase
+              </button>
             </div>
 
             <div class="placeholder-reference">
@@ -357,6 +365,18 @@
                   <code>{{website}}</code> - <span data-i18n="placeholder_website">Website URL</span>
                 </div>
                 <div class="placeholder-item">
+                  <code>{{addressPrefix}}</code> - <span data-i18n="placeholder_address_prefix">Address prefix</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{phonePrefix}}</code> - <span data-i18n="placeholder_phone_prefix">Phone prefix</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{emailPrefix}}</code> - <span data-i18n="placeholder_email_prefix">Email prefix</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{websitePrefix}}</code> - <span data-i18n="placeholder_website_prefix">Website prefix</span>
+                </div>
+                <div class="placeholder-item">
                   <code>{{logoUrl}}</code> - <span data-i18n="placeholder_logo">Logo URL</span>
                 </div>
                 <div class="placeholder-item">
@@ -364,6 +384,9 @@
                 </div>
                 <div class="placeholder-item">
                   <code>{{secondaryColor}}</code> - <span data-i18n="placeholder_secondary_color">Secondary color</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{textColor}}</code> - <span data-i18n="placeholder_text_color">Text color</span>
                 </div>
                 <div class="placeholder-item">
                   <code>{{primaryFont}}</code> - <span data-i18n="placeholder_primary_font">Primary font</span>
@@ -374,6 +397,10 @@
                 <div class="placeholder-item">
                   <code>{{contactInfo}}</code> -
                   <span data-i18n="placeholder_contact_info">Formatted contact information block</span>
+                </div>
+                <div class="placeholder-item">
+                  <code>{{disclaimers}}</code> -
+                  <span data-i18n="placeholder_disclaimers">All disclaimer texts with formatting</span>
                 </div>
                 <div class="placeholder-item">
                   <code>{{companyLine}}</code> -
@@ -387,7 +414,10 @@
         <p data-i18n="preview_subtitle">How your email signature will look and the HTML code:</p>
         <div class="preview-content">
           <div class="preview-section">
-            <h3 class="section-title"><span data-i18n="visual_preview">Visual Preview</span></h3>
+            <h3 class="section-title">
+              <span data-i18n="visual_preview">Visual Preview</span>
+              <span id="layoutIndicator" class="layout-indicator"></span>
+            </h3>
             <div class="preview-container" id="previewContainer">
               <div id="signaturePreview" class="signature-preview">
                 <!-- Preview will be generated here -->

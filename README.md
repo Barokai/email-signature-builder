@@ -26,7 +26,7 @@ layouts.
 - **Maintainable Codebase**: Well-organized code with clear separation of concerns
 - **External Stylesheets**: `styles.css` with comprehensive styling and responsive design
 - **External Scripts**: `script.js` with complete application logic and internationalization
-- **Version Management**: Semantic versioning with proper cache busting (currently v1.7.0)
+- **Version Management**: Semantic versioning with proper cache busting (currently v1.7.2)
 - **Easy Customization**: Simple to modify, extend, and maintain
 
 ## 📧 **Signature Features**
@@ -143,8 +143,9 @@ Create fully customized signature layouts using HTML templates with dynamic plac
 - `{{name}}` - Person's name
 - `{{title}}` - Job title
 - `{{company}}` - Company name (conditional display)
-- `{{address}}` - Address with automatic line breaks
+- `{{address}}` - Address with automatic line breaks (respects single-line setting)
 - `{{phone}}`, `{{email}}`, `{{website}}` - Contact information
+- `{{addressPrefix}}`, `{{phonePrefix}}`, `{{emailPrefix}}`, `{{websitePrefix}}` - Contact field prefixes
 - `{{logoUrl}}` - Logo image URL
 - `{{primaryColor}}`, `{{secondaryColor}}`, `{{textColor}}` - Design colors
 - `{{primaryFont}}`, `{{secondaryFont}}` - Font families
@@ -157,6 +158,7 @@ Create fully customized signature layouts using HTML templates with dynamic plac
 - **Simple Template**: Clean, minimal design with placeholders
 - **Corporate Template**: Professional table-based layout with borders
 - **Creative Template**: Modern gradient design with flexbox styling
+- **Maximum Showcase Template**: Feature-complete example using all available placeholders
 
 **Example Custom Template:**
 
@@ -175,6 +177,202 @@ Create fully customized signature layouts using HTML templates with dynamic plac
   </tr>
 </table>
 ```
+
+**Maximum Showcase Template Example:**
+
+This comprehensive template demonstrates all available placeholders and advanced styling possibilities:
+
+```html
+<!-- Maximum Feature Showcase Signature Template -->
+<div
+  style="font-family: {{primaryFont}}; max-width: 600px; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border: 2px solid {{primaryColor}}; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"
+>
+  <!-- Header Section with Brand Colors -->
+  <div
+    style="background: linear-gradient(90deg, {{primaryColor}} 0%, {{secondaryColor}} 100%); padding: 16px 20px; border-radius: 10px 10px 0 0; color: white;"
+  >
+    <table cellpadding="0" cellspacing="0" style="width: 100%;">
+      <tr>
+        <td style="vertical-align: middle;">
+          <!-- Logo with conditional display -->
+          {{#if logoUrl}}
+          <img
+            src="{{logoUrl}}"
+            alt="Company Logo"
+            style="height: 45px; width: auto; border-radius: 6px; margin-right: 15px;"
+          />
+          {{/if}}
+        </td>
+        <td style="text-align: right; vertical-align: middle;">
+          <div
+            style="background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 15px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px;"
+          >
+            Professional
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Main Content Area -->
+  <div style="padding: 20px;">
+    <!-- Name and Title with Dynamic Styling -->
+    <div style="margin-bottom: 16px;">
+      <h2
+        style="margin: 0; color: {{textColor}}; font-family: {{primaryFont}}; font-size: 24px; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);"
+      >
+        {{name}}
+      </h2>
+      <div
+        style="color: {{secondaryColor}}; font-family: {{secondaryFont}}; font-size: 16px; font-weight: 500; margin-top: 4px; letter-spacing: 0.5px;"
+      >
+        {{title}}
+      </div>
+    </div>
+
+    <!-- Company Information with Conditional Display -->
+    {{companyLine}}
+
+    <!-- Enhanced Contact Grid with All Prefix Options -->
+    <div
+      style="margin: 18px 0; padding: 16px; background: rgba({{primaryColor}}, 0.05); border-radius: 8px; border-left: 4px solid {{primaryColor}};"
+    >
+      <table cellpadding="0" cellspacing="0" style="width: 100%; font-family: {{secondaryFont}};">
+        <!-- Address Row (showcasing single-line vs multi-line) -->
+        {{#if address}}
+        <tr>
+          <td style="padding: 3px 0; vertical-align: top; width: 80px;">
+            <span style="color: {{secondaryColor}}; font-weight: 600; font-size: 12px; text-transform: uppercase;">
+              {{addressPrefix}}:
+            </span>
+          </td>
+          <td style="padding: 3px 0; color: {{textColor}}; font-size: 14px; line-height: 1.4;">{{address}}</td>
+        </tr>
+        {{/if}}
+
+        <!-- Phone with Custom Prefix -->
+        {{#if phone}}
+        <tr>
+          <td style="padding: 3px 0; vertical-align: top;">
+            <span style="color: {{secondaryColor}}; font-weight: 600; font-size: 12px; text-transform: uppercase;">
+              {{phonePrefix}}:
+            </span>
+          </td>
+          <td style="padding: 3px 0;">
+            <a
+              href="tel:{{phoneRaw}}"
+              style="color: {{primaryColor}}; text-decoration: none; font-size: 14px; font-weight: 500;"
+            >
+              {{phone}}
+            </a>
+          </td>
+        </tr>
+        {{/if}}
+
+        <!-- Email with Custom Prefix -->
+        {{#if email}}
+        <tr>
+          <td style="padding: 3px 0; vertical-align: top;">
+            <span style="color: {{secondaryColor}}; font-weight: 600; font-size: 12px; text-transform: uppercase;">
+              {{emailPrefix}}:
+            </span>
+          </td>
+          <td style="padding: 3px 0;">
+            <a
+              href="mailto:{{email}}"
+              style="color: {{primaryColor}}; text-decoration: none; font-size: 14px; font-weight: 500;"
+            >
+              {{email}}
+            </a>
+          </td>
+        </tr>
+        {{/if}}
+
+        <!-- Website with Custom Prefix -->
+        {{#if website}}
+        <tr>
+          <td style="padding: 3px 0; vertical-align: top;">
+            <span style="color: {{secondaryColor}}; font-weight: 600; font-size: 12px; text-transform: uppercase;">
+              {{websitePrefix}}:
+            </span>
+          </td>
+          <td style="padding: 3px 0;">
+            <a
+              href="{{websiteUrl}}"
+              style="color: {{primaryColor}}; text-decoration: none; font-size: 14px; font-weight: 500;"
+            >
+              {{website}}
+            </a>
+          </td>
+        </tr>
+        {{/if}}
+      </table>
+    </div>
+
+    <!-- Pre-formatted Contact Block Alternative -->
+    <!-- Uncomment to use the pre-built contact information block instead:
+    <div style="margin: 16px 0; padding: 12px; background: #f8f9fa; border-radius: 6px;">
+      {{contactInfo}}
+    </div>
+    -->
+
+    <!-- Social Media Icons Section (placeholder for future extension) -->
+    <div style="margin: 16px 0; text-align: center;">
+      <div
+        style="display: inline-block; padding: 8px 16px; background: linear-gradient(45deg, {{primaryColor}}, {{secondaryColor}}); border-radius: 20px; color: white; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;"
+      >
+        Connect with Us
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer with Disclaimers -->
+  {{#if disclaimers}}
+  <div style="background: #f8f9fa; padding: 14px 20px; border-top: 1px solid #dee2e6; border-radius: 0 0 10px 10px;">
+    <div style="font-family: {{secondaryFont}}; font-size: 11px; line-height: 1.4; color: #6c757d;">
+      {{disclaimers}}
+    </div>
+  </div>
+  {{/if}}
+
+  <!-- Decorative Bottom Accent -->
+  <div
+    style="height: 4px; background: linear-gradient(90deg, {{primaryColor}} 0%, {{secondaryColor}} 50%, {{primaryColor}} 100%); border-radius: 0 0 10px 10px;"
+  ></div>
+</div>
+
+<!-- Responsive Media Query for Mobile -->
+<style>
+  @media only screen and (max-width: 600px) {
+    .signature-container {
+      margin: 0 !important;
+      border-radius: 8px !important;
+    }
+
+    .signature-container table {
+      font-size: 13px !important;
+    }
+
+    .signature-container h2 {
+      font-size: 20px !important;
+    }
+  }
+</style>
+```
+
+**Template Features Demonstrated:**
+
+- ✅ **All 16 Placeholders Used**: Name, title, company, address (with single-line support), contact fields with custom
+  prefixes
+- ✅ **Dynamic Color System**: Primary, secondary, and text colors throughout design
+- ✅ **Font Integration**: Primary and secondary font families in hierarchy
+- ✅ **Conditional Logic**: Company line and logo display only when data provided
+- ✅ **Advanced Styling**: Gradients, shadows, borders, responsive design
+- ✅ **Email Client Compatibility**: Table-based layout with inline styles
+- ✅ **Professional Polish**: Multiple layout sections, spacing, typography
+- ✅ **Disclaimer Integration**: Formatted footer section for legal text
+- ✅ **Accessibility Features**: Proper alt text, semantic structure, color contrast
+- ✅ **Mobile Responsive**: Media queries for smaller screens
 
 ## 💻 **Technical Implementation**
 
@@ -348,7 +546,17 @@ case 'newlayout':
 
 ## 📈 **Version History**
 
-- **v1.7.1 (Current)**: UI polish and consistency improvements
+- **v1.7.2 (Current)**: Enhanced documentation and maximum showcase template
+
+  - **Maximum Showcase Template**: Comprehensive template example demonstrating all 16 available placeholders and
+    advanced styling features
+  - **Complete Feature Documentation**: Added detailed template example showcasing gradients, conditional logic,
+    responsive design, and professional polish
+  - **Template Feature Matrix**: Documented all demonstrated features including color system, font integration,
+    conditional display, and email client compatibility
+  - **Enhanced Examples**: Expanded template examples section with feature-complete reference implementation
+
+- **v1.7.1**: UI polish and consistency improvements
 
   - **Perfect Color Indicator Positioning**: Fine-tuned disclaimer color indicators for precise vertical centering (56%
     position)

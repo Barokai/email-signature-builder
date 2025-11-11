@@ -75,21 +75,28 @@ const translations = {
     example_simple: "Simple Template",
     example_corporate: "Corporate Template",
     example_creative: "Creative Template",
+    example_maximum: "Maximum Showcase",
     placeholder_reference_title: "Available Placeholders",
     placeholder_name: "Person's name",
     placeholder_title: "Job title",
     placeholder_company: "Company name",
-    placeholder_address: "Address (with <br> tags)",
+    placeholder_address: "Address (respects single-line setting)",
     placeholder_phone: "Phone number",
     placeholder_email: "Email address",
     placeholder_website: "Website URL",
     placeholder_logo: "Logo URL",
     placeholder_primary_color: "Primary color",
     placeholder_secondary_color: "Secondary color",
+    placeholder_text_color: "Text color",
     placeholder_primary_font: "Primary font",
     placeholder_secondary_font: "Secondary font",
     placeholder_contact_info: "Formatted contact information block",
+    placeholder_disclaimers: "All disclaimer texts with formatting",
     placeholder_company_line: "Conditional company line (only if company is filled)",
+    placeholder_address_prefix: "Address prefix",
+    placeholder_phone_prefix: "Phone prefix",
+    placeholder_email_prefix: "Email prefix",
+    placeholder_website_prefix: "Website prefix",
     save_settings: "💾 Save Settings",
     reset: "🔄 Reset",
     preview_title: "Live Preview & HTML Code",
@@ -178,21 +185,28 @@ const translations = {
     example_simple: "Einfaches Template",
     example_corporate: "Corporate Template",
     example_creative: "Kreatives Template",
+    example_maximum: "Maximum Showcase",
     placeholder_reference_title: "Verfügbare Platzhalter",
     placeholder_name: "Name der Person",
     placeholder_title: "Jobtitel",
     placeholder_company: "Firmenname",
-    placeholder_address: "Adresse (mit <br> Tags)",
+    placeholder_address: "Adresse (berücksichtigt Einzeilig-Einstellung)",
     placeholder_phone: "Telefonnummer",
     placeholder_email: "E-Mail-Adresse",
     placeholder_website: "Website URL",
     placeholder_logo: "Logo URL",
     placeholder_primary_color: "Primärfarbe",
     placeholder_secondary_color: "Sekundärfarbe",
+    placeholder_text_color: "Textfarbe",
     placeholder_primary_font: "Primärschrift",
     placeholder_secondary_font: "Sekundärschrift",
     placeholder_contact_info: "Formatierter Kontaktinformations-Block",
+    placeholder_disclaimers: "Alle Disclaimer-Texte mit Formatierung",
     placeholder_company_line: "Bedingte Firmen-Zeile (nur wenn Firma ausgefüllt)",
+    placeholder_address_prefix: "Adresse Präfix",
+    placeholder_phone_prefix: "Telefon Präfix",
+    placeholder_email_prefix: "E-Mail Präfix",
+    placeholder_website_prefix: "Website Präfix",
     save_settings: "💾 Einstellungen speichern",
     reset: "🔄 Zurücksetzen",
     preview_title: "Live Vorschau & HTML Code",
@@ -412,6 +426,9 @@ function updateLanguage() {
 
   // Update document title
   document.title = `${t.title} - ${t.subtitle}`;
+
+  // Update layout indicator with new language
+  updateLayoutIndicator();
 }
 
 // Theme functions
@@ -492,6 +509,7 @@ function bindEvents() {
       currentLayout = this.dataset.layout;
       signatureConfig.layout = this.dataset.layout;
       toggleCustomLayoutSection();
+      updateLayoutIndicator();
       updatePreview();
       autoSaveSettings();
     });
@@ -592,6 +610,37 @@ function formatHtml(html) {
   return formatted;
 }
 
+// Update layout indicator in visual preview title
+function updateLayoutIndicator() {
+  const layoutIndicator = document.getElementById("layoutIndicator");
+  if (!layoutIndicator) return;
+
+  const t = translations[currentLanguage];
+  let layoutName = "";
+
+  switch (currentLayout) {
+    case "classic":
+      layoutName = t.layout_classic?.replace("🏛️ ", "") || "Classic";
+      break;
+    case "modern":
+      layoutName = t.layout_modern?.replace("🎨 ", "") || "Modern";
+      break;
+    case "minimal":
+      layoutName = t.layout_minimal?.replace("✨ ", "") || "Minimal";
+      break;
+    case "card":
+      layoutName = t.layout_card?.replace("📋 ", "") || "Professional";
+      break;
+    case "custom":
+      layoutName = t.layout_custom?.replace("🛠️ ", "") || "Custom";
+      break;
+    default:
+      layoutName = currentLayout;
+  }
+
+  layoutIndicator.textContent = `(${layoutName})`;
+}
+
 function updatePreview() {
   // Update configuration from inputs
   signatureConfig.updateFromInputs();
@@ -626,6 +675,9 @@ function updatePreview() {
   const htmlCodeDisplay = document.getElementById("htmlCodeDisplay");
   const formattedHtml = formatHtml(signatureHtml);
   htmlCodeDisplay.textContent = formattedHtml;
+
+  // Update layout indicator
+  updateLayoutIndicator();
 }
 
 // Toggle prefix settings visibility
@@ -976,10 +1028,43 @@ function generateCustomSignature(config) {
   customHtml = customHtml.replace(/{{name}}/g, personal.name);
   customHtml = customHtml.replace(/{{title}}/g, personal.title);
   customHtml = customHtml.replace(/{{company}}/g, personal.company);
-  customHtml = customHtml.replace(/{{address}}/g, personal.address.replace(/\n/g, "<br>"));
+
+  // Handle address with respect to single-line flag
+  let formattedAddress;
+  if (personal.addressSingleLine) {
+    // Single line: join with commas
+    const addressLines = personal.address
+      .split("\n")
+      .map(line => line.trim())
+      .filter(line => line);
+    formattedAddress = addressLines.join(", ");
+  } else {
+    // Multi-line: join with <br> tags
+    formattedAddress = personal.address.replace(/\n/g, "<br>");
+  }
+  customHtml = customHtml.replace(/{{address}}/g, formattedAddress);
+
   customHtml = customHtml.replace(/{{phone}}/g, personal.phone);
   customHtml = customHtml.replace(/{{email}}/g, personal.email);
   customHtml = customHtml.replace(/{{website}}/g, personal.website);
+
+  // Prefix placeholders - respect usePrefixes setting
+  if (config.usePrefixes) {
+    customHtml = customHtml.replace(/{{addressPrefix}}/g, config.prefixes.address);
+    customHtml = customHtml.replace(/{{phonePrefix}}/g, config.prefixes.phone);
+    customHtml = customHtml.replace(/{{emailPrefix}}/g, config.prefixes.email);
+    customHtml = customHtml.replace(/{{websitePrefix}}/g, config.prefixes.website);
+  } else {
+    // Replace prefix placeholders with empty strings if prefixes are disabled
+    customHtml = customHtml.replace(/{{addressPrefix}}:/g, "");
+    customHtml = customHtml.replace(/{{phonePrefix}}:/g, "");
+    customHtml = customHtml.replace(/{{emailPrefix}}:/g, "");
+    customHtml = customHtml.replace(/{{websitePrefix}}:/g, "");
+    customHtml = customHtml.replace(/{{addressPrefix}}/g, "");
+    customHtml = customHtml.replace(/{{phonePrefix}}/g, "");
+    customHtml = customHtml.replace(/{{emailPrefix}}/g, "");
+    customHtml = customHtml.replace(/{{websitePrefix}}/g, "");
+  }
 
   // Design placeholders
   customHtml = customHtml.replace(/{{logoUrl}}/g, design.logoUrl);
@@ -1001,6 +1086,98 @@ function generateCustomSignature(config) {
       ? `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>`
       : "";
   customHtml = customHtml.replace(/{{companyLine}}/g, companyLine);
+
+  // Logo section (conditional)
+  const logoSection = design.logoEnabled
+    ? `<img src="${design.logoUrl}" alt="Logo" style="height: 45px; width: auto; border-radius: 6px; margin-right: 15px;" />`
+    : "";
+  customHtml = customHtml.replace(/{{logoSection}}/g, logoSection);
+
+  // Logo section for creative template (smaller, rounded)
+  const creativeLogoSection = design.logoEnabled
+    ? `<img src="${design.logoUrl}" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; margin-right: 15px;">`
+    : "";
+  customHtml = customHtml.replace(/{{creativeLogo}}/g, creativeLogoSection);
+
+  // Logo column for table layouts (conditional)
+  const logoColumn = design.logoEnabled
+    ? `<td style="padding: 0; vertical-align: top; border-right: 3px solid ${design.primaryColor}; padding-right: 15px;">
+            <img src="${design.logoUrl}" alt="Logo" style="width: 80px; height: auto; display: block;">
+        </td>`
+    : "";
+  customHtml = customHtml.replace(/{{logoColumn}}/g, logoColumn);
+
+  // Text padding for layouts with/without logo
+  const textPadding = design.logoEnabled ? "padding: 0 0 0 15px;" : "padding: 0;";
+  customHtml = customHtml.replace(/{{textPadding}}/g, textPadding);
+
+  // Company badge (show company name only if company is set)
+  const companyBadge = personal.company && personal.company.trim() ? personal.company : "";
+  customHtml = customHtml.replace(/{{companyBadge}}/g, companyBadge);
+
+  // Company badge section (conditional display)
+  const companyBadgeSection =
+    personal.company && personal.company.trim()
+      ? `<div style="background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 15px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">${personal.company}</div>`
+      : "";
+  customHtml = customHtml.replace(/{{companyBadgeSection}}/g, companyBadgeSection);
+
+  // Website URL for links (ensure it has protocol)
+  const websiteUrl =
+    personal.website && personal.website.trim()
+      ? personal.website.startsWith("http")
+        ? personal.website
+        : `https://${personal.website}`
+      : "";
+  customHtml = customHtml.replace(/{{websiteUrl}}/g, websiteUrl);
+
+  // Connect section (conditional display if website exists)
+  const connectSection =
+    personal.website && personal.website.trim()
+      ? `<div style="margin: 16px 0; text-align: center;">
+      <a href="${websiteUrl}" target="_blank" style="text-decoration: none;">
+        <div style="display: inline-block; padding: 8px 16px; background: linear-gradient(45deg, ${design.primaryColor}, ${design.secondaryColor}); border-radius: 20px; color: white; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+          Connect with Us
+        </div>
+      </a>
+    </div>`
+      : "";
+  customHtml = customHtml.replace(/{{connectSection}}/g, connectSection);
+
+  // Handle conditional company badge - remove the entire div if no company
+  if (!personal.company || !personal.company.trim()) {
+    // Remove company badge div with Handlebars-style conditional
+    customHtml = customHtml.replace(/\{\{#if company\}\}.*?<div[^>]*companyBadge[^>]*>.*?<\/div>\{\{\/if\}\}/g, "");
+  } else {
+    // Remove Handlebars conditional markers but keep content
+    customHtml = customHtml.replace(/\{\{#if company\}\}/g, "");
+    customHtml = customHtml.replace(/\{\{\/if\}\}/g, "");
+  }
+
+  // Handle conditional website connect button - remove if no website
+  if (!personal.website || !personal.website.trim()) {
+    // Remove website connect button with Handlebars-style conditional
+    customHtml = customHtml.replace(
+      /\{\{#if website\}\}.*?<div[^>]*Connect with Us[^>]*>.*?<\/div>.*?<\/a>.*?<\/div>\{\{\/if\}\}/gs,
+      ""
+    );
+  } else {
+    // Remove Handlebars conditional markers but keep content
+    customHtml = customHtml.replace(/\{\{#if website\}\}/g, "");
+    customHtml = customHtml.replace(/\{\{\/if\}\}/g, "");
+  }
+
+  // Handle logo visibility - hide logo elements if logoEnabled is false
+  if (!design.logoEnabled) {
+    // Remove img tags that reference logoUrl
+    customHtml = customHtml.replace(/<img[^>]*src="[^"]*{{logoUrl}}[^"]*"[^>]*\/?>/gi, "");
+    customHtml = customHtml.replace(/<img[^>]*{{logoUrl}}[^>]*\/?>/gi, "");
+    // Remove table cells or divs that only contain logo elements
+    customHtml = customHtml.replace(/<td[^>]*>\s*<!--[^>]*Logo[^>]*-->\s*<img[^>]*\/?>\s*<\/td>/gi, "");
+    customHtml = customHtml.replace(/<td[^>]*>\s*<img[^>]*\/?>\s*<\/td>/gi, "");
+    // Also handle any remaining logo URL references
+    customHtml = customHtml.replace(/{{logoUrl}}/g, "");
+  }
 
   return customHtml;
 }
@@ -1414,10 +1591,8 @@ function loadTemplateExample(type) {
     case "corporate":
       template = `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; font-family: {{secondaryFont}};">
     <tr>
-        <td style="padding: 0; vertical-align: top; border-right: 3px solid {{primaryColor}}; padding-right: 15px;">
-            <img src="{{logoUrl}}" alt="Logo" style="width: 80px; height: auto; display: block;">
-        </td>
-        <td style="padding: 0 0 0 15px; vertical-align: top;">
+        {{logoColumn}}
+        <td style="{{textPadding}} vertical-align: top;">
             <div style="color: {{primaryColor}}; font-size: 20px; font-weight: bold; margin-bottom: 5px;">{{name}}</div>
             <div style="color: {{secondaryColor}}; font-size: 14px; margin-bottom: 3px;">{{title}}</div>
             {{companyLine}}
@@ -1432,7 +1607,7 @@ function loadTemplateExample(type) {
     case "creative":
       template = `<div style="background: linear-gradient(135deg, {{primaryColor}}22 0%, {{secondaryColor}}22 100%); padding: 20px; border-radius: 10px; font-family: {{primaryFont}};">
     <div style="display: flex; align-items: center; margin-bottom: 15px;">
-        <img src="{{logoUrl}}" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; margin-right: 15px;">
+        {{creativeLogo}}
         <div>
             <h3 style="margin: 0; color: {{primaryColor}}; font-size: 18px;">{{name}}</h3>
             <p style="margin: 2px 0; color: {{secondaryColor}}; font-size: 14px;">{{title}}</p>
@@ -1442,6 +1617,65 @@ function loadTemplateExample(type) {
     <div style="background: white; padding: 10px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
         {{contactInfo}}
     </div>
+</div>`;
+      break;
+
+    case "maximum":
+    case "showcase":
+      template = `<!-- Maximum Feature Showcase Signature Template -->
+<div style="font-family: {{primaryFont}}; max-width: 600px; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border: 2px solid {{primaryColor}}; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+
+  <!-- Header Section with Brand Colors -->
+  <div style="background: linear-gradient(90deg, {{primaryColor}} 0%, {{secondaryColor}} 100%); padding: 16px 20px; border-radius: 10px 10px 0 0; color: white;">
+    <table cellpadding="0" cellspacing="0" style="width: 100%;">
+      <tr>
+        <td style="vertical-align: middle;">
+          <!-- Logo with conditional display -->
+          {{logoSection}}
+        </td>
+        <td style="text-align: right; vertical-align: middle;">
+          {{companyBadgeSection}}
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Main Content Area -->
+  <div style="padding: 20px;">
+
+    <!-- Name and Title with Dynamic Styling -->
+    <div style="margin-bottom: 16px;">
+      <h2 style="margin: 0; color: {{textColor}}; font-family: {{primaryFont}}; font-size: 24px; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">
+        {{name}}
+      </h2>
+      <div style="color: {{secondaryColor}}; font-family: {{secondaryFont}}; font-size: 16px; font-weight: 500; margin-top: 4px; letter-spacing: 0.5px;">
+        {{title}}
+      </div>
+    </div>
+
+    <!-- Company Information with Conditional Display -->
+    <!-- Company line removed to avoid duplication with header badge -->
+
+    <!-- Enhanced Contact Grid with All Prefix Options -->
+    <div style="margin: 18px 0; padding: 16px; background: rgba({{primaryColor}}, 0.05); border-radius: 8px; border-left: 4px solid {{primaryColor}};">
+      {{contactInfo}}
+    </div>
+
+    <!-- Social Media Icons Section (placeholder for future extension) -->
+    {{connectSection}}
+
+  </div>
+
+  <!-- Footer with Disclaimers -->
+  <div style="background: #f8f9fa; padding: 14px 20px; border-top: 1px solid #dee2e6; border-radius: 0 0 10px 10px;">
+    <div style="font-family: {{secondaryFont}}; font-size: 11px; line-height: 1.4; color: #6c757d;">
+      {{disclaimers}}
+    </div>
+  </div>
+
+  <!-- Decorative Bottom Accent -->
+  <div style="height: 4px; background: linear-gradient(90deg, {{primaryColor}} 0%, {{secondaryColor}} 50%, {{primaryColor}} 100%); border-radius: 0 0 10px 10px;"></div>
+
 </div>`;
       break;
   }
