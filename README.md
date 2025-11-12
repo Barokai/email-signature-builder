@@ -180,6 +180,18 @@ The application now includes a comprehensive template management system for adva
 - `exportCurrentTemplate()` - Download current template as JSON
 - `clearCurrentTemplate()` - Reset template selector and content
 
+#### **📎 URL Parameters for Direct Linking** 🆕
+
+The application supports URL parameters for direct linking to specific layouts and templates. This feature allows users
+to share configurations and bookmark preferred setups.
+
+**See [URL-PARAMETERS.md](URL-PARAMETERS.md) for complete documentation on:**
+
+- Layout parameter usage (`?layout=modern`, `?layout=custom`, etc.)
+- Template parameter support (`?template=corporate`, `?template=simple`)
+- Share button functionality for generating shareable URLs
+- Template ID reference and available built-in templates
+
 #### **Interactive UI Components** 🆕
 
 **Collapsible Placeholders Reference:**

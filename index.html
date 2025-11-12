@@ -298,6 +298,7 @@
                 <span class="template-source" id="currentTemplateSource"></span>
               </div>
               <div class="template-description" id="currentTemplateDescription"></div>
+              <div class="template-tags" id="currentTemplateTags"></div>
             </div>
 
             <!-- Template Management -->
@@ -465,6 +466,15 @@
             <div style="text-align: center; margin: 1.5rem 0">
               <button class="btn btn-primary" onclick="copySignature()" data-i18n="copy_signature">
                 📋 Copy Signature
+              </button>
+              <button
+                class="btn btn-secondary"
+                onclick="copyShareableUrl()"
+                data-i18n="share_layout"
+                title="Generate a shareable URL with current layout and template configuration"
+                style="margin-left: 1rem"
+              >
+                🔗 Share Layout
               </button>
             </div>
           </div>

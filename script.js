@@ -1,4 +1,6 @@
 // Email Signature Builder - Main Script
+// For URL parameter documentation, see URL-PARAMETERS.md
+// For complete feature documentation, see README.md
 
 // Internationalization
 const translations = {
@@ -117,10 +119,14 @@ const translations = {
     visual_preview: "📧 Visual Preview",
     html_code: "🔧 HTML Code",
     copy_signature: "📋 Copy Signature",
+    share_layout: "🔗 Share Layout",
+    share_layout_help: "Generate a shareable URL with current layout and template configuration",
     copied: "✅ Copied!",
     saved: "✅ Saved!",
     reset_confirm: "Reset all inputs?",
     copy_error: "Copy failed. Please copy the HTML code manually from the right panel.",
+    url_copied: "✅ Shareable URL copied to clipboard!",
+    copy_failed: "❌ Failed to copy URL. Please copy manually:",
     dark_mode: "🌙",
     light_mode: "☀️"
   },
@@ -241,10 +247,14 @@ const translations = {
     visual_preview: "📧 Visuelle Vorschau",
     html_code: "🔧 HTML Code",
     copy_signature: "📋 Signatur kopieren",
+    share_layout: "🔗 Layout teilen",
+    share_layout_help: "Teilbare URL mit aktueller Layout- und Template-Konfiguration erstellen",
     copied: "✅ Kopiert!",
     saved: "✅ Gespeichert!",
     reset_confirm: "Alle Eingaben zurücksetzen?",
     copy_error: "Kopieren fehlgeschlagen. Bitte kopieren Sie den HTML-Code manuell aus dem rechten Fenster.",
+    url_copied: "✅ Teilbare URL in Zwischenablage kopiert!",
+    copy_failed: "❌ URL kopieren fehlgeschlagen. Bitte manuell kopieren:",
     dark_mode: "🌙",
     light_mode: "☀️"
   }
@@ -348,6 +358,129 @@ let previewContainer, usePrefixesInput, addressPrefixInput, phonePrefixInput, em
 let layoutOptions, customTemplateInput, customLayoutSection;
 let disclaimersContainer, addDisclaimerBtn;
 
+// Generate shareable URL with current layout and template
+function generateShareableUrl() {
+  const baseUrl = window.location.origin + window.location.pathname;
+  const params = new URLSearchParams();
+
+  // Add layout parameter
+  params.set("layout", currentLayout);
+
+  // Add template parameter if custom layout and template is loaded
+  if (currentLayout === "custom" && templateManagerInstance) {
+    const currentTemplate = templateManagerInstance.getCurrentTemplate();
+    if (currentTemplate && currentTemplate.id) {
+      params.set("template", currentTemplate.id);
+    }
+  }
+
+  return `${baseUrl}?${params.toString()}`;
+}
+
+// Copy shareable URL to clipboard
+function copyShareableUrl() {
+  const url = generateShareableUrl();
+
+  if (navigator.clipboard) {
+    navigator.clipboard
+      .writeText(url)
+      .then(() => {
+        showMessage(translations[currentLanguage].url_copied || "Shareable URL copied to clipboard!");
+      })
+      .catch(err => {
+        console.error("Failed to copy URL:", err);
+        fallbackCopyToClipboard(url);
+      });
+  } else {
+    fallbackCopyToClipboard(url);
+  }
+}
+
+// Fallback copy method for older browsers
+function fallbackCopyToClipboard(text) {
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.style.position = "fixed";
+  textArea.style.left = "-999999px";
+  textArea.style.top = "-999999px";
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+
+  try {
+    document.execCommand("copy");
+    showMessage(translations[currentLanguage].url_copied || "Shareable URL copied to clipboard!");
+  } catch (err) {
+    console.error("Fallback copy failed:", err);
+    showMessage(translations[currentLanguage].copy_failed || "Failed to copy URL. Please copy manually: " + text);
+  }
+
+  document.body.removeChild(textArea);
+}
+
+// Handle URL query parameters for direct layout/template loading
+function handleQueryParameters() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const layout = urlParams.get("layout");
+  const template = urlParams.get("template");
+
+  if (layout) {
+    console.log(`Loading layout from URL: ${layout}`);
+
+    // Validate layout parameter - handle aliases
+    const validLayouts = ["classic", "modern", "minimal", "card", "professional", "custom"];
+    let actualLayout = layout;
+
+    // Handle aliases
+    if (layout === "professional") {
+      actualLayout = "card";
+    }
+
+    if (validLayouts.includes(layout) && ["classic", "modern", "minimal", "card", "custom"].includes(actualLayout)) {
+      currentLayout = actualLayout;
+      signatureConfig.layout = actualLayout;
+
+      // Update layout buttons
+      if (layoutOptions) {
+        layoutOptions.forEach(option => {
+          option.classList.toggle("active", option.dataset.layout === currentLayout);
+        });
+      }
+
+      // Handle custom layout with template parameter
+      if (actualLayout === "custom" && template) {
+        // Wait for template manager to be initialized with longer timeout
+        setTimeout(() => {
+          if (templateManagerInstance) {
+            const availableTemplate = templateManagerInstance.getTemplate(template);
+            if (availableTemplate) {
+              loadTemplate(template);
+            } else {
+              console.warn(`Template "${template}" not found, showing custom layout editor`);
+              toggleCustomLayoutSection();
+            }
+          } else {
+            console.warn("Template manager not initialized, showing custom layout editor");
+            toggleCustomLayoutSection();
+          }
+        }, 1000);
+      } else if (actualLayout === "custom") {
+        // Custom layout without template - show editor
+        setTimeout(() => {
+          toggleCustomLayoutSection();
+        }, 100);
+      }
+
+      // Save the layout change
+      autoSaveSettings();
+    } else {
+      console.warn(
+        `Invalid layout parameter: ${layout}. Valid options: classic, modern, minimal, card/professional, custom`
+      );
+    }
+  }
+}
+
 // Initialize when DOM is loaded
 document.addEventListener("DOMContentLoaded", async function () {
   initializeElements();
@@ -359,7 +492,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     console.warn("Template manager initialization failed, continuing without templates:", error);
   });
 
-  loadSettings();
+  // Check for query parameters before loading settings
+  if (window.location.search) {
+    handleQueryParameters();
+  } else {
+    // Auto-load saved settings only if no query parameters
+    loadSettings();
+  }
 
   // Initialize logo placeholder with current primary color
   updateLogoPlaceholder();
@@ -374,6 +513,14 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   // Ensure signatureConfig layout is synced with currentLayout
   signatureConfig.layout = currentLayout;
+
+  // Force toggle custom layout section if currentLayout is custom
+  if (currentLayout === "custom") {
+    setTimeout(() => {
+      toggleCustomLayoutSection();
+      updatePreview();
+    }, 100);
+  }
 
   // Force update signature config with current input values (including logoEnabled)
   signatureConfig.updateFromInputs();
@@ -1293,6 +1440,25 @@ function generateCardSignature(config) {
 </table>`;
 }
 
+// Copy shareable URL to clipboard
+function copyShareableUrl() {
+  const url = generateShareableUrl();
+
+  if (navigator.clipboard) {
+    navigator.clipboard
+      .writeText(url)
+      .then(() => {
+        showMessage(translations[currentLanguage].url_copied || "Shareable URL copied to clipboard!");
+      })
+      .catch(err => {
+        console.error("Failed to copy URL:", err);
+        fallbackCopyToClipboard(url);
+      });
+  } else {
+    fallbackCopyToClipboard(url);
+  }
+}
+
 // Copy signature to clipboard
 async function copySignature() {
   const t = translations[currentLanguage];
@@ -1397,7 +1563,8 @@ function saveSettings() {
     websitePrefix: websitePrefixInput.value,
     disclaimers: disclaimers,
     language: currentLanguage,
-    theme: currentTheme
+    theme: currentTheme,
+    customTemplate: customTemplateInput ? customTemplateInput.value : ""
   };
 
   localStorage.setItem("emailSignatureSettings", JSON.stringify(settings));
@@ -1510,9 +1677,21 @@ function loadSettings() {
     if (settings.layout) {
       currentLayout = settings.layout;
       signatureConfig.layout = settings.layout;
+
       layoutOptions.forEach(option => {
         option.classList.toggle("active", option.dataset.layout === currentLayout);
       });
+
+      // If custom layout is selected, show the custom template section
+      if (currentLayout === "custom") {
+        toggleCustomLayoutSection();
+
+        // Load custom template content if it exists
+        if (settings.customTemplate && customTemplateInput) {
+          customTemplateInput.value = settings.customTemplate;
+          signatureConfig.customLayout.template = settings.customTemplate;
+        }
+      }
     }
 
     // Load language and theme
@@ -1599,19 +1778,24 @@ function showTab(tabName) {
 // Custom Layout Functions
 function toggleCustomLayoutSection() {
   const isCustomLayout = currentLayout === "custom";
+
+  // Add null check for customLayoutSection
+  if (!customLayoutSection) {
+    console.warn("customLayoutSection element not found");
+    return;
+  }
+
   customLayoutSection.style.display = isCustomLayout ? "block" : "none";
 
   if (isCustomLayout) {
     signatureConfig.customLayout.enabled = true;
-    if (customTemplateInput.value) {
+    if (customTemplateInput && customTemplateInput.value) {
       signatureConfig.customLayout.template = customTemplateInput.value;
     }
   } else {
     signatureConfig.customLayout.enabled = false;
   }
-}
-
-// Legacy method for backwards compatibility - now redirects to template manager
+} // Legacy method for backwards compatibility - now redirects to template manager
 function loadTemplateExample(type) {
   // Check if template manager is available
   if (templateManagerInstance) {
@@ -1818,11 +2002,9 @@ function populateTemplateExamples() {
       return;
     }
 
-    const builtInTemplates = templateManagerInstance
-      .getTemplatesByCategory("basic")
-      .concat(templateManagerInstance.getTemplatesByCategory("professional"))
-      .concat(templateManagerInstance.getTemplatesByCategory("creative"))
-      .concat(templateManagerInstance.getTemplatesByCategory("showcase"));
+    // Get all built-in templates (those from files, not custom/uploaded ones)
+    const allTemplates = templateManagerInstance.getAllTemplates();
+    const builtInTemplates = allTemplates.filter(template => template.source === "built-in");
 
     container.innerHTML = "";
 
@@ -1930,6 +2112,11 @@ function loadTemplate(templateId) {
   // Update current template info display
   updateCurrentTemplateInfo(template);
 
+  // Sync the template selector dropdown to show the loaded template
+  if (templateSelector) {
+    templateSelector.value = templateId;
+  }
+
   // Update preview
   updatePreview();
 
@@ -1943,6 +2130,7 @@ function updateCurrentTemplateInfo(template) {
   const nameElement = document.getElementById("currentTemplateName");
   const sourceElement = document.getElementById("currentTemplateSource");
   const descElement = document.getElementById("currentTemplateDescription");
+  const tagsElement = document.getElementById("currentTemplateTags");
 
   if (nameElement) nameElement.textContent = template.name;
   if (sourceElement) {
@@ -1950,6 +2138,12 @@ function updateCurrentTemplateInfo(template) {
     sourceElement.className = `template-source source-${template.source}`;
   }
   if (descElement) descElement.textContent = template.description;
+  if (tagsElement && template.tags && template.tags.length > 0) {
+    tagsElement.innerHTML = template.tags.map(tag => `<span class="template-tag">${tag}</span>`).join(" ");
+    tagsElement.style.display = "block";
+  } else if (tagsElement) {
+    tagsElement.style.display = "none";
+  }
 
   currentTemplateInfo.style.display = "block";
 }
