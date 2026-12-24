@@ -593,7 +593,7 @@ function updateLanguage() {
   document.querySelectorAll("[data-i18n]").forEach(element => {
     const key = element.getAttribute("data-i18n");
     if (t[key]) {
-      if (element.tagName === "INPUT" && element.type !== "button") {
+      if (element.tagName === "TEXTAREA" || (element.tagName === "INPUT" && element.type !== "button")) {
         element.placeholder = t[key];
       } else if (key === "placeholder_reference_title") {
         // Special handling for elements that contain HTML (like icons)
@@ -1694,45 +1694,66 @@ function loadSettings() {
   }
 }
 
-// Reset form
+// Restore the default value a field has in the HTML
+function restoreFieldDefault(field) {
+  if (field.type === "checkbox") {
+    field.checked = field.defaultChecked;
+  } else if (field.tagName === "SELECT") {
+    field.selectedIndex = Math.max(
+      0,
+      Array.from(field.options).findIndex(option => option.defaultSelected)
+    );
+  } else {
+    field.value = field.defaultValue;
+  }
+}
+
+// Reset form to the state of a first visit (language, theme and own templates are kept)
 function resetForm() {
   const t = translations[currentLanguage];
-  if (confirm(t.reset_confirm)) {
-    nameInput.value = "";
-    titleInput.value = "";
-    addressInput.value = "";
-    phoneInput.value = "";
-    emailInput.value = "";
-    websiteInput.value = "";
-    primaryColorInput.value = "#3498db";
-    secondaryColorInput.value = "#7f8c8d";
+  if (!confirm(t.reset_confirm)) return;
 
-    // Set logo after primary color to ensure dynamic placeholder
-    const defaultLogoUrl = generatePlaceholderLogoUrl(
-      primaryColorInput.value,
-      secondaryColorInput.value,
-      nameInput.value
-    );
-    logoInput.value = defaultLogoUrl;
-    logoInput.placeholder = defaultLogoUrl;
-    primaryFontInput.value = "Arial, sans-serif";
-    secondaryFontInput.value = "Arial, sans-serif";
+  // A pending auto-save must not store the settings again
+  clearTimeout(saveTimeout);
 
-    currentLayout = "classic";
-    layoutOptions.forEach(option => {
-      option.classList.toggle("active", option.dataset.layout === currentLayout);
-    });
+  [
+    nameInput,
+    titleInput,
+    companyInput,
+    addressInput,
+    addressSingleLineInput,
+    phoneInput,
+    emailInput,
+    websiteInput,
+    logoInput,
+    logoEnabledInput,
+    primaryColorInput,
+    secondaryColorInput,
+    textColorInput,
+    primaryFontInput,
+    secondaryFontInput,
+    usePrefixesInput,
+    addressPrefixInput,
+    phonePrefixInput,
+    emailPrefixInput,
+    websitePrefixInput
+  ].forEach(restoreFieldDefault);
 
-    // Reset prefix settings
-    usePrefixesInput.checked = true;
-    phonePrefixInput.value = "Tel:";
-    emailPrefixInput.value = "E-Mail:";
-    websitePrefixInput.value = "Web:";
+  disclaimersContainer.innerHTML = "";
+  clearTemplateSelection();
 
-    localStorage.removeItem("emailSignatureSettings");
-    togglePrefixes();
-    updatePreview();
-  }
+  currentLayout = "classic";
+  signatureConfig.layout = currentLayout;
+  layoutOptions.forEach(option => {
+    option.classList.toggle("active", option.dataset.layout === currentLayout);
+  });
+  toggleCustomLayoutSection();
+
+  localStorage.removeItem("emailSignatureSettings");
+
+  updateLogoPlaceholder(); // Also fills the emptied logo URL
+  updateColorIndicators();
+  togglePrefixes(); // Also updates the preview
 }
 
 // Tab switching functionality
@@ -2184,17 +2205,19 @@ function exportCurrentTemplate() {
   }
 }
 
+// Empty the template editor and deselect the loaded template
+function clearTemplateSelection() {
+  if (customTemplateInput) customTemplateInput.value = "";
+  signatureConfig.customLayout.template = "";
+
+  if (templateManagerInstance) templateManagerInstance.currentTemplate = null;
+  if (templateSelector) templateSelector.value = "";
+  if (currentTemplateInfo) currentTemplateInfo.style.display = "none";
+}
+
 // Clear current template
 function clearCurrentTemplate() {
-  const customTemplateInput = document.getElementById("customTemplate");
-  if (customTemplateInput) {
-    customTemplateInput.value = "";
-  }
-
-  templateManagerInstance.currentTemplate = null;
-  templateSelector.value = "";
-  currentTemplateInfo.style.display = "none";
-
+  clearTemplateSelection();
   updatePreview();
   autoSaveSettings();
   showMessage(translations[currentLanguage].template_cleared || "Template Cleared!");
