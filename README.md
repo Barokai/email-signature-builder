@@ -28,7 +28,7 @@ layouts.
 - **Maintainable Codebase**: Well-organized code with clear separation of concerns
 - **External Stylesheets**: `styles.css` with comprehensive styling and responsive design
 - **External Scripts**: `script.js` with complete application logic and internationalization
-- **Version Management**: Semantic versioning with proper cache busting (currently v1.8.1)
+- **Version Management**: Semantic versioning with proper cache busting (currently v1.8.2)
 - **Easy Customization**: Simple to modify, extend, and maintain
 
 ## 📧 **Signature Features**
@@ -533,7 +533,8 @@ email-signature-builder/
 ### **Manual Controls**
 
 - **💾 Save Settings**: Explicit save function for all current inputs
-- **🔄 Reset**: Clear all fields and return to defaults
+- **🔄 Reset**: Clear all fields, disclaimers and the custom template and return to defaults (language, theme and own
+  templates are kept)
 - **Import/Export**: Settings stored in browser localStorage
 
 ## 🎨 **Customization Guide**
@@ -621,7 +622,13 @@ case 'newlayout':
 
 ## 📈 **Version History**
 
-- **v1.8.1 (Current)**: Saved settings are no longer lost
+- **v1.8.2 (Current)**: Reset clears everything
+
+  - **Reset**: Also resets company, text color, address options, logo switch, disclaimers, layout and custom template
+  - **Clear Template**: The preview no longer keeps showing the removed template
+  - **Sample Text**: Address and template sample texts are only hints now and no longer saved as input
+
+- **v1.8.1**: Saved settings are no longer lost
 
   - **Layout Links**: Opening a link with URL parameters keeps the saved signature and only changes layout and template
   - **Complete Auto-Save**: Auto-save now stores all fields, including company, text color, disclaimers and the custom
