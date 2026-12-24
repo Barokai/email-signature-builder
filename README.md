@@ -28,7 +28,7 @@ layouts.
 - **Maintainable Codebase**: Well-organized code with clear separation of concerns
 - **External Stylesheets**: `styles.css` with comprehensive styling and responsive design
 - **External Scripts**: `script.js` with complete application logic and internationalization
-- **Version Management**: Semantic versioning with proper cache busting (currently v1.7.2)
+- **Version Management**: Semantic versioning with proper cache busting (currently v1.8.1)
 - **Easy Customization**: Simple to modify, extend, and maintain
 
 ## 📧 **Signature Features**
@@ -621,7 +621,14 @@ case 'newlayout':
 
 ## 📈 **Version History**
 
-- **v1.8.0 (Current)**: Advanced template management system and enhanced UI
+- **v1.8.1 (Current)**: Saved settings are no longer lost
+
+  - **Layout Links**: Opening a link with URL parameters keeps the saved signature and only changes layout and template
+  - **Complete Auto-Save**: Auto-save now stores all fields, including company, text color, disclaimers and the custom
+    template
+  - **Disclaimers**: Text with quotes is restored completely
+
+- **v1.8.0**: Advanced template management system and enhanced UI
 
   - **Template Management System**: Complete template manager with JSON-based template storage, loading, and file upload
     support

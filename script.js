@@ -447,6 +447,9 @@ function handleQueryParameters() {
         });
       }
 
+      // Show or hide the custom editor (the saved layout may have been a different one)
+      toggleCustomLayoutSection();
+
       // Handle custom layout with template parameter
       if (actualLayout === "custom" && template) {
         // Wait for template manager to be initialized with longer timeout
@@ -492,13 +495,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     console.warn("Template manager initialization failed, continuing without templates:", error);
   });
 
-  // Check for query parameters before loading settings
-  if (window.location.search) {
-    handleQueryParameters();
-  } else {
-    // Auto-load saved settings only if no query parameters
-    loadSettings();
-  }
+  // Load saved settings first, so URL parameters only override layout and template
+  loadSettings();
+  handleQueryParameters();
 
   // Initialize logo placeholder with current primary color
   updateLogoPlaceholder();
@@ -914,7 +913,7 @@ function addDisclaimerFieldWithData(text = "", format = "normal", color = "text"
                 <label for="disclaimerText${disclaimerIndex}">${t.disclaimer_text_label}:</label>
                 <input type="text" class="disclaimer-text" id="disclaimerText${disclaimerIndex}" placeholder="${
     t.disclaimer_text_label
-  }" value="${text}">
+  }">
             </div>
             <div class="form-group">
                 <label for="disclaimerFormat${disclaimerIndex}">${t.disclaimer_format_label}:</label>
@@ -960,6 +959,9 @@ function addDisclaimerFieldWithData(text = "", format = "normal", color = "text"
   const textInput = disclaimerItem.querySelector(".disclaimer-text");
   const formatSelect = disclaimerItem.querySelector(".disclaimer-format");
   const colorSelect = disclaimerItem.querySelector(".disclaimer-color");
+
+  // Set as a property, so quotes in the text can't break the markup
+  textInput.value = text;
 
   textInput.addEventListener("input", updatePreview);
   textInput.addEventListener("input", autoSaveSettings);
@@ -1524,10 +1526,8 @@ async function copySignature() {
   }
 }
 
-// Save settings to localStorage
-function saveSettings() {
-  const t = translations[currentLanguage];
-
+// Collect all current inputs for saving
+function collectSettings() {
   // Get disclaimers from the form
   const disclaimers = [];
   document.querySelectorAll(".disclaimer-item").forEach(item => {
@@ -1539,7 +1539,7 @@ function saveSettings() {
     }
   });
 
-  const settings = {
+  return {
     name: nameInput.value,
     title: titleInput.value,
     company: companyInput.value,
@@ -1566,8 +1566,13 @@ function saveSettings() {
     theme: currentTheme,
     customTemplate: customTemplateInput ? customTemplateInput.value : ""
   };
+}
 
-  localStorage.setItem("emailSignatureSettings", JSON.stringify(settings));
+// Save settings to localStorage
+function saveSettings() {
+  const t = translations[currentLanguage];
+
+  localStorage.setItem("emailSignatureSettings", JSON.stringify(collectSettings()));
 
   // Visual feedback
   const saveBtn = document.querySelector(".btn-success");
@@ -1584,27 +1589,7 @@ let saveTimeout;
 function autoSaveSettings() {
   clearTimeout(saveTimeout);
   saveTimeout = setTimeout(() => {
-    const settings = {
-      name: nameInput.value,
-      title: titleInput.value,
-      address: addressInput.value,
-      phone: phoneInput.value,
-      email: emailInput.value,
-      website: websiteInput.value,
-      logoUrl: logoInput.value,
-      primaryColor: primaryColorInput.value,
-      secondaryColor: secondaryColorInput.value,
-      primaryFont: primaryFontInput.value,
-      secondaryFont: secondaryFontInput.value,
-      layout: currentLayout,
-      usePrefixes: usePrefixesInput.checked,
-      phonePrefix: phonePrefixInput.value,
-      emailPrefix: emailPrefixInput.value,
-      websitePrefix: websitePrefixInput.value,
-      language: currentLanguage,
-      theme: currentTheme
-    };
-    localStorage.setItem("emailSignatureSettings", JSON.stringify(settings));
+    localStorage.setItem("emailSignatureSettings", JSON.stringify(collectSettings()));
   }, 1000);
 }
 
@@ -1674,6 +1659,12 @@ function loadSettings() {
       });
     }
 
+    // Load custom template content for every layout, otherwise the next auto-save would clear it
+    if (settings.customTemplate && customTemplateInput) {
+      customTemplateInput.value = settings.customTemplate;
+      signatureConfig.customLayout.template = settings.customTemplate;
+    }
+
     if (settings.layout) {
       currentLayout = settings.layout;
       signatureConfig.layout = settings.layout;
@@ -1685,22 +1676,16 @@ function loadSettings() {
       // If custom layout is selected, show the custom template section
       if (currentLayout === "custom") {
         toggleCustomLayoutSection();
-
-        // Load custom template content if it exists
-        if (settings.customTemplate && customTemplateInput) {
-          customTemplateInput.value = settings.customTemplate;
-          signatureConfig.customLayout.template = settings.customTemplate;
-        }
       }
     }
 
-    // Load language and theme
-    if (settings.language) {
+    // Load language and theme, unless their own (more recent) entries exist
+    if (settings.language && !localStorage.getItem("emailSignatureLanguage")) {
       currentLanguage = settings.language;
       localStorage.setItem("emailSignatureLanguage", currentLanguage);
     }
 
-    if (settings.theme) {
+    if (settings.theme && !localStorage.getItem("emailSignatureTheme")) {
       currentTheme = settings.theme;
       localStorage.setItem("emailSignatureTheme", currentTheme);
     }
@@ -2120,6 +2105,7 @@ function loadTemplate(templateId) {
   // Update preview
   updatePreview();
 
+  autoSaveSettings();
   showMessage(translations[currentLanguage].template_loaded || "Template Loaded!");
 }
 
@@ -2210,6 +2196,7 @@ function clearCurrentTemplate() {
   currentTemplateInfo.style.display = "none";
 
   updatePreview();
+  autoSaveSettings();
   showMessage(translations[currentLanguage].template_cleared || "Template Cleared!");
 }
 
