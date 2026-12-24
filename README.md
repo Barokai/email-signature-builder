@@ -28,7 +28,7 @@ layouts.
 - **Maintainable Codebase**: Well-organized code with clear separation of concerns
 - **External Stylesheets**: `styles.css` with comprehensive styling and responsive design
 - **External Scripts**: `script.js` with complete application logic and internationalization
-- **Version Management**: Semantic versioning with proper cache busting (currently v1.8.2)
+- **Version Management**: Semantic versioning with cache busting for styles, scripts and templates (currently v1.8.3)
 - **Easy Customization**: Simple to modify, extend, and maintain
 
 ## 📧 **Signature Features**
@@ -451,7 +451,7 @@ email-signature-builder/
 ├── styles.css              # Complete stylesheet with dark mode support
 ├── script.js               # Application logic with i18n and functionality
 ├── template-manager.js     # Template management system and JSON handling
-├── version.js              # Version management and cache busting
+├── version.js              # Version number and build date
 ├── README.md               # Comprehensive documentation
 ├── URL-PARAMETERS.md       # URL parameter reference
 └── templates/              # Built-in template JSON files
@@ -622,7 +622,12 @@ case 'newlayout':
 
 ## 📈 **Version History**
 
-- **v1.8.2 (Current)**: Reset clears everything
+- **v1.8.3 (Current)**: Updates arrive completely
+
+  - **Cache Busting**: Styles, scripts and built-in templates are loaded with the current version number, so returning
+    visitors no longer get a mix of old and new files after a release
+
+- **v1.8.2**: Reset clears everything
 
   - **Reset**: Also resets company, text color, address options, logo switch, disclaimers, layout and custom template
   - **Clear Template**: The preview no longer keeps showing the removed template
@@ -739,9 +744,10 @@ case 'newlayout':
 
 When implementing new features or bug fixes:
 
-1. **Update Version**: Increment version in `version.js` using semantic versioning
-2. **Update CSS Cache**: Ensure HTML references the new version for cache busting
-3. **Document Changes**: Add entry to version history in README
+1. **Update Version**: Increment `VERSION` in `version.js` using semantic versioning and set `BUILD_DATE`
+2. **Update Cache Busting**: Replace the old version with the new one in every `?v=` in `index.html` (stylesheet and
+   three scripts); the template requests use `VERSION` automatically
+3. **Document Changes**: Update the version in the feature list and add an entry to the version history in README
 4. **Test Compatibility**: Verify email client compatibility, especially with emoji features
 
 **Semantic Versioning Guidelines:**

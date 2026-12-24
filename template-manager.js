@@ -64,7 +64,7 @@ class TemplateManager {
   async loadBuiltInTemplates() {
     for (const templateFile of this.builtInTemplates) {
       try {
-        const response = await fetch(`${this.templateDirectory}${templateFile}`);
+        const response = await fetch(`${this.templateDirectory}${templateFile}?v=${window.APP_VERSION}`);
         if (response.ok) {
           const templateData = await response.json();
           templateData.source = "built-in";

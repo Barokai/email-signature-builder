@@ -26,7 +26,9 @@ mobile width, German and English, every layout (classic, modern, minimal, card, 
 - Adding an input: declare/initialize it in `initializeElements()`, bind listeners in `bindEvents()`, handle it in
   `saveSettings()` and `loadSettings()`, update `SignatureConfig` and `updateFromInputs()`, add DE and EN translations,
   confirm the live preview updates.
-- Bump `VERSION` and `BUILD_DATE` in `version.js` and update the README changelog for user-visible changes.
+- For every change to CSS, JS or templates, bump `VERSION` and `BUILD_DATE` in `version.js` and set the same version in
+  all four `?v=` in `index.html` (stylesheet and three scripts), otherwise returning visitors get cached old files.
+  Template requests use `VERSION` automatically. Update the README feature list and changelog.
 - The URL parameters are public: shared links use them, so don't rename or remove them.
 - Only generic sample data (e.g. "Max Mustermann"), never real personal data.
 - Accessibility: ARIA labels, semantic HTML, responsive breakpoints.

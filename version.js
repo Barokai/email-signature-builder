@@ -1,16 +1,10 @@
 // Version Management for Email Signature Builder
-const VERSION = "1.8.2";
+// On a version bump, also change every ?v= in index.html (cache busting)
+const VERSION = "1.8.3";
 const BUILD_DATE = "2026-12-24";
 
-// Apply version to CSS and track in console
+// Console info
 if (typeof document !== "undefined") {
-  // Update CSS link with version
-  const cssLink = document.querySelector('link[href*="styles.css"]');
-  if (cssLink && !cssLink.href.includes("?v=")) {
-    cssLink.href = `styles.css?v=${VERSION}`;
-  }
-
-  // Console info
   console.log(`📧 Email Signature Builder v${VERSION} (${BUILD_DATE})`);
 }
 
