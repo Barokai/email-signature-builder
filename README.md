@@ -3,6 +3,8 @@
 A professional email signature generator with live preview, internationalization, dark mode, and multiple predefined
 layouts.
 
+**Live:** <https://barokai.github.io/email-signature-builder/>
+
 ## 🚀 Core Features
 
 ### 🌍 **Complete Internationalization (i18n)**
@@ -451,6 +453,7 @@ email-signature-builder/
 ├── template-manager.js     # Template management system and JSON handling
 ├── version.js              # Version management and cache busting
 ├── README.md               # Comprehensive documentation
+├── URL-PARAMETERS.md       # URL parameter reference
 └── templates/              # Built-in template JSON files
     ├── index.json          # Template directory index
     ├── simple.json         # Simple layout template
@@ -732,6 +735,14 @@ When implementing new features or bug fixes:
 - **Major (x.0.0)**: Breaking changes, major rewrites
 - **Minor (x.y.0)**: New features, layout additions, significant enhancements
 - **Patch (x.y.z)**: Bug fixes, small improvements, documentation updates
+
+### **Deployment**
+
+No build step. Every push to `main` is published to GitHub Pages by `.github/workflows/pages.yml`.
+
+## 📄 **License**
+
+[MIT](LICENSE)
 
 ---
 

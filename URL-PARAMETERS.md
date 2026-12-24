@@ -18,9 +18,9 @@ Load a specific layout directly via URL:
 **Examples:**
 
 ```url
-https://your-site.com/email-signature-builder/?layout=modern
-https://your-site.com/email-signature-builder/?layout=professional
-https://your-site.com/email-signature-builder/?layout=custom
+https://barokai.github.io/email-signature-builder/?layout=modern
+https://barokai.github.io/email-signature-builder/?layout=professional
+https://barokai.github.io/email-signature-builder/?layout=custom
 ```
 
 ### `template` Parameter (for Custom Layout)
@@ -42,8 +42,8 @@ When using `layout=custom`, you can also specify a template by ID:
 **Examples:**
 
 ```url
-https://your-site.com/email-signature-builder/?layout=custom&template=simple
-https://your-site.com/email-signature-builder/?layout=custom&template=corporate
+https://barokai.github.io/email-signature-builder/?layout=custom&template=simple
+https://barokai.github.io/email-signature-builder/?layout=custom&template=corporate
 ```
 
 ## Share Feature
