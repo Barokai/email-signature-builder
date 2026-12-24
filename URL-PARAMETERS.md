@@ -58,8 +58,9 @@ and use case (e.g., "professional", "corporate", "table").
 
 ## Behavior Notes
 
-- URL parameters override saved settings for layout/template
+- URL parameters override saved settings for layout/template; all other saved fields stay as they are
 - The layout/template from URL will be auto-saved to user's browser storage
+- A `template` link replaces the content of the custom template editor; save own templates by name to keep them
 - Invalid parameters will show a console warning and be ignored
 - If a specified template is not found, the custom layout editor will be shown instead
 - When no URL parameters are provided, saved user settings are loaded normally
