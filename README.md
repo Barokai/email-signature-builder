@@ -28,7 +28,8 @@ layouts.
 - **Maintainable Codebase**: Well-organized code with clear separation of concerns
 - **External Stylesheets**: `styles.css` with comprehensive styling and responsive design
 - **External Scripts**: `script.js` with complete application logic and internationalization
-- **Version Management**: Semantic versioning with cache busting for styles, scripts and templates (currently v1.8.3)
+- **Version Management**: Semantic versioning with cache busting for styles, scripts and templates, see the
+  [changelog](CHANGELOG.md)
 - **Easy Customization**: Simple to modify, extend, and maintain
 
 ## 📧 **Signature Features**
@@ -452,6 +453,7 @@ email-signature-builder/
 ├── script.js               # Application logic with i18n and functionality
 ├── template-manager.js     # Template management system and JSON handling
 ├── version.js              # Version number and build date
+├── CHANGELOG.md            # What changed in each version
 ├── README.md               # Comprehensive documentation
 ├── URL-PARAMETERS.md       # URL parameter reference
 └── templates/              # Built-in template JSON files
@@ -622,88 +624,7 @@ case 'newlayout':
 
 ## 📈 **Version History**
 
-- **v1.8.3 (Current)**: Updates arrive completely
-
-  - **Cache Busting**: Styles, scripts and built-in templates are loaded with the current version number, so returning
-    visitors no longer get a mix of old and new files after a release
-
-- **v1.8.2**: Reset clears everything
-
-  - **Reset**: Also resets company, text color, address options, logo switch, disclaimers, layout and custom template
-  - **Clear Template**: The preview no longer keeps showing the removed template
-  - **Sample Text**: Address and template sample texts are only hints now and no longer saved as input
-
-- **v1.8.1**: Saved settings are no longer lost
-
-  - **Layout Links**: Opening a link with URL parameters keeps the saved signature and only changes layout and template
-  - **Complete Auto-Save**: Auto-save now stores all fields, including company, text color, disclaimers and the custom
-    template
-  - **Disclaimers**: Text with quotes is restored completely
-
-- **v1.8.0**: Advanced template management system and enhanced UI
-
-  - **Template Management System**: Complete template manager with JSON-based template storage, loading, and file upload
-    support
-  - **Dynamic Template Loading**: Intelligent template manager integration with fallback to legacy template examples
-  - **Template Categories**: Built-in templates organized by categories (basic, professional, creative, showcase)
-  - **File Upload Support**: Upload custom template JSON files for advanced template sharing and management
-  - **Template Export/Import**: Save and share custom templates with proper JSON export functionality
-  - **Collapsible UI Components**: Enhanced "Available Placeholders" section with interactive collapse/expand
-    functionality
-  - **Visual UI Improvements**: Button-style collapsible headers with professional styling, hover effects, and animation
-  - **State Persistence**: Collapsible sections remember expanded/collapsed state across browser sessions
-  - **Internationalization Updates**: Template management UI fully translated for German and English languages
-  - **Icon Integration**: Improved collapsible sections with proper arrow icons (▶/▼) that survive language changes
-  - **Code Cleanup**: Removed duplicate functions, cleaned up debug console.log statements, improved code organization
-
-- **v1.7.2**: Enhanced documentation and maximum showcase template
-
-  - **Maximum Showcase Template**: Comprehensive template example demonstrating all 16 available placeholders and
-    advanced styling features
-  - **Complete Feature Documentation**: Added detailed template example showcasing gradients, conditional logic,
-    responsive design, and professional polish
-  - **Template Feature Matrix**: Documented all demonstrated features including color system, font integration,
-    conditional display, and email client compatibility
-  - **Enhanced Examples**: Expanded template examples section with feature-complete reference implementation
-
-- **v1.7.1**: UI polish and consistency improvements
-
-  - **Perfect Color Indicator Positioning**: Fine-tuned disclaimer color indicators for precise vertical centering (56%
-    position)
-  - **Global Scrollbar Styling**: Extended custom scrollbar design to all scrollable elements throughout the application
-  - **Consistent UI Theme**: All scrollbars now match the light/dark theme styling with proper colors and transitions
-  - **Enhanced User Experience**: Improved visual consistency across all interface elements
-
-- **v1.7.0**: Comprehensive feature enhancements and UI improvements
-  - **Third Color Picker**: Added dedicated text color customization (replaces hardcoded #666666)
-  - **Dynamic Disclaimer System**: Multiple disclaimer fields with rich formatting (normal/bold/italic) and color
-    options
-  - **Address Prefix Support**: Full prefix system for addresses with emoji and text options (📍, 🏢, Address:, etc.)
-  - **Single-line Address Option**: Toggle between multi-line and comma-separated address display
-  - **Enhanced UI Layout**: Three-column color picker layout, disclaimer section repositioned above logo settings
-  - **Improved Responsiveness**: Optimized color picker widths (100px→80px desktop, 60px→50px mobile)
-  - **Smart Prefix Sizing**: Dynamic prefix column width calculation (85px desktop, 70px mobile)
-  - **Enhanced Dark Mode**: Complete dark mode support for new disclaimer components
-  - **Technical Improvements**: Fixed JavaScript signature generation width limits (45px→85px max), improved CSS
-    specificity
-  - **UX Enhancements**: Copy button moved closer to preview, condensed layout spacing, improved mobile experience
-- **v1.6.0**: Major code architecture improvements and custom layout system
-  - **Refactored codebase**: Replaced parameter-heavy functions with clean configuration objects
-  - **Custom Layout System**: User-defined HTML templates with dynamic placeholders
-  - **Template Examples**: Built-in simple, corporate, and creative template examples
-  - **Placeholder System**: Comprehensive placeholder support for all signature elements
-  - **Improved Maintainability**: Object-oriented configuration management for easier development
-  - **Enhanced Code Quality**: Cleaner function signatures and better separation of concerns
-- **v1.5.0**: Enhanced prefix system with emoji support and visual layout improvements
-  - Added emoji prefixes for all contact fields (📞 📧 ✉️ 🌐 🔗)
-  - Extended prefix options with lowercase variants (t:, p:, e:, w:, m:)
-  - Added visual emoji icons to layout chooser buttons (🏛️ 🎨 ✨ 📋)
-  - Improved email client compatibility with modern emoji support
-- **v1.4.0**: Semantic versioning implementation with improved cache management
-- **v1.3.x**: Refined UI alignment and user experience improvements
-- **v1.2.x**: Enhanced color system with preview circles
-- **v1.1.x**: Complete internationalization implementation
-- **v1.0.x**: Dark mode system integration and modular architecture
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## 🆘 **Troubleshooting**
 
@@ -747,14 +668,15 @@ When implementing new features or bug fixes:
 1. **Update Version**: Increment `VERSION` in `version.js` using semantic versioning and set `BUILD_DATE`
 2. **Update Cache Busting**: Replace the old version with the new one in every `?v=` in `index.html` (stylesheet and
    three scripts); the template requests use `VERSION` automatically
-3. **Document Changes**: Update the version in the feature list and add an entry to the version history in README
+3. **Document Changes**: Add an entry at the top of `CHANGELOG.md`; `bash .github/scripts/check_version.sh` checks that
+   all three match, also in CI
 4. **Test Compatibility**: Verify email client compatibility, especially with emoji features
 
 **Semantic Versioning Guidelines:**
 
 - **Major (x.0.0)**: Breaking changes, major rewrites
 - **Minor (x.y.0)**: New features, layout additions, significant enhancements
-- **Patch (x.y.z)**: Bug fixes, small improvements, documentation updates
+- **Patch (x.y.z)**: Bug fixes, small improvements (documentation, tooling and CI changes need no new version)
 
 ### **Deployment**
 
