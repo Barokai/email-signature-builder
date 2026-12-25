@@ -46,6 +46,12 @@ https://barokai.github.io/email-signature-builder/?layout=custom&template=simple
 https://barokai.github.io/email-signature-builder/?layout=custom&template=corporate
 ```
 
+## Shared Settings (URL Fragment)
+
+The share button also adds the look of the signature after `#`: color set, background, colors, fonts, prefixes and the
+prefix, single line and logo switches. It contains no texts, no logo URL and no disclaimers. The part after `#` is not
+sent to the server. Opening such a link asks before anything is applied; invalid values are ignored.
+
 ## Share Feature
 
 Use the "🔗 Share Layout" button in the preview section to generate shareable URLs that include the current layout and

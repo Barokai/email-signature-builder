@@ -7,6 +7,14 @@ Newest first. Headings: "## 1.2.3 – YYYY-MM-DD", the same version and date as 
 One bullet per change that users notice, optionally starting with "**Topic:**".
 -->
 
+## 1.11.0 – 2026-12-26
+
+- **Colors from logo:** Take the signature colors from your logo URL or an image file. The image stays in your browser.
+- **Share:** The link now also carries colors, fonts and prefixes, but no texts, and asks before applying them.
+- **Fonts:** Trebuchet MS, Courier New, Lucida Sans, Tahoma and Palatino are new.
+- **Templates:** The selected template is still selected after a reload, also for sharing.
+- **Language:** Template messages and list groups are translated.
+
 ## 1.10.0 – 2026-12-26
 
 - **Dark inbox preview:** A second preview simulates how email programs in dark mode may recolor your signature.

@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Email Signature Builder - Professional Email Signatures</title>
-    <link rel="icon" href="favicon.svg?v=1.10.0" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=1.10.0" />
-    <script src="version.js?v=1.10.0"></script>
-    <script src="template-manager.js?v=1.10.0"></script>
+    <link rel="icon" href="favicon.svg?v=1.11.0" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=1.11.0" />
+    <script src="version.js?v=1.11.0"></script>
+    <script src="template-manager.js?v=1.11.0"></script>
   </head>
   <body>
     <script>
@@ -230,6 +230,16 @@
             </button>
           </div>
 
+          <div class="choice-row">
+            <button type="button" class="choice-btn" id="logoColorsBtn" data-i18n="logo_colors">
+              🎨 Colors from logo
+            </button>
+            <button type="button" class="choice-btn" id="logoColorFileBtn" data-i18n="logo_colors_file">
+              📁 Colors from image file
+            </button>
+            <input type="file" id="logoColorFile" accept="image/*" hidden />
+          </div>
+
           <p class="choice-label" data-i18n="signature_background">Signature background</p>
           <div class="choice-row">
             <button type="button" class="choice-btn" data-variant="light" data-i18n="variant_light">Light</button>
@@ -271,6 +281,11 @@
               <option value="Times New Roman, serif">Times New Roman</option>
               <option value="Helvetica, sans-serif">Helvetica</option>
               <option value="Verdana, sans-serif">Verdana</option>
+              <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
+              <option value="Courier New, monospace">Courier New</option>
+              <option value="Lucida Sans, sans-serif">Lucida Sans</option>
+              <option value="Tahoma, sans-serif">Tahoma</option>
+              <option value="Palatino, serif">Palatino</option>
             </select>
           </div>
           <div class="form-group">
@@ -281,6 +296,11 @@
               <option value="Times New Roman, serif">Times New Roman</option>
               <option value="Helvetica, sans-serif">Helvetica</option>
               <option value="Verdana, sans-serif">Verdana</option>
+              <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
+              <option value="Courier New, monospace">Courier New</option>
+              <option value="Lucida Sans, sans-serif">Lucida Sans</option>
+              <option value="Tahoma, sans-serif">Tahoma</option>
+              <option value="Palatino, serif">Palatino</option>
             </select>
           </div>
         </section>
@@ -353,7 +373,7 @@
                 📋 Copy Signature
               </button>
               <button
-                class="btn btn-secondary"
+                class="btn btn-secondary share-btn"
                 onclick="copyShareableUrl()"
                 data-i18n="share_layout"
                 title="Generate a shareable URL with current layout and template configuration"
@@ -564,6 +584,6 @@
       </button>
     </nav>
 
-    <script src="script.js?v=1.10.0"></script>
+    <script src="script.js?v=1.11.0"></script>
   </body>
 </html>
