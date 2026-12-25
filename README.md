@@ -84,6 +84,7 @@ layouts.
 - **Primary Color**: Name, main accents and the initials logo
 - **Secondary Color**: Title/position and secondary text
 - **Text Color**: Contact information and body text
+- **Colors from Logo**: From the logo URL (if its server allows reading) or an image file, adjusted to stay readable
 - **Contrast Hint**: Warns if a color is hard to read on the signature background
 
 #### **Typography**
@@ -115,14 +116,14 @@ layouts.
 
 ### 2. **Modern Layout** 🎨
 
-- **Structure**: Logo positioned top center, text content below
+- **Structure**: Logo positioned top left, text content below
 - **Use Case**: Creative industries, startups, tech companies
 - **Features**: Contemporary design, vertical alignment, prominent logo
 - **Best For**: Design agencies, marketing firms, tech startups, creative professionals
 
 ### 3. **Minimal Layout** ✨
 
-- **Structure**: Colored left border accent, round logo bottom-right
+- **Structure**: Colored left border accent, round logo below the text
 - **Use Case**: Clean, modern professional appearance
 - **Features**: Minimalist aesthetic, colored accent border, subtle branding
 - **Best For**: Consultants, freelancers, modern service providers

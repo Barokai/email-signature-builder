@@ -134,6 +134,19 @@ const translations = {
     light_inbox: "Light inbox",
     dark_inbox: "Dark inbox (simulated)",
     dark_inbox_hint: "Each email program recolors differently. Send yourself a test mail to be sure.",
+    template_empty: "There is no template content to save.",
+    template_name_prompt: "Template name:",
+    template_save_error: "The template could not be saved.",
+    template_none_selected: "No template selected.",
+    template_group_built_in: "Built-in",
+    template_group_custom: "Saved",
+    template_group_uploaded: "Uploaded",
+    apply_shared: "Apply the colors, fonts and prefixes from this link? Your texts stay as they are.",
+    logo_colors: "🎨 Colors from logo",
+    logo_colors_file: "📁 Colors from image file",
+    logo_colors_done: "✅ Colors taken from the image",
+    logo_colors_none: "No usable color found in the image.",
+    logo_colors_blocked: "The image could not be read. Choose it as a file instead.",
     preview_title: "Live Preview & HTML Code",
     preview_subtitle: "How your email signature will look and the HTML code:",
     visual_preview: "📧 Visual Preview",
@@ -283,6 +296,19 @@ const translations = {
     light_inbox: "Helles Postfach",
     dark_inbox: "Dunkles Postfach (simuliert)",
     dark_inbox_hint: "Jedes E-Mail-Programm färbt anders um. Zur Sicherheit eine Testmail an sich selbst senden.",
+    template_empty: "Es gibt keinen Template-Inhalt zum Speichern.",
+    template_name_prompt: "Name des Templates:",
+    template_save_error: "Das Template konnte nicht gespeichert werden.",
+    template_none_selected: "Kein Template ausgewählt.",
+    template_group_built_in: "Mitgeliefert",
+    template_group_custom: "Gespeichert",
+    template_group_uploaded: "Hochgeladen",
+    apply_shared: "Farben, Schriften und Präfixe aus diesem Link übernehmen? Ihre Texte bleiben unverändert.",
+    logo_colors: "🎨 Farben aus Logo",
+    logo_colors_file: "📁 Farben aus Bilddatei",
+    logo_colors_done: "✅ Farben aus dem Bild übernommen",
+    logo_colors_none: "Keine passende Farbe im Bild gefunden.",
+    logo_colors_blocked: "Das Bild konnte nicht gelesen werden. Wählen Sie es stattdessen als Datei.",
     preview_title: "Live Vorschau & HTML Code",
     preview_subtitle: "So wird Ihre E-Mail-Signatur aussehen und der HTML-Code dazu:",
     visual_preview: "📧 Visuelle Vorschau",
@@ -427,6 +453,7 @@ let currentTheme = localStorage.getItem("emailSignatureTheme") || "system";
 let currentLayout = "classic";
 let currentPreset = "blue";
 let darkSignature = false;
+let savedTemplateId = ""; // Selected template from the saved settings, until the templates are loaded
 let signatureConfig = new SignatureConfig();
 
 // Input elements - will be initialized after DOM loads
@@ -489,6 +516,91 @@ function contrastRatio(first, second) {
   return (high + 0.05) / (low + 0.05);
 }
 
+// The most frequent colors of an image, strongest first. White and transparent pixels don't count.
+function dominantColors(image) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const context = canvas.getContext("2d");
+  context.drawImage(image, 0, 0, 64, 64);
+  const { data } = context.getImageData(0, 0, 64, 64);
+
+  const buckets = new Map();
+  for (let i = 0; i < data.length; i += 4) {
+    const [r, g, b, alpha] = data.slice(i, i + 4);
+    if (alpha < 128 || Math.min(r, g, b) > 235) continue;
+    const key = `${r >> 5},${g >> 5},${b >> 5}`;
+    const bucket = buckets.get(key) || { r: 0, g: 0, b: 0, count: 0 };
+    bucket.r += r;
+    bucket.g += g;
+    bucket.b += b;
+    bucket.count++;
+    buckets.set(key, bucket);
+  }
+
+  // Colorful areas win over larger gray or black ones
+  return Array.from(buckets.values())
+    .map(({ r, g, b, count }) => {
+      const rgb = [r, g, b].map(sum => Math.round(sum / count));
+      const chroma = (Math.max(...rgb) - Math.min(...rgb)) / 255;
+      return { rgb, weight: count * (0.1 + chroma) };
+    })
+    .sort((first, second) => second.weight - first.weight)
+    .map(entry => entry.rgb);
+}
+
+// Darken or lighten a color until it is readable on the signature background
+function readableColor(rgb, background) {
+  const toHex = channels => "#" + channels.map(c => Math.round(c).toString(16).padStart(2, "0")).join("");
+  const target = darkSignature ? 255 : 0;
+  let channels = rgb;
+  while (contrastRatio(toHex(channels), background) < 4.5) {
+    channels = channels.map(c => (Math.abs(target - c) < 1 ? target : c + (target - c) * 0.08));
+  }
+  return toHex(channels);
+}
+
+function applyImageColors(image) {
+  const t = translations[currentLanguage];
+  const colors = dominantColors(image);
+  if (!colors.length) {
+    showMessage(t.logo_colors_none, "error");
+    return;
+  }
+
+  const background = signatureBackground() || "#ffffff";
+  const distance = (first, second) => first.reduce((sum, c, i) => sum + Math.abs(c - second[i]), 0);
+  const primary = colors[0];
+  // A clearly different second color, otherwise a muted version of the first
+  const gray = darkSignature ? 190 : 90;
+  const secondary = colors.find(color => distance(color, primary) > 120) || primary.map(c => (c + gray * 2) / 3);
+
+  primaryColorInput.value = readableColor(primary, background);
+  secondaryColorInput.value = readableColor(secondary, background);
+  textColorInput.value = presetColors().text;
+  updateColorIndicators();
+  updateLogoPlaceholder(); // Also updates the preview
+  autoSaveSettings();
+  showMessage(t.logo_colors_done);
+}
+
+// source: the logo URL or a data URL of a chosen file
+function colorsFromImage(source) {
+  const image = new Image();
+  image.crossOrigin = "anonymous"; // Without this, the pixels of another site can't be read
+  image.onload = () => applyImageColors(image);
+  image.onerror = () => showMessage(translations[currentLanguage].logo_colors_blocked, "error");
+  image.src = source;
+}
+
+function colorsFromLogoUrl() {
+  const url = logoInput.value.trim();
+  if (!url || isDefaultLogoUrl(url)) {
+    document.getElementById("logoColorFile").click();
+  } else {
+    colorsFromImage(url);
+  }
+}
+
 // Show which color set is in use, and warn about hard to read colors
 function updateColorControls() {
   const matches = usesPresetColors();
@@ -522,7 +634,64 @@ function generateShareableUrl() {
     }
   }
 
-  return `${baseUrl}?${params.toString()}`;
+  return `${baseUrl}?${params.toString()}#${sharedSettings()}`;
+}
+
+// Fields that can be shared through a link: looks only, no personal data
+function sharedFields() {
+  return {
+    c1: primaryColorInput,
+    c2: secondaryColorInput,
+    c3: textColorInput,
+    f1: primaryFontInput,
+    f2: secondaryFontInput,
+    pa: addressPrefixInput,
+    pp: phonePrefixInput,
+    pe: emailPrefixInput,
+    pw: websitePrefixInput
+  };
+}
+
+function sharedSwitches() {
+  return { px: usePrefixesInput, al: addressSingleLineInput, lg: logoEnabledInput };
+}
+
+function sharedSettings() {
+  const params = new URLSearchParams({ set: currentPreset, dark: darkSignature ? "1" : "0" });
+  Object.entries(sharedFields()).forEach(([key, field]) => params.set(key, field.value));
+  Object.entries(sharedSwitches()).forEach(([key, field]) => params.set(key, field.checked ? "1" : "0"));
+  return params.toString();
+}
+
+// Apply the settings of a shared link, after asking
+function applySharedSettings() {
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  if (!params.has("set")) return;
+  // Remove them from the address, so a reload doesn't ask again
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+  if (!confirm(translations[currentLanguage].apply_shared)) return;
+
+  if (Object.hasOwn(colorPresets, params.get("set"))) currentPreset = params.get("set");
+  darkSignature = params.get("dark") === "1";
+
+  // Only values that the field itself offers are taken over
+  Object.entries(sharedFields()).forEach(([key, field]) => {
+    const value = params.get(key);
+    if (value === null) return;
+    const valid =
+      field.tagName === "SELECT"
+        ? Array.from(field.options).some(option => option.value === value)
+        : /^#[0-9a-f]{6}$/i.test(value);
+    if (valid) field.value = value;
+  });
+  Object.entries(sharedSwitches()).forEach(([key, field]) => {
+    if (params.has(key)) field.checked = params.get(key) === "1";
+  });
+
+  updateColorIndicators();
+  togglePrefixes();
+  updateLogoPlaceholder(); // Also updates the preview
+  autoSaveSettings();
 }
 
 // Copy shareable URL to clipboard
@@ -667,6 +836,8 @@ document.addEventListener("DOMContentLoaded", async function () {
   updatePreview();
   updateColorIndicators(); // Initialize color indicators
   bindEvents();
+  applySharedSettings();
+  window.addEventListener("hashchange", applySharedSettings);
 });
 
 // Initialize DOM elements
@@ -751,6 +922,15 @@ function updateLanguage() {
   // Update document title
   document.title = `${t.title} - ${t.subtitle}`;
 
+  // Texts that are not set through data-i18n
+  const shareButton = document.querySelector(".share-btn");
+  if (shareButton) shareButton.title = t.share_layout_help;
+  if (templateSelector && templateManagerInstance) {
+    const selected = templateSelector.value;
+    populateTemplateSelector();
+    templateSelector.value = selected;
+  }
+
   // Update layout indicator with new language
   updateLayoutIndicator();
   updateThemeButton();
@@ -829,6 +1009,20 @@ function bindEvents() {
   phonePrefixInput.addEventListener("change", updatePreview);
   emailPrefixInput.addEventListener("change", updatePreview);
   websitePrefixInput.addEventListener("change", updatePreview);
+
+  // Colors from the logo: from its URL, or from a file that stays in the browser
+  document.getElementById("logoColorsBtn").addEventListener("click", colorsFromLogoUrl);
+  document.getElementById("logoColorFileBtn").addEventListener("click", () => {
+    document.getElementById("logoColorFile").click();
+  });
+  document.getElementById("logoColorFile").addEventListener("change", event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => colorsFromImage(reader.result);
+    reader.readAsDataURL(file);
+    event.target.value = ""; // So the same file can be chosen again
+  });
 
   // Color sets
   document.querySelectorAll("[data-preset]").forEach(button => {
@@ -1678,25 +1872,6 @@ function generateCardSignature(config) {
 </table>`;
 }
 
-// Copy shareable URL to clipboard
-function copyShareableUrl() {
-  const url = generateShareableUrl();
-
-  if (navigator.clipboard) {
-    navigator.clipboard
-      .writeText(url)
-      .then(() => {
-        showMessage(translations[currentLanguage].url_copied || "Shareable URL copied to clipboard!");
-      })
-      .catch(err => {
-        console.error("Failed to copy URL:", err);
-        fallbackCopyToClipboard(url);
-      });
-  } else {
-    fallbackCopyToClipboard(url);
-  }
-}
-
 // Copy signature to clipboard
 async function copySignature() {
   const t = translations[currentLanguage];
@@ -1790,6 +1965,7 @@ function collectSettings() {
     primaryFont: primaryFontInput.value,
     secondaryFont: secondaryFontInput.value,
     layout: currentLayout,
+    templateId: templateManagerInstance?.getCurrentTemplate()?.id || savedTemplateId,
     colorPreset: currentPreset,
     darkSignature: darkSignature,
     usePrefixes: usePrefixesInput.checked,
@@ -1841,6 +2017,7 @@ function loadSettings() {
     phoneInput.value = settings.phone || "";
     emailInput.value = settings.email || "";
     websiteInput.value = settings.website || "";
+    savedTemplateId = settings.templateId || "";
     currentPreset = Object.hasOwn(colorPresets, settings.colorPreset) ? settings.colorPreset : "blue";
     darkSignature = settings.darkSignature === true;
 
@@ -2159,6 +2336,7 @@ async function initializeTemplateManager() {
 
     populateTemplateExamples();
     bindTemplateManagerEvents();
+    restoreTemplateSelection();
 
     console.log("Template Manager initialized successfully");
   } catch (error) {
@@ -2175,6 +2353,14 @@ function hideTemplateManagement() {
 
   if (templateMgmt) templateMgmt.style.display = "none";
   if (currentInfo) currentInfo.style.display = "none";
+}
+
+// Select the saved template again, without replacing the (possibly edited) editor content
+function restoreTemplateSelection() {
+  const template = templateManagerInstance.setCurrentTemplate(savedTemplateId);
+  if (!template) return;
+  templateSelector.value = template.id;
+  updateCurrentTemplateInfo(template);
 }
 
 // Populate template selector dropdown
@@ -2210,7 +2396,7 @@ function populateTemplateSelector() {
     Object.keys(categories).forEach(category => {
       if (categories[category].length > 0) {
         const optgroup = document.createElement("optgroup");
-        optgroup.label = category.charAt(0).toUpperCase() + category.slice(1);
+        optgroup.label = t[`template_group_${category.replace("-", "_")}`];
 
         categories[category].forEach(template => {
           const option = document.createElement("option");
@@ -2400,11 +2586,11 @@ function updateCurrentTemplateInfo(template) {
 function saveCurrentTemplate() {
   const customTemplateInput = document.getElementById("customTemplate");
   if (!customTemplateInput || !customTemplateInput.value.trim()) {
-    showMessage("No template content to save", "error");
+    showMessage(translations[currentLanguage].template_empty, "error");
     return;
   }
 
-  const templateName = prompt("Enter template name:");
+  const templateName = prompt(translations[currentLanguage].template_name_prompt);
   if (!templateName) return;
 
   try {
@@ -2416,11 +2602,13 @@ function saveCurrentTemplate() {
     populateTemplateSelector();
     templateManagerInstance.setCurrentTemplate(template.id);
     updateCurrentTemplateInfo(template);
+    templateSelector.value = template.id;
+    autoSaveSettings();
 
     showMessage(translations[currentLanguage].template_saved || "Template Saved!");
   } catch (error) {
     console.error("Failed to save template:", error);
-    showMessage("Failed to save template", "error");
+    showMessage(translations[currentLanguage].template_save_error, "error");
   }
 }
 
@@ -2428,7 +2616,7 @@ function saveCurrentTemplate() {
 function exportCurrentTemplate() {
   const current = templateManagerInstance.getCurrentTemplate();
   if (!current) {
-    showMessage("No template selected to export", "error");
+    showMessage(translations[currentLanguage].template_none_selected, "error");
     return;
   }
 
@@ -2452,6 +2640,7 @@ function clearTemplateSelection() {
   signatureConfig.customLayout.template = "";
 
   if (templateManagerInstance) templateManagerInstance.currentTemplate = null;
+  savedTemplateId = "";
   if (templateSelector) templateSelector.value = "";
   if (currentTemplateInfo) currentTemplateInfo.style.display = "none";
 }
