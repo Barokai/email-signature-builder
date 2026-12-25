@@ -38,7 +38,8 @@ layouts.
 
 - **Real-time Updates**: Instant visual feedback as you type
 - **Responsive Design**: Preview adapts to different screen sizes
-- **Realistic Rendering**: Accurate representation of final email signature
+- **Realistic Rendering**: The signature is shown on white in light and dark mode, as in most email clients
+- **Sample Data**: Shown only while no personal field is filled in; after that, empty fields are left out
 - **Layout Selection**: Layout chooser positioned above preview for better workflow
 
 ### 📝 **Comprehensive Input Fields**
@@ -94,7 +95,7 @@ layouts.
 #### **Logo Integration**
 
 - **Absolute URLs Required**: Ensures compatibility across all email clients
-- **Placeholder System**: `https://placehold.co/` default for immediate testing
+- **Initials Fallback**: Without your own logo URL, the signature uses a `https://placehold.co/` PNG with your initials
 - **Size Recommendations**:
   - Classic/Card: 80x40px - 120x60px (landscape)
   - Modern: 120x60px - 180x90px (landscape)

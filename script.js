@@ -36,7 +36,7 @@ const translations = {
     website_prefix_label: "Website Prefix",
     logo_settings: "Logo Settings",
     logo_url: "Logo URL",
-    logo_help: "Absolute URL to logo image. Recommended size: 120x60px",
+    logo_help: "Absolute URL to a PNG or JPG logo, recommended size 120x60px. Leave empty for a logo with your initials.",
     color_scheme: "Color Scheme",
     primary_color: "Primary",
     secondary_color: "Secondary",
@@ -127,8 +127,10 @@ const translations = {
     copy_error: "Copy failed. Please copy the HTML code manually from the right panel.",
     url_copied: "✅ Shareable URL copied to clipboard!",
     copy_failed: "❌ Failed to copy URL. Please copy manually:",
-    dark_mode: "🌙",
-    light_mode: "☀️"
+    theme_label: "Theme",
+    theme_system: "System",
+    theme_dark: "Dark",
+    theme_light: "Light"
   },
   de: {
     title: "Email Signature Builder",
@@ -162,7 +164,7 @@ const translations = {
     website_prefix_label: "Website Präfix",
     logo_settings: "Logo-Einstellungen",
     logo_url: "Logo URL",
-    logo_help: "Absolute URL zum Logo-Bild. Empfohlene Größe: 120x60px",
+    logo_help: "Absolute URL zu einem PNG- oder JPG-Logo, empfohlen 120x60px. Leer lassen für ein Logo mit Ihren Initialen.",
     color_scheme: "Farbschema",
     primary_color: "Primär",
     secondary_color: "Sekundär",
@@ -255,8 +257,10 @@ const translations = {
     copy_error: "Kopieren fehlgeschlagen. Bitte kopieren Sie den HTML-Code manuell aus dem rechten Fenster.",
     url_copied: "✅ Teilbare URL in Zwischenablage kopiert!",
     copy_failed: "❌ URL kopieren fehlgeschlagen. Bitte manuell kopieren:",
-    dark_mode: "🌙",
-    light_mode: "☀️"
+    theme_label: "Design",
+    theme_system: "System",
+    theme_dark: "Dunkel",
+    theme_light: "Hell"
   }
 };
 
@@ -301,17 +305,31 @@ class SignatureConfig {
   updateFromInputs() {
     const t = translations[currentLanguage];
 
-    this.personal.name = nameInput.value || t.name_placeholder;
-    this.personal.title = titleInput.value || t.title_placeholder;
-    this.personal.company = companyInput.value || "";
-    this.personal.address = addressInput.value || t.address_placeholder;
+    const personal = {
+      name: nameInput.value,
+      title: titleInput.value,
+      company: companyInput.value,
+      address: addressInput.value,
+      phone: phoneInput.value,
+      email: emailInput.value,
+      website: websiteInput.value
+    };
+    // The sample is only shown while nothing is filled in. After that, an empty field is left out.
+    const isSample = Object.values(personal).every(value => !value.trim());
+    if (isSample) {
+      ["name", "title", "address", "phone", "email", "website"].forEach(key => {
+        personal[key] = t[`${key}_placeholder`];
+      });
+    }
+    Object.assign(this.personal, personal);
     this.personal.addressSingleLine = addressSingleLineInput ? addressSingleLineInput.checked : false;
-    this.personal.phone = phoneInput.value || t.phone_placeholder;
-    this.personal.email = emailInput.value || t.email_placeholder;
-    this.personal.website = websiteInput.value || t.website_placeholder;
 
-    this.design.logoUrl = logoInput.value || logoInput.placeholder;
-    this.design.logoEnabled = logoEnabledInput ? logoEnabledInput.checked : true;
+    const ownLogoUrl = isDefaultLogoUrl(logoInput.value) ? "" : logoInput.value.trim();
+    // Without an own logo, the initials logo stands in, as soon as there is a name to take them from
+    const logoUrl = ownLogoUrl || (isSample || personal.name.trim() ? logoInput.placeholder : "");
+    const logoWanted = logoEnabledInput ? logoEnabledInput.checked : true;
+    this.design.logoUrl = logoWanted ? logoUrl : "";
+    this.design.logoEnabled = logoWanted && Boolean(logoUrl);
     this.design.primaryColor = primaryColorInput.value;
     this.design.secondaryColor = secondaryColorInput.value;
     this.design.textColor = textColorInput.value;
@@ -502,11 +520,6 @@ document.addEventListener("DOMContentLoaded", async function () {
   // Initialize logo placeholder with current primary color
   updateLogoPlaceholder();
 
-  // Set initial logo value if empty
-  if (!logoInput.value) {
-    logoInput.value = logoInput.placeholder;
-  }
-
   // Initialize placeholder grid state
   initializePlaceholderGrid();
 
@@ -614,11 +627,15 @@ function updateLanguage() {
 
   // Update layout indicator with new language
   updateLayoutIndicator();
+  updateThemeButton();
 }
 
 // Theme functions
+const darkSystemQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
 function initializeTheme() {
   applyTheme();
+  darkSystemQuery.addEventListener("change", applyTheme);
 }
 
 function toggleTheme() {
@@ -636,21 +653,22 @@ function toggleTheme() {
 
 function applyTheme() {
   const body = document.body;
+  const isDark = currentTheme === "dark" || (currentTheme !== "light" && darkSystemQuery.matches);
+  body.classList.toggle("light-theme", !isDark);
+  body.classList.toggle("dark-theme", isDark);
+
+  updateThemeButton();
+}
+
+function updateThemeButton() {
   const themeBtn = document.querySelector(".theme-btn");
+  const t = translations[currentLanguage];
+  const theme = currentTheme === "light" || currentTheme === "dark" ? currentTheme : "system";
+  const label = `${t.theme_label}: ${t[`theme_${theme}`]}`;
 
-  // Remove existing theme classes
-  body.classList.remove("light-theme", "dark-theme");
-
-  if (currentTheme === "light") {
-    body.classList.add("light-theme");
-    themeBtn.textContent = "☀️";
-  } else if (currentTheme === "dark") {
-    body.classList.add("dark-theme");
-    themeBtn.textContent = "🌙";
-  } else {
-    // System preference
-    themeBtn.textContent = "💻";
-  }
+  themeBtn.textContent = { light: "☀️", dark: "🌙", system: "💻" }[theme];
+  themeBtn.title = label;
+  themeBtn.setAttribute("aria-label", label);
 }
 
 // Bind event listeners
@@ -737,62 +755,75 @@ function bindEvents() {
   }
 }
 
-// Update preview
+function escapeHtml(value) {
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value).replace(/[&<>"']/g, char => entities[char]);
+}
+
+// Copy of the config in which all typed values are safe to put into HTML
+function escapeConfig(config) {
+  const escapeStrings = object =>
+    Object.fromEntries(
+      Object.entries(object).map(([key, value]) => [key, typeof value === "string" ? escapeHtml(value) : value])
+    );
+
+  return {
+    ...config,
+    personal: escapeStrings(config.personal),
+    design: { ...config.design, logoUrl: escapeHtml(config.design.logoUrl) },
+    prefixes: escapeStrings(config.prefixes),
+    disclaimers: config.disclaimers.map(escapeStrings)
+  };
+}
+
+// Custom templates may come from a file, so remove anything that could run code. Also drops images without a source.
+function sanitizeHtml(html) {
+  const template = document.createElement("template"); // Inert: nothing in it runs or loads
+  template.innerHTML = html;
+
+  template.content
+    .querySelectorAll("script, iframe, frame, object, embed, base, meta, link, form, svg, math")
+    .forEach(element => element.remove());
+
+  template.content.querySelectorAll("*").forEach(element => {
+    Array.from(element.attributes).forEach(({ name, value }) => {
+      const compact = value.replace(/[\u0000-\u0020]/g, "").toLowerCase();
+      if (name.startsWith("on") || compact.startsWith("javascript:") || compact.startsWith("vbscript:")) {
+        element.removeAttribute(name);
+      }
+    });
+  });
+
+  template.content.querySelectorAll("img").forEach(img => {
+    if (img.getAttribute("src")) return;
+    const cell = img.parentElement;
+    img.remove();
+    if (cell && cell.tagName === "TD" && !cell.children.length && !cell.textContent.trim()) cell.remove();
+  });
+
+  return template.innerHTML;
+}
+
 // Format HTML with proper indentation (2 spaces)
+// Lines are only broken around block elements, where whitespace doesn't show. Inline content stays as it is.
 function formatHtml(html) {
-  // Remove existing whitespace and newlines
-  let cleaned = html.replace(/>\s+</g, "><").trim();
-
-  let formatted = "";
+  const blockTag =
+    /(<!--[\s\S]*?-->|<\/?(?:table|thead|tbody|tfoot|tr|td|th|div|p|h[1-6]|ul|ol|li)\b(?:[^>"']|"[^"]*"|'[^']*')*>)/i;
+  const lines = [];
   let indent = 0;
-  const indentSize = 2;
-  let i = 0;
 
-  while (i < cleaned.length) {
-    if (cleaned[i] === "<") {
-      // Find the end of the tag
-      let tagEnd = cleaned.indexOf(">", i);
-      if (tagEnd === -1) break;
+  html.split(new RegExp(blockTag, "gi")).forEach(part => {
+    const line = part.trim();
+    if (!line) return;
 
-      let tag = cleaned.substring(i, tagEnd + 1);
-      let isClosingTag = tag.startsWith("</");
-      let isSelfClosing = tag.endsWith("/>") || tag.includes("<br") || tag.includes("<img");
-
-      // Decrease indent for closing tags
-      if (isClosingTag) {
-        indent = Math.max(0, indent - indentSize);
-      }
-
-      // Add newline and indentation (except for first element)
-      if (formatted.length > 0) {
-        formatted += "\n" + " ".repeat(indent);
-      } else {
-        formatted += " ".repeat(indent);
-      }
-
-      formatted += tag;
-
-      // Increase indent for opening tags (but not self-closing)
-      if (!isClosingTag && !isSelfClosing) {
-        indent += indentSize;
-      }
-
-      i = tagEnd + 1;
-    } else {
-      // Find text content until next tag
-      let nextTag = cleaned.indexOf("<", i);
-      if (nextTag === -1) nextTag = cleaned.length;
-
-      let textContent = cleaned.substring(i, nextTag).trim();
-      if (textContent) {
-        formatted += textContent;
-      }
-
-      i = nextTag;
+    if (line.startsWith("</")) indent = Math.max(0, indent - 2);
+    lines.push(" ".repeat(indent) + line);
+    if (blockTag.test(line) && !line.startsWith("</") && !line.startsWith("<!--") && !line.endsWith("/>")) {
+      indent += 2;
     }
-  }
+  });
 
-  return formatted;
+  return lines.join("\n");
 }
 
 // Update layout indicator in visual preview title
@@ -826,34 +857,38 @@ function updateLayoutIndicator() {
   layoutIndicator.textContent = `(${layoutName})`;
 }
 
+let signatureSource = ""; // The HTML as generated, used for copying
+
 function updatePreview() {
   // Update configuration from inputs
   signatureConfig.updateFromInputs();
+  const config = escapeConfig(signatureConfig);
 
   let signatureHtml = "";
 
   // Check if custom layout is enabled
   if (signatureConfig.customLayout.enabled && signatureConfig.customLayout.template) {
-    signatureHtml = generateCustomSignature(signatureConfig);
+    signatureHtml = sanitizeHtml(generateCustomSignature(config));
   } else {
     // Generate email-client compatible table-based HTML
     switch (signatureConfig.layout) {
       case "classic":
-        signatureHtml = generateClassicSignature(signatureConfig);
+        signatureHtml = generateClassicSignature(config);
         break;
       case "modern":
-        signatureHtml = generateModernSignature(signatureConfig);
+        signatureHtml = generateModernSignature(config);
         break;
       case "minimal":
-        signatureHtml = generateMinimalSignature(signatureConfig);
+        signatureHtml = generateMinimalSignature(config);
         break;
       case "card":
-        signatureHtml = generateCardSignature(signatureConfig);
+        signatureHtml = generateCardSignature(config);
         break;
     }
   }
 
   // Update preview
+  signatureSource = signatureHtml;
   previewContainer.innerHTML = signatureHtml;
 
   // Update code display with formatted HTML
@@ -1157,10 +1192,10 @@ function generateClassicSignature(config) {
             <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                 <tr>
                     <td style="padding: 0;">
-                        <div style="color: ${design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.primaryFont};">${personal.name}</div>
-                        <div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${design.secondaryFont};">${personal.title}</div>
+                        ${personal.name ? `<div style="color: ${design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.primaryFont};">${personal.name}</div>` : ""}
+                        ${personal.title ? `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${design.secondaryFont};">${personal.title}</div>` : ""}
                         ${companyLine}
-                        <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
+                        ${contactInfo || disclaimersHtml ? `<div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>` : ""}
                         ${contactInfo}
                         ${disclaimersHtml}
                     </td>
@@ -1192,10 +1227,10 @@ function generateModernSignature(config) {
     <tr>
         <td style="padding: 0; text-align: left;">
             ${logoSection}
-            <div style="color: ${design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.primaryFont};">${personal.name}</div>
-            <div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${design.secondaryFont};">${personal.title}</div>
+            ${personal.name ? `<div style="color: ${design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.primaryFont};">${personal.name}</div>` : ""}
+            ${personal.title ? `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${design.secondaryFont};">${personal.title}</div>` : ""}
             ${companyLine}
-            <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
+            ${contactInfo || disclaimersHtml ? `<div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>` : ""}
             ${contactInfo}
             ${disclaimersHtml}
         </td>
@@ -1211,81 +1246,67 @@ function generateCustomSignature(config) {
 
   // Replace placeholders in custom template
   let customHtml = customLayout.template;
+  const fill = (placeholder, value) => {
+    customHtml = customHtml.replace(placeholder, () => value);
+  };
 
-  // Personal information placeholders
-  customHtml = customHtml.replace(/{{name}}/g, personal.name);
-  customHtml = customHtml.replace(/{{title}}/g, personal.title);
-  customHtml = customHtml.replace(/{{company}}/g, personal.company);
+  // Prefix placeholders: empty if prefixes are off or the field is empty
+  ["address", "phone", "email", "website"].forEach(field => {
+    if (config.prefixes.enabled && personal[field].trim()) {
+      fill(new RegExp(`{{${field}Prefix}}`, "g"), config.prefixes[field]);
+    } else {
+      fill(new RegExp(`{{${field}Prefix}}:?`, "g"), "");
+    }
+  });
 
   // Handle address with respect to single-line flag
-  let formattedAddress;
-  if (personal.addressSingleLine) {
-    // Single line: join with commas
-    const addressLines = personal.address
-      .split("\n")
-      .map(line => line.trim())
-      .filter(line => line);
-    formattedAddress = addressLines.join(", ");
-  } else {
-    // Multi-line: join with <br> tags
-    formattedAddress = personal.address.replace(/\n/g, "<br>");
-  }
-  customHtml = customHtml.replace(/{{address}}/g, formattedAddress);
+  const addressLines = personal.address
+    .split("\n")
+    .map(line => line.trim())
+    .filter(line => line);
+  const formattedAddress = addressLines.join(personal.addressSingleLine ? ", " : "<br>");
 
-  customHtml = customHtml.replace(/{{phone}}/g, personal.phone);
-  customHtml = customHtml.replace(/{{email}}/g, personal.email);
-  customHtml = customHtml.replace(/{{website}}/g, personal.website);
-
-  // Prefix placeholders - respect usePrefixes setting
-  if (config.usePrefixes) {
-    customHtml = customHtml.replace(/{{addressPrefix}}/g, config.prefixes.address);
-    customHtml = customHtml.replace(/{{phonePrefix}}/g, config.prefixes.phone);
-    customHtml = customHtml.replace(/{{emailPrefix}}/g, config.prefixes.email);
-    customHtml = customHtml.replace(/{{websitePrefix}}/g, config.prefixes.website);
-  } else {
-    // Replace prefix placeholders with empty strings if prefixes are disabled
-    customHtml = customHtml.replace(/{{addressPrefix}}:/g, "");
-    customHtml = customHtml.replace(/{{phonePrefix}}:/g, "");
-    customHtml = customHtml.replace(/{{emailPrefix}}:/g, "");
-    customHtml = customHtml.replace(/{{websitePrefix}}:/g, "");
-    customHtml = customHtml.replace(/{{addressPrefix}}/g, "");
-    customHtml = customHtml.replace(/{{phonePrefix}}/g, "");
-    customHtml = customHtml.replace(/{{emailPrefix}}/g, "");
-    customHtml = customHtml.replace(/{{websitePrefix}}/g, "");
-  }
+  // Personal information placeholders
+  fill(/{{name}}/g, personal.name);
+  fill(/{{title}}/g, personal.title);
+  fill(/{{company}}/g, personal.company);
+  fill(/{{address}}/g, formattedAddress);
+  fill(/{{phone}}/g, personal.phone);
+  fill(/{{email}}/g, personal.email);
+  fill(/{{website}}/g, personal.website);
 
   // Design placeholders
-  customHtml = customHtml.replace(/{{logoUrl}}/g, design.logoUrl);
-  customHtml = customHtml.replace(/{{primaryColor}}/g, design.primaryColor);
-  customHtml = customHtml.replace(/{{secondaryColor}}/g, design.secondaryColor);
-  customHtml = customHtml.replace(/{{textColor}}/g, design.textColor);
-  customHtml = customHtml.replace(/{{primaryFont}}/g, design.primaryFont);
-  customHtml = customHtml.replace(/{{secondaryFont}}/g, design.secondaryFont);
+  fill(/{{logoUrl}}/g, design.logoUrl);
+  fill(/{{primaryColor}}/g, design.primaryColor);
+  fill(/{{secondaryColor}}/g, design.secondaryColor);
+  fill(/{{textColor}}/g, design.textColor);
+  fill(/{{primaryFont}}/g, design.primaryFont);
+  fill(/{{secondaryFont}}/g, design.secondaryFont);
 
   // Contact info block
-  customHtml = customHtml.replace(/{{contactInfo}}/g, contactInfo);
+  fill(/{{contactInfo}}/g, contactInfo);
 
   // Disclaimers block
-  customHtml = customHtml.replace(/{{disclaimers}}/g, disclaimersHtml);
+  fill(/{{disclaimers}}/g, disclaimersHtml);
 
   // Company line (conditional)
   const companyLine =
     personal.company && personal.company.trim()
       ? `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.secondaryFont};">${personal.company}</div>`
       : "";
-  customHtml = customHtml.replace(/{{companyLine}}/g, companyLine);
+  fill(/{{companyLine}}/g, companyLine);
 
   // Logo section (conditional)
   const logoSection = design.logoEnabled
     ? `<img src="${design.logoUrl}" alt="Logo" style="height: 45px; width: auto; border-radius: 6px; margin-right: 15px;" />`
     : "";
-  customHtml = customHtml.replace(/{{logoSection}}/g, logoSection);
+  fill(/{{logoSection}}/g, logoSection);
 
   // Logo section for creative template (smaller, rounded)
   const creativeLogoSection = design.logoEnabled
     ? `<img src="${design.logoUrl}" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; margin-right: 15px;">`
     : "";
-  customHtml = customHtml.replace(/{{creativeLogo}}/g, creativeLogoSection);
+  fill(/{{creativeLogo}}/g, creativeLogoSection);
 
   // Logo column for table layouts (conditional)
   const logoColumn = design.logoEnabled
@@ -1293,22 +1314,22 @@ function generateCustomSignature(config) {
             <img src="${design.logoUrl}" alt="Logo" style="width: 80px; height: auto; display: block;">
         </td>`
     : "";
-  customHtml = customHtml.replace(/{{logoColumn}}/g, logoColumn);
+  fill(/{{logoColumn}}/g, logoColumn);
 
   // Text padding for layouts with/without logo
   const textPadding = design.logoEnabled ? "padding: 0 0 0 15px;" : "padding: 0;";
-  customHtml = customHtml.replace(/{{textPadding}}/g, textPadding);
+  fill(/{{textPadding}}/g, textPadding);
 
   // Company badge (show company name only if company is set)
   const companyBadge = personal.company && personal.company.trim() ? personal.company : "";
-  customHtml = customHtml.replace(/{{companyBadge}}/g, companyBadge);
+  fill(/{{companyBadge}}/g, companyBadge);
 
   // Company badge section (conditional display)
   const companyBadgeSection =
     personal.company && personal.company.trim()
       ? `<div style="background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 15px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">${personal.company}</div>`
       : "";
-  customHtml = customHtml.replace(/{{companyBadgeSection}}/g, companyBadgeSection);
+  fill(/{{companyBadgeSection}}/g, companyBadgeSection);
 
   // Website URL for links (ensure it has protocol)
   const websiteUrl =
@@ -1317,7 +1338,7 @@ function generateCustomSignature(config) {
         ? personal.website
         : `https://${personal.website}`
       : "";
-  customHtml = customHtml.replace(/{{websiteUrl}}/g, websiteUrl);
+  fill(/{{websiteUrl}}/g, websiteUrl);
 
   // Connect section (conditional display if website exists)
   const connectSection =
@@ -1330,7 +1351,7 @@ function generateCustomSignature(config) {
       </a>
     </div>`
       : "";
-  customHtml = customHtml.replace(/{{connectSection}}/g, connectSection);
+  fill(/{{connectSection}}/g, connectSection);
 
   // Handle conditional company badge - remove the entire div if no company
   if (!personal.company || !personal.company.trim()) {
@@ -1355,18 +1376,6 @@ function generateCustomSignature(config) {
     customHtml = customHtml.replace(/\{\{\/if\}\}/g, "");
   }
 
-  // Handle logo visibility - hide logo elements if logoEnabled is false
-  if (!design.logoEnabled) {
-    // Remove img tags that reference logoUrl
-    customHtml = customHtml.replace(/<img[^>]*src="[^"]*{{logoUrl}}[^"]*"[^>]*\/?>/gi, "");
-    customHtml = customHtml.replace(/<img[^>]*{{logoUrl}}[^>]*\/?>/gi, "");
-    // Remove table cells or divs that only contain logo elements
-    customHtml = customHtml.replace(/<td[^>]*>\s*<!--[^>]*Logo[^>]*-->\s*<img[^>]*\/?>\s*<\/td>/gi, "");
-    customHtml = customHtml.replace(/<td[^>]*>\s*<img[^>]*\/?>\s*<\/td>/gi, "");
-    // Also handle any remaining logo URL references
-    customHtml = customHtml.replace(/{{logoUrl}}/g, "");
-  }
-
   return customHtml;
 }
 
@@ -1389,8 +1398,8 @@ function generateMinimalSignature(config) {
   return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border-left: 4px solid ${config.design.primaryColor};">
     <tr>
         <td style="padding: 0 0 0 20px;">
-            <div style="color: ${config.design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.primaryFont};">${config.personal.name}</div>
-            <div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${config.design.secondaryFont};">${config.personal.title}</div>
+            ${config.personal.name ? `<div style="color: ${config.design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.primaryFont};">${config.personal.name}</div>` : ""}
+            ${config.personal.title ? `<div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${config.design.secondaryFont};">${config.personal.title}</div>` : ""}
             ${companyLine}
             ${contactInfo}
             ${disclaimersHtml}
@@ -1428,10 +1437,10 @@ function generateCardSignature(config) {
             <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                 <tr>
                     <td style="padding: 0;">
-                        <div style="color: ${config.design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.primaryFont};">${config.personal.name}</div>
-                        <div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${config.design.secondaryFont};">${config.personal.title}</div>
+                        ${config.personal.name ? `<div style="color: ${config.design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.primaryFont};">${config.personal.name}</div>` : ""}
+                        ${config.personal.title ? `<div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${config.design.secondaryFont};">${config.personal.title}</div>` : ""}
                         ${companyLine}
-                        <div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>
+                        ${contactInfo || disclaimersHtml ? `<div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>` : ""}
                         ${contactInfo}
                         ${disclaimersHtml}
                     </td>
@@ -1468,8 +1477,7 @@ async function copySignature() {
   const htmlCodeDisplay = document.getElementById("htmlCodeDisplay");
 
   try {
-    // Get the clean HTML code from the code display
-    const htmlToCopy = htmlCodeDisplay.textContent;
+    const htmlToCopy = signatureSource;
 
     // For modern browsers with Clipboard API
     if (navigator.clipboard && window.ClipboardItem) {
@@ -1619,7 +1627,8 @@ function loadSettings() {
       secondaryColorInput.value,
       nameInput.value
     );
-    logoInput.value = settings.logoUrl || defaultLogoUrl;
+    // Earlier versions saved the generated placeholder as if it were an own logo
+    logoInput.value = isDefaultLogoUrl(settings.logoUrl) ? "" : settings.logoUrl || "";
     logoInput.placeholder = defaultLogoUrl;
 
     // Load font settings
@@ -1872,23 +1881,22 @@ function generatePlaceholderLogoUrl(primaryColor = "#3498db", secondaryColor = "
   // Generate initials from name
   const logoText = generateInitials(name);
 
-  return `https://placehold.co/120x60/${cleanPrimaryColor}/${cleanSecondaryColor}?text=${encodeURIComponent(logoText)}`;
+  return `https://placehold.co/120x60/${cleanPrimaryColor}/${cleanSecondaryColor}.png?text=${encodeURIComponent(logoText)}`;
+}
+
+// A placeholder logo URL generated by this tool (now or by earlier versions)
+function isDefaultLogoUrl(url) {
+  return /^https:\/\/placehold\.co\/120x60\/[0-9a-f]{6}\/[0-9a-f]{6}(\.png)?\?text=/i.test(url || "");
 }
 
 // Update logo placeholder when colors or name changes
 function updateLogoPlaceholder() {
-  const currentPrimaryColor = primaryColorInput.value;
-  const currentSecondaryColor = secondaryColorInput.value;
-  const currentName = nameInput.value;
-  const newPlaceholder = generatePlaceholderLogoUrl(currentPrimaryColor, currentSecondaryColor, currentName);
-  logoInput.placeholder = newPlaceholder;
-
-  // If the current value is a placeholder URL, update it too
-  if (logoInput.value.includes("placehold.co") || logoInput.value === "") {
-    logoInput.value = newPlaceholder;
-    signatureConfig.design.logoUrl = newPlaceholder;
-    updatePreview();
-  }
+  logoInput.placeholder = generatePlaceholderLogoUrl(
+    primaryColorInput.value,
+    secondaryColorInput.value,
+    nameInput.value
+  );
+  updatePreview();
 }
 
 // Template Manager Integration
@@ -2146,7 +2154,14 @@ function updateCurrentTemplateInfo(template) {
   }
   if (descElement) descElement.textContent = template.description;
   if (tagsElement && template.tags && template.tags.length > 0) {
-    tagsElement.innerHTML = template.tags.map(tag => `<span class="template-tag">${tag}</span>`).join(" ");
+    tagsElement.replaceChildren(
+      ...template.tags.map(tag => {
+        const element = document.createElement("span");
+        element.className = "template-tag";
+        element.textContent = tag;
+        return element;
+      })
+    );
     tagsElement.style.display = "block";
   } else if (tagsElement) {
     tagsElement.style.display = "none";
