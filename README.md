@@ -39,6 +39,7 @@ layouts.
 - **Real-time Updates**: Instant visual feedback as you type
 - **Responsive Design**: Preview adapts to different screen sizes
 - **Realistic Rendering**: The signature is shown on white in light and dark mode, as in most email clients
+- **Mobile View**: Switch between form and preview at the bottom of the screen
 - **Sample Data**: Shown only while no personal field is filled in; after that, empty fields are left out
 - **Layout Selection**: Layout chooser positioned above preview for better workflow
 
@@ -77,11 +78,12 @@ layouts.
 
 #### **Color System**
 
-- **Primary Color** (Default: #3498db): Name, main accents, borders, and highlights
-- **Secondary Color** (Default: #7f8c8d): Title/position, secondary text elements, subtle accents
-- **Text Color** (Default: #666666): Contact information, body text, customizable for brand consistency
-- **Color Previews**: Visual circles showing selected colors in real-time
-- **Three-Column Layout**: Primary, secondary, and text color selectors positioned together for efficient workflow
+- **Color Sets**: Blue (default), green, burgundy and graphite, each with a light and a dark signature background. The
+  dark variant brings its own background as a table with `bgcolor`, which also works in older email clients.
+- **Primary Color**: Name, main accents and the initials logo
+- **Secondary Color**: Title/position and secondary text
+- **Text Color**: Contact information and body text
+- **Contrast Hint**: Warns if a color is hard to read on the signature background
 
 #### **Typography**
 
@@ -216,7 +218,7 @@ to share configurations and bookmark preferred setups.
 - `{{phone}}`, `{{email}}`, `{{website}}` - Contact information
 - `{{addressPrefix}}`, `{{phonePrefix}}`, `{{emailPrefix}}`, `{{websitePrefix}}` - Contact field prefixes
 - `{{logoUrl}}` - Logo image URL
-- `{{primaryColor}}`, `{{secondaryColor}}`, `{{textColor}}` - Design colors
+- `{{primaryColor}}`, `{{secondaryColor}}`, `{{textColor}}`, `{{backgroundColor}}` - Design colors
 - `{{primaryFont}}`, `{{secondaryFont}}` - Font families
 - `{{contactInfo}}` - Pre-formatted contact information block
 - `{{disclaimers}}` - Dynamic disclaimer texts with formatting
@@ -535,7 +537,6 @@ email-signature-builder/
 
 ### **Manual Controls**
 
-- **💾 Save Settings**: Explicit save function for all current inputs
 - **🔄 Reset**: Clear all fields, disclaimers and the custom template and return to defaults (language, theme and own
   templates are kept)
 - **Import/Export**: Settings stored in browser localStorage

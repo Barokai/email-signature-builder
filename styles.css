@@ -76,8 +76,8 @@ body {
 
 .lang-btn:hover,
 .lang-btn.active {
-  border-color: #2196f3;
-  color: #2196f3;
+  border-color: #1565c0;
+  color: #1565c0;
 }
 
 .container {
@@ -406,6 +406,8 @@ body:not(.light-theme) ::-webkit-scrollbar-corner {
 }
 
 .layout-option {
+  font-family: inherit;
+  color: inherit;
   border: 2px solid #ddd;
   border-radius: 8px;
   padding: 8px 6px;
@@ -432,7 +434,7 @@ body:not(.light-theme) ::-webkit-scrollbar-corner {
 .layout-option.active {
   border-color: #3498db;
   background: #e3f2fd;
-  color: #1976d2;
+  color: #0d47a1;
   font-weight: 600;
   box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
 }
@@ -456,31 +458,22 @@ body:not(.light-theme) ::-webkit-scrollbar-corner {
 }
 
 .btn-primary {
-  background: #3498db;
+  background: #1f6fb2;
   color: white;
 }
 
 .btn-primary:hover {
-  background: #2980b9;
+  background: #185a91;
   transform: translateY(-1px);
 }
 
-.btn-success {
-  background: #27ae60;
-  color: white;
-}
-
-.btn-success:hover {
-  background: #229954;
-}
-
 .btn-secondary {
-  background: #95a5a6;
+  background: #5f6b6d;
   color: white;
 }
 
 .btn-secondary:hover {
-  background: #7f8c8d;
+  background: #4d5759;
 }
 
 /* Disclaimer Styles */
@@ -599,12 +592,12 @@ body:not(.light-theme) .color-indicator {
 }
 
 .btn-danger {
-  background: #e74c3c;
+  background: #c0392b;
   color: white;
 }
 
 .btn-danger:hover {
-  background: #c0392b;
+  background: #a93226;
 }
 
 .remove-disclaimer-btn {
@@ -691,8 +684,7 @@ body:not(.light-theme) .color-indicator {
   grid-template-columns: 2fr 1fr;
   grid-template-rows: auto 1fr;
   gap: 30px;
-  flex: 1;
-  min-height: 600px; /* Minimum height to ensure content is always visible */
+  flex: none;
   /* Remove fixed height constraint to allow natural growth */
 }
 
@@ -787,9 +779,9 @@ body:not(.light-theme) .color-indicator {
 
 .theme-btn {
   padding: 8px 12px;
-  border: 2px solid #2196f3;
+  border: 2px solid #1565c0;
   background: white;
-  color: #2196f3;
+  color: #1565c0;
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
@@ -1014,11 +1006,6 @@ body:not(.light-theme) .preview-container {
 
   .preview-panel {
     padding: 15px;
-  }
-
-  .layout-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
   }
 
   .color-input-group input[type="color"],
@@ -1383,9 +1370,14 @@ body.light-theme .layout-option:hover {
   background: #f8fbff;
 }
 
+body.light-theme .layout-option:hover {
+  border-color: #3498db;
+}
+
 body.light-theme .layout-option.active {
+  border-color: #1565c0;
   background: #e3f2fd;
-  color: #1976d2;
+  color: #0d47a1;
 }
 
 body.light-theme .help-text {
@@ -1474,7 +1466,7 @@ body.light-theme .disclaimer-color:focus {
 }
 
 .template-source {
-  background: #3498db;
+  background: #1f6fb2;
   color: white;
   padding: 2px 8px;
   border-radius: 12px;
@@ -1676,10 +1668,10 @@ body.light-theme .disclaimer-color:focus {
   padding: 12px 15px;
   border-radius: 8px;
   transition: all 0.3s ease;
-  border: 2px solid #007bff;
+  border: 2px solid #0056b3;
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
   font-weight: 600;
-  color: #007bff;
+  color: #0056b3;
   box-shadow: 0 2px 4px rgba(0, 123, 255, 0.1);
 }
 
@@ -1898,4 +1890,190 @@ body.light-theme .template-examples-section {
 
 body.light-theme .template-examples-section h6 {
   color: #2c3e50;
+}
+
+/* Layout cards */
+.layout-option .layout-name {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* Color sets */
+.choice-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 8px 0 4px;
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.choice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  color: #333;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.choice-btn[aria-pressed="true"] {
+  border-color: #1565c0;
+  background: #e3f2fd;
+  color: #0d47a1;
+  font-weight: 600;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.6);
+}
+
+.contrast-warning {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #8a4b00;
+}
+
+.autosave-hint {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.paste-help {
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.paste-help summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.paste-help ul {
+  margin: 8px 0 0 20px;
+}
+
+.view-tabs {
+  display: none;
+}
+
+/* The example buttons have their own light background, so they need dark text */
+body.light-theme .template-example-btn {
+  background: white;
+  color: #333;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6b7280;
+}
+
+/* Readable colors in the dark theme */
+body:not(.light-theme) input::placeholder,
+body:not(.light-theme) textarea::placeholder {
+  color: #b4b4b4;
+}
+
+body:not(.light-theme) .input-help,
+body:not(.light-theme) .layout-indicator {
+  color: #b8b8b8;
+}
+
+body:not(.light-theme) .lang-btn.active,
+body:not(.light-theme) .lang-btn:hover {
+  color: #a9d4fa;
+  border-color: #a9d4fa;
+}
+
+body:not(.light-theme) .layout-option.active {
+  color: #dbeafe;
+}
+
+body:not(.light-theme) .choice-btn {
+  background: #3c3c3c;
+  border-color: #666;
+  color: #e8e8e8;
+}
+
+body:not(.light-theme) .choice-btn[aria-pressed="true"] {
+  background: #1e3a8a;
+  border-color: #90caf9;
+  color: #ffffff;
+}
+
+body:not(.light-theme) .contrast-warning {
+  color: #ffc266;
+}
+
+/* Narrow screens: switch between form and preview at the bottom */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 60px;
+  }
+
+  body:not(.show-preview) .preview-panel,
+  body.show-preview .controls-panel {
+    display: none;
+  }
+
+  .view-tabs {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    background: white;
+    border-top: 1px solid #ccc;
+  }
+
+  .view-tabs button {
+    flex: 1;
+    padding: 14px;
+    border: 0;
+    border-top: 3px solid transparent;
+    background: none;
+    color: #333;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .view-tabs button[aria-pressed="true"] {
+    border-top-color: #1565c0;
+    color: #0d47a1;
+  }
+
+  body:not(.light-theme) .view-tabs {
+    background: #2c2c2c;
+    border-top-color: #555;
+  }
+
+  body:not(.light-theme) .view-tabs button {
+    color: #e8e8e8;
+  }
+
+  body:not(.light-theme) .view-tabs button[aria-pressed="true"] {
+    border-top-color: #90caf9;
+    color: #a9d4fa;
+  }
+}
+
+@media (max-width: 480px) {
+  .layout-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

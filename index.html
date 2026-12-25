@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Email Signature Builder - Professional Email Signatures</title>
-    <link rel="stylesheet" href="styles.css?v=1.8.4" />
-    <script src="version.js?v=1.8.4"></script>
-    <script src="template-manager.js?v=1.8.4"></script>
+    <link rel="stylesheet" href="styles.css?v=1.9.0" />
+    <script src="version.js?v=1.9.0"></script>
+    <script src="template-manager.js?v=1.9.0"></script>
   </head>
   <body>
     <script>
@@ -200,7 +200,7 @@
           </div>
           <div class="form-group">
             <label for="logoUrl" data-i18n="logo_url">Logo URL</label>
-            <input type="url" id="logoUrl" placeholder="https://placehold.co/120x60/3498db/ffffff.png?text=LOGO" />
+            <input type="url" id="logoUrl" placeholder="https://placehold.co/120x60/1f5fa8/ffffff.png?text=LOGO" />
             <div class="input-help" data-i18n="logo_help">Absolute URL to a PNG or JPG logo, recommended size 120x60px. Leave empty for a logo with your initials.</div>
           </div>
         </section>
@@ -209,26 +209,53 @@
         <section class="section">
           <h3 data-i18n="color_scheme">Color Scheme</h3>
 
+          <p class="choice-label" data-i18n="color_sets">Color sets</p>
+          <div class="choice-row">
+            <button type="button" class="choice-btn" data-preset="blue" aria-pressed="false">
+              <span class="swatch" style="background: #1f5fa8" aria-hidden="true"></span>
+              <span data-i18n="preset_blue">Blue</span>
+            </button>
+            <button type="button" class="choice-btn" data-preset="green" aria-pressed="false">
+              <span class="swatch" style="background: #1e6b47" aria-hidden="true"></span>
+              <span data-i18n="preset_green">Green</span>
+            </button>
+            <button type="button" class="choice-btn" data-preset="burgundy" aria-pressed="false">
+              <span class="swatch" style="background: #9b2c3b" aria-hidden="true"></span>
+              <span data-i18n="preset_burgundy">Burgundy</span>
+            </button>
+            <button type="button" class="choice-btn" data-preset="graphite" aria-pressed="false">
+              <span class="swatch" style="background: #1f2937" aria-hidden="true"></span>
+              <span data-i18n="preset_graphite">Graphite</span>
+            </button>
+          </div>
+
+          <p class="choice-label" data-i18n="signature_background">Signature background</p>
+          <div class="choice-row">
+            <button type="button" class="choice-btn" data-variant="light" data-i18n="variant_light">Light</button>
+            <button type="button" class="choice-btn" data-variant="dark" data-i18n="variant_dark">Dark</button>
+          </div>
+
           <div class="color-row color-row-three">
             <div class="form-group">
               <label for="primaryColor" data-i18n="primary_color">Primary Color</label>
               <div class="color-input-wrapper">
-                <input type="color" id="primaryColor" value="#3498db" />
+                <input type="color" id="primaryColor" value="#1f5fa8" />
               </div>
             </div>
             <div class="form-group">
               <label for="secondaryColor" data-i18n="secondary_color">Secondary Color</label>
               <div class="color-input-wrapper">
-                <input type="color" id="secondaryColor" value="#7f8c8d" />
+                <input type="color" id="secondaryColor" value="#4a5568" />
               </div>
             </div>
             <div class="form-group">
               <label for="textColor" data-i18n="text_color">Text Color</label>
               <div class="color-input-wrapper">
-                <input type="color" id="textColor" value="#666666" />
+                <input type="color" id="textColor" value="#374151" />
               </div>
             </div>
           </div>
+          <p id="contrastWarning" class="contrast-warning" role="status" data-i18n="contrast_warning" hidden></p>
         </section>
 
         <!-- Fonts -->
@@ -259,9 +286,9 @@
 
         <!-- Action Buttons -->
         <div class="button-group">
-          <button class="btn btn-success" onclick="saveSettings()" data-i18n="save_settings">💾 Save Settings</button>
           <button class="btn btn-secondary" onclick="resetForm()" data-i18n="reset">🔄 Reset</button>
         </div>
+        <p class="input-help autosave-hint" data-i18n="autosave_hint">Changes are saved automatically in this browser.</p>
       </div>
 
       <!-- Preview Panel -->
@@ -273,27 +300,76 @@
           <h3 data-i18n="layout_choose">Choose Layout</h3>
 
           <div class="layout-grid">
-            <div class="layout-option active" data-layout="classic">
-              <h4 data-i18n="layout_classic">🏛️ Classic</h4>
-              <p data-i18n="layout_classic_desc">Logo left</p>
+            <button type="button" class="layout-option active" data-layout="classic" aria-pressed="true">
+              <span class="layout-name" data-i18n="layout_classic">🏛️ Classic</span>
+              <span data-i18n="layout_classic_desc">Logo left</span>
+            </button>
+            <button type="button" class="layout-option" data-layout="modern" aria-pressed="false">
+              <span class="layout-name" data-i18n="layout_modern">🎨 Modern</span>
+              <span data-i18n="layout_modern_desc">Logo top</span>
+            </button>
+            <button type="button" class="layout-option" data-layout="minimal" aria-pressed="false">
+              <span class="layout-name" data-i18n="layout_minimal">✨ Minimal</span>
+              <span data-i18n="layout_minimal_desc">Clean look</span>
+            </button>
+            <button type="button" class="layout-option" data-layout="card" aria-pressed="false">
+              <span class="layout-name" data-i18n="layout_card">📋 Professional</span>
+              <span data-i18n="layout_card_desc">Card style</span>
+            </button>
+            <button type="button" class="layout-option" data-layout="custom" aria-pressed="false">
+              <span class="layout-name" data-i18n="layout_custom">🛠️ Custom</span>
+              <span data-i18n="layout_custom_desc">Your template</span>
+            </button>
+          </div>
+        </section>
+
+        <p data-i18n="preview_subtitle">How your email signature will look and the HTML code:</p>
+        <div class="preview-content">
+          <div class="preview-section">
+            <h3 class="section-title">
+              <span data-i18n="visual_preview">Visual Preview</span>
+              <span id="layoutIndicator" class="layout-indicator"></span>
+            </h3>
+            <div class="preview-container" id="previewContainer">
+              <div id="signaturePreview" class="signature-preview">
+                <!-- Preview will be generated here -->
+              </div>
             </div>
-            <div class="layout-option" data-layout="modern">
-              <h4 data-i18n="layout_modern">🎨 Modern</h4>
-              <p data-i18n="layout_modern_desc">Logo top</p>
+            <div style="text-align: center; margin: 1.5rem 0">
+              <button class="btn btn-primary" onclick="copySignature()" data-i18n="copy_signature">
+                📋 Copy Signature
+              </button>
+              <button
+                class="btn btn-secondary"
+                onclick="copyShareableUrl()"
+                data-i18n="share_layout"
+                title="Generate a shareable URL with current layout and template configuration"
+                style="margin-left: 1rem"
+              >
+                🔗 Share Layout
+              </button>
             </div>
-            <div class="layout-option" data-layout="minimal">
-              <h4 data-i18n="layout_minimal">✨ Minimal</h4>
-              <p data-i18n="layout_minimal_desc">Clean look</p>
-            </div>
-            <div class="layout-option" data-layout="card">
-              <h4 data-i18n="layout_card">📋 Professional</h4>
-              <p data-i18n="layout_card_desc">Card style</p>
-            </div>
-            <div class="layout-option" data-layout="custom">
-              <h4 data-i18n="layout_custom">🛠️ Custom</h4>
-              <p data-i18n="layout_custom_desc">Your template</p>
+
+            <details class="paste-help">
+              <summary data-i18n="paste_help_title">How to add the signature to your email program</summary>
+              <ul>
+                <li data-i18n="paste_gmail"></li>
+                <li data-i18n="paste_outlook"></li>
+                <li data-i18n="paste_outlook_classic"></li>
+                <li data-i18n="paste_apple"></li>
+              </ul>
+            </details>
+          </div>
+
+          <div class="code-section">
+            <h3 class="section-title"><span data-i18n="html_code">HTML Code</span></h3>
+            <div class="code-container">
+              <pre id="htmlCodeDisplay">
+              <!-- HTML code will be displayed here -->
+            </pre>
             </div>
           </div>
+        </div>
 
           <!-- Custom Layout Editor -->
           <div id="customLayoutSection" class="section custom-layout-section" style="display: none">
@@ -385,6 +461,8 @@
             <div class="placeholder-reference">
               <h5
                 class="collapsible-header"
+              role="button"
+              tabindex="0"
                 onclick="togglePlaceholderReference()"
                 data-i18n="placeholder_reference_title"
               >
@@ -434,6 +512,10 @@
                   <code>{{secondaryColor}}</code> - <span data-i18n="placeholder_secondary_color">Secondary color</span>
                 </div>
                 <div class="placeholder-item">
+                  <code>{{backgroundColor}}</code> -
+                  <span data-i18n="placeholder_background_color">Background color</span>
+                </div>
+                <div class="placeholder-item">
                   <code>{{textColor}}</code> - <span data-i18n="placeholder_text_color">Text color</span>
                 </div>
                 <div class="placeholder-item">
@@ -457,48 +539,18 @@
               </div>
             </div>
           </div>
-        </section>
-
-        <p data-i18n="preview_subtitle">How your email signature will look and the HTML code:</p>
-        <div class="preview-content">
-          <div class="preview-section">
-            <h3 class="section-title">
-              <span data-i18n="visual_preview">Visual Preview</span>
-              <span id="layoutIndicator" class="layout-indicator"></span>
-            </h3>
-            <div class="preview-container" id="previewContainer">
-              <div id="signaturePreview" class="signature-preview">
-                <!-- Preview will be generated here -->
-              </div>
-            </div>
-            <div style="text-align: center; margin: 1.5rem 0">
-              <button class="btn btn-primary" onclick="copySignature()" data-i18n="copy_signature">
-                📋 Copy Signature
-              </button>
-              <button
-                class="btn btn-secondary"
-                onclick="copyShareableUrl()"
-                data-i18n="share_layout"
-                title="Generate a shareable URL with current layout and template configuration"
-                style="margin-left: 1rem"
-              >
-                🔗 Share Layout
-              </button>
-            </div>
-          </div>
-
-          <div class="code-section">
-            <h3 class="section-title"><span data-i18n="html_code">HTML Code</span></h3>
-            <div class="code-container">
-              <pre id="htmlCodeDisplay">
-              <!-- HTML code will be displayed here -->
-            </pre>
-            </div>
-          </div>
-        </div>
       </div>
     </main>
 
-    <script src="script.js?v=1.8.4"></script>
+    <nav class="view-tabs">
+      <button type="button" data-view="edit" data-i18n="view_edit" aria-pressed="true" onclick="showView('edit')">
+        ✏️ Edit
+      </button>
+      <button type="button" data-view="preview" data-i18n="view_preview" aria-pressed="false" onclick="showView('preview')">
+        👁️ Preview
+      </button>
+    </nav>
+
+    <script src="script.js?v=1.9.0"></script>
   </body>
 </html>
