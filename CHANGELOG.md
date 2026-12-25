@@ -7,6 +7,18 @@ Newest first. Headings: "## 1.2.3 – YYYY-MM-DD", the same version and date as 
 One bullet per change that users notice, optionally starting with "**Topic:**".
 -->
 
+## 1.8.4 – 2026-12-26
+
+- **Preview:** The signature is shown on white in dark mode too, so it is readable.
+- **Theme:** Choosing Dark now also works when your system uses a light theme.
+- **Empty fields:** Once you fill in something, empty fields are left out instead of showing sample data.
+- **Logo:** The logo with your initials is now a PNG, which email programs can show.
+- **Theme button:** Switching the language keeps its icon, and it names the current theme.
+- **Special characters:** Text such as `<` or quotes appears as typed.
+- **Custom templates:** Prefixes show up, and scripts in templates are removed.
+- **Copy:** Spaces within formatted text are kept.
+- **Mobile:** The header no longer covers the form.
+
 ## 1.8.3 – 2026-12-24
 
 - **Updates:** After an update, the browser no longer mixes old and new files.
