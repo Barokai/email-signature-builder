@@ -112,8 +112,25 @@ const translations = {
     template_cleared: "✅ Template Cleared!",
     template_loaded: "✅ Template Loaded!",
     template_upload_error: "❌ Failed to upload template",
-    save_settings: "💾 Save Settings",
     reset: "🔄 Reset",
+    color_sets: "Color sets",
+    preset_blue: "Blue",
+    preset_green: "Green",
+    preset_burgundy: "Burgundy",
+    preset_graphite: "Graphite",
+    signature_background: "Signature background",
+    variant_light: "Light",
+    variant_dark: "Dark",
+    contrast_warning: "⚠️ One of these colors is hard to read on the signature background.",
+    placeholder_background_color: "Background color",
+    autosave_hint: "Changes are saved automatically in this browser.",
+    view_edit: "✏️ Edit",
+    view_preview: "👁️ Preview",
+    paste_help_title: "How to add the signature to your email program",
+    paste_gmail: "Gmail: Settings (gear) → See all settings → General → Signature → Create new → paste → Save changes.",
+    paste_outlook: "Outlook (new and web): Settings → Accounts → Signatures → paste → Save.",
+    paste_outlook_classic: "Outlook (classic): File → Options → Mail → Signatures → New → paste → OK.",
+    paste_apple: "Apple Mail: Settings → Signatures → + → turn off “Always match my default message font” → paste.",
     preview_title: "Live Preview & HTML Code",
     preview_subtitle: "How your email signature will look and the HTML code:",
     visual_preview: "📧 Visual Preview",
@@ -122,7 +139,6 @@ const translations = {
     share_layout: "🔗 Share Layout",
     share_layout_help: "Generate a shareable URL with current layout and template configuration",
     copied: "✅ Copied!",
-    saved: "✅ Saved!",
     reset_confirm: "Reset all inputs?",
     copy_error: "Copy failed. Please copy the HTML code manually from the right panel.",
     url_copied: "✅ Shareable URL copied to clipboard!",
@@ -242,8 +258,25 @@ const translations = {
     template_cleared: "✅ Template geleert!",
     template_loaded: "✅ Template geladen!",
     template_upload_error: "❌ Template-Upload fehlgeschlagen",
-    save_settings: "💾 Einstellungen speichern",
     reset: "🔄 Zurücksetzen",
+    color_sets: "Farbsets",
+    preset_blue: "Blau",
+    preset_green: "Grün",
+    preset_burgundy: "Bordeaux",
+    preset_graphite: "Graphit",
+    signature_background: "Hintergrund der Signatur",
+    variant_light: "Hell",
+    variant_dark: "Dunkel",
+    contrast_warning: "⚠️ Eine dieser Farben ist auf dem Signatur-Hintergrund schwer lesbar.",
+    placeholder_background_color: "Hintergrundfarbe",
+    autosave_hint: "Änderungen werden automatisch in diesem Browser gespeichert.",
+    view_edit: "✏️ Bearbeiten",
+    view_preview: "👁️ Vorschau",
+    paste_help_title: "So fügen Sie die Signatur in Ihr E-Mail-Programm ein",
+    paste_gmail: "Gmail: Einstellungen (Zahnrad) → Alle Einstellungen aufrufen → Allgemein → Signatur → Neu erstellen → einfügen → Änderungen speichern.",
+    paste_outlook: "Outlook (neu und Web): Einstellungen → Konten → Signaturen → einfügen → Speichern.",
+    paste_outlook_classic: "Outlook (klassisch): Datei → Optionen → E-Mail → Signaturen → Neu → einfügen → OK.",
+    paste_apple: "Apple Mail: Einstellungen → Signaturen → + → „Immer meine Standardschrift verwenden“ abwählen → einfügen.",
     preview_title: "Live Vorschau & HTML Code",
     preview_subtitle: "So wird Ihre E-Mail-Signatur aussehen und der HTML-Code dazu:",
     visual_preview: "📧 Visuelle Vorschau",
@@ -252,7 +285,6 @@ const translations = {
     share_layout: "🔗 Layout teilen",
     share_layout_help: "Teilbare URL mit aktueller Layout- und Template-Konfiguration erstellen",
     copied: "✅ Kopiert!",
-    saved: "✅ Gespeichert!",
     reset_confirm: "Alle Eingaben zurücksetzen?",
     copy_error: "Kopieren fehlgeschlagen. Bitte kopieren Sie den HTML-Code manuell aus dem rechten Fenster.",
     url_copied: "✅ Teilbare URL in Zwischenablage kopiert!",
@@ -263,6 +295,29 @@ const translations = {
     theme_light: "Hell"
   }
 };
+
+// Color sets for the signature, each for a light (white) and a dark background. All text colors have a contrast of at
+// least 4.5:1 on their background. They end up as plain hex values in the HTML, which every email client understands.
+const colorPresets = {
+  blue: {
+    light: { primary: "#1f5fa8", secondary: "#4a5568", text: "#374151" },
+    dark: { primary: "#7cb8ff", secondary: "#b6c2d4", text: "#e5e9f0", background: "#172033" }
+  },
+  green: {
+    light: { primary: "#1e6b47", secondary: "#4b5d55", text: "#333f3a" },
+    dark: { primary: "#6fd3a4", secondary: "#b3c6bd", text: "#e4ede8", background: "#14231d" }
+  },
+  burgundy: {
+    light: { primary: "#9b2c3b", secondary: "#5f5257", text: "#3d3539" },
+    dark: { primary: "#ff9aa8", secondary: "#cdbbc0", text: "#f0e6e8", background: "#261a1d" }
+  },
+  graphite: {
+    light: { primary: "#1f2937", secondary: "#4b5563", text: "#374151" },
+    dark: { primary: "#f3f4f6", secondary: "#c2c6cd", text: "#e2e4e8", background: "#1f2023" }
+  }
+};
+// The defaults up to 1.8.x, replaced by the readable ones if they were never changed
+const oldDefaultColors = ["#3498db", "#7f8c8d", "#666666"];
 
 // Configuration object structure for better maintainability
 class SignatureConfig {
@@ -280,9 +335,9 @@ class SignatureConfig {
     this.design = {
       logoUrl: "",
       logoEnabled: true,
-      primaryColor: "#3498db",
-      secondaryColor: "#7f8c8d",
-      textColor: "#666666",
+      primaryColor: colorPresets.blue.light.primary,
+      secondaryColor: colorPresets.blue.light.secondary,
+      textColor: colorPresets.blue.light.text,
       primaryFont: "Arial, sans-serif",
       secondaryFont: "Arial, sans-serif"
     };
@@ -335,6 +390,9 @@ class SignatureConfig {
     this.design.textColor = textColorInput.value;
     this.design.primaryFont = primaryFontInput.value;
     this.design.secondaryFont = secondaryFontInput.value;
+    this.design.backgroundColor = signatureBackground(); // Empty for the light variant
+    this.design.surfaceColor = this.design.backgroundColor || "#ffffff";
+    this.design.lineColor = this.design.backgroundColor ? "#4a5060" : "#e0e0e0";
 
     this.prefixes.enabled = usePrefixesInput.checked;
     this.prefixes.address = addressPrefixInput.value;
@@ -361,6 +419,8 @@ class SignatureConfig {
 let currentLanguage = localStorage.getItem("emailSignatureLanguage") || "de";
 let currentTheme = localStorage.getItem("emailSignatureTheme") || "system";
 let currentLayout = "classic";
+let currentPreset = "blue";
+let darkSignature = false;
 let signatureConfig = new SignatureConfig();
 
 // Input elements - will be initialized after DOM loads
@@ -375,6 +435,70 @@ let logoInput,
 let previewContainer, usePrefixesInput, addressPrefixInput, phonePrefixInput, emailPrefixInput, websitePrefixInput;
 let layoutOptions, customTemplateInput, customLayoutSection;
 let disclaimersContainer, addDisclaimerBtn;
+
+function signatureBackground() {
+  return darkSignature ? colorPresets[currentPreset].dark.background : "";
+}
+
+function presetColors() {
+  return colorPresets[currentPreset][darkSignature ? "dark" : "light"];
+}
+
+function usesPresetColors() {
+  const colors = presetColors();
+  return (
+    primaryColorInput.value === colors.primary &&
+    secondaryColorInput.value === colors.secondary &&
+    textColorInput.value === colors.text
+  );
+}
+
+// Choose a color set and variant. Own colors are kept when only the variant changes.
+function selectColors(preset, dark) {
+  const replaceColors = preset !== currentPreset || usesPresetColors();
+  currentPreset = preset;
+  darkSignature = dark;
+
+  if (replaceColors) {
+    const colors = presetColors();
+    primaryColorInput.value = colors.primary;
+    secondaryColorInput.value = colors.secondary;
+    textColorInput.value = colors.text;
+  }
+
+  updateColorIndicators();
+  updateLogoPlaceholder(); // Also updates the preview
+  autoSaveSettings();
+}
+
+function contrastRatio(first, second) {
+  const luminance = hex => {
+    const [r, g, b] = [1, 3, 5].map(start => {
+      const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
+      return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [low, high] = [luminance(first), luminance(second)].sort((a, b) => a - b);
+  return (high + 0.05) / (low + 0.05);
+}
+
+// Show which color set is in use, and warn about hard to read colors
+function updateColorControls() {
+  const matches = usesPresetColors();
+  document.querySelectorAll("[data-preset]").forEach(button => {
+    button.setAttribute("aria-pressed", String(matches && button.dataset.preset === currentPreset));
+  });
+  document.querySelectorAll("[data-variant]").forEach(button => {
+    button.setAttribute("aria-pressed", String((button.dataset.variant === "dark") === darkSignature));
+  });
+
+  const background = signatureBackground() || "#ffffff";
+  const lowContrast = [primaryColorInput, secondaryColorInput, textColorInput].some(
+    input => contrastRatio(input.value, background) < 4.5
+  );
+  document.getElementById("contrastWarning").hidden = !lowContrast;
+}
 
 // Generate shareable URL with current layout and template
 function generateShareableUrl() {
@@ -459,11 +583,7 @@ function handleQueryParameters() {
       signatureConfig.layout = actualLayout;
 
       // Update layout buttons
-      if (layoutOptions) {
-        layoutOptions.forEach(option => {
-          option.classList.toggle("active", option.dataset.layout === currentLayout);
-        });
-      }
+      markActiveLayout();
 
       // Show or hide the custom editor (the saved layout may have been a different one)
       toggleCustomLayoutSection();
@@ -704,12 +824,26 @@ function bindEvents() {
   emailPrefixInput.addEventListener("change", updatePreview);
   websitePrefixInput.addEventListener("change", updatePreview);
 
+  // Color sets
+  document.querySelectorAll("[data-preset]").forEach(button => {
+    button.addEventListener("click", () => selectColors(button.dataset.preset, darkSignature));
+  });
+  document.querySelectorAll("[data-variant]").forEach(button => {
+    button.addEventListener("click", () => selectColors(currentPreset, button.dataset.variant === "dark"));
+  });
+
+  document.querySelector(".collapsible-header").addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      togglePlaceholderReference();
+    }
+  });
+
   // Layout selection
   layoutOptions.forEach(option => {
     option.addEventListener("click", function () {
-      layoutOptions.forEach(opt => opt.classList.remove("active"));
-      this.classList.add("active");
       currentLayout = this.dataset.layout;
+      markActiveLayout();
       signatureConfig.layout = this.dataset.layout;
       toggleCustomLayoutSection();
       updateLayoutIndicator();
@@ -888,6 +1022,16 @@ function updatePreview() {
   }
 
   // Update preview
+  const { backgroundColor, textColor } = config.design;
+  if (backgroundColor && signatureHtml) {
+    signatureHtml = `<table cellpadding="0" cellspacing="0" border="0" bgcolor="${backgroundColor}" style="border-collapse: collapse; background-color: ${backgroundColor}; color: ${textColor};">
+    <tr>
+        <td style="padding: 16px;">${signatureHtml}</td>
+    </tr>
+</table>`;
+  }
+
+  updateColorControls();
   signatureSource = signatureHtml;
   previewContainer.innerHTML = signatureHtml;
 
@@ -898,6 +1042,23 @@ function updatePreview() {
 
   // Update layout indicator
   updateLayoutIndicator();
+}
+
+function markActiveLayout() {
+  document.querySelectorAll(".layout-option").forEach(option => {
+    const active = option.dataset.layout === currentLayout;
+    option.classList.toggle("active", active);
+    option.setAttribute("aria-pressed", String(active));
+  });
+}
+
+// On narrow screens either the form or the preview is shown
+function showView(view) {
+  document.body.classList.toggle("show-preview", view === "preview");
+  document.querySelectorAll("[data-view]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  });
+  window.scrollTo(0, 0);
 }
 
 // Toggle prefix settings visibility
@@ -1195,7 +1356,7 @@ function generateClassicSignature(config) {
                         ${personal.name ? `<div style="color: ${design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.primaryFont};">${personal.name}</div>` : ""}
                         ${personal.title ? `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${design.secondaryFont};">${personal.title}</div>` : ""}
                         ${companyLine}
-                        ${contactInfo || disclaimersHtml ? `<div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>` : ""}
+                        ${contactInfo || disclaimersHtml ? `<div style="border-top: 1px solid ${design.lineColor}; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>` : ""}
                         ${contactInfo}
                         ${disclaimersHtml}
                     </td>
@@ -1230,7 +1391,7 @@ function generateModernSignature(config) {
             ${personal.name ? `<div style="color: ${design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${design.primaryFont};">${personal.name}</div>` : ""}
             ${personal.title ? `<div style="color: ${design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${design.secondaryFont};">${personal.title}</div>` : ""}
             ${companyLine}
-            ${contactInfo || disclaimersHtml ? `<div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>` : ""}
+            ${contactInfo || disclaimersHtml ? `<div style="border-top: 1px solid ${design.lineColor}; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>` : ""}
             ${contactInfo}
             ${disclaimersHtml}
         </td>
@@ -1280,6 +1441,7 @@ function generateCustomSignature(config) {
   fill(/{{primaryColor}}/g, design.primaryColor);
   fill(/{{secondaryColor}}/g, design.secondaryColor);
   fill(/{{textColor}}/g, design.textColor);
+  fill(/{{backgroundColor}}/g, design.surfaceColor);
   fill(/{{primaryFont}}/g, design.primaryFont);
   fill(/{{secondaryFont}}/g, design.secondaryFont);
 
@@ -1345,7 +1507,7 @@ function generateCustomSignature(config) {
     personal.website && personal.website.trim()
       ? `<div style="margin: 16px 0; text-align: center;">
       <a href="${websiteUrl}" target="_blank" style="text-decoration: none;">
-        <div style="display: inline-block; padding: 8px 16px; background: linear-gradient(45deg, ${design.primaryColor}, ${design.secondaryColor}); border-radius: 20px; color: white; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+        <div style="display: inline-block; padding: 8px 16px; background: linear-gradient(45deg, ${design.primaryColor}, ${design.secondaryColor}); border-radius: 20px; color: ${design.surfaceColor}; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
           Connect with Us
         </div>
       </a>
@@ -1430,7 +1592,7 @@ function generateCardSignature(config) {
   // Adjust content column padding based on logo visibility
   const contentPadding = config.design.logoEnabled ? "0 0 0 20px" : "0";
 
-  return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fafafa; padding: 20px; max-width: 500px; margin: 15px;">
+  return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000 !important; border: 1px solid ${config.design.lineColor}; border-radius: 8px; background-color: ${config.design.backgroundColor || "#fafafa"}; padding: 20px; max-width: 500px; margin: 15px;">
     <tr>
         ${logoColumn}
         <td style="padding: ${contentPadding}; vertical-align: top;">
@@ -1440,7 +1602,7 @@ function generateCardSignature(config) {
                         ${config.personal.name ? `<div style="color: ${config.design.primaryColor}; font-size: 18px; font-weight: bold; line-height: 1.2; margin: 0 0 5px 0; font-family: ${config.design.primaryFont};">${config.personal.name}</div>` : ""}
                         ${config.personal.title ? `<div style="color: ${config.design.secondaryColor}; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0 0 8px 0; font-family: ${config.design.secondaryFont};">${config.personal.title}</div>` : ""}
                         ${companyLine}
-                        ${contactInfo || disclaimersHtml ? `<div style="border-top: 1px solid #e0e0e0; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>` : ""}
+                        ${contactInfo || disclaimersHtml ? `<div style="border-top: 1px solid ${config.design.lineColor}; margin: 8px 0; font-size: 0; line-height: 0; height: 1px;"></div>` : ""}
                         ${contactInfo}
                         ${disclaimersHtml}
                     </td>
@@ -1563,6 +1725,8 @@ function collectSettings() {
     primaryFont: primaryFontInput.value,
     secondaryFont: secondaryFontInput.value,
     layout: currentLayout,
+    colorPreset: currentPreset,
+    darkSignature: darkSignature,
     usePrefixes: usePrefixesInput.checked,
     logoEnabled: logoEnabledInput.checked,
     addressPrefix: addressPrefixInput.value,
@@ -1576,30 +1740,25 @@ function collectSettings() {
   };
 }
 
-// Save settings to localStorage
-function saveSettings() {
-  const t = translations[currentLanguage];
-
-  localStorage.setItem("emailSignatureSettings", JSON.stringify(collectSettings()));
-
-  // Visual feedback
-  const saveBtn = document.querySelector(".btn-success");
-  const originalText = saveBtn.textContent;
-  saveBtn.textContent = t.saved;
-
-  setTimeout(() => {
-    saveBtn.textContent = originalText;
-  }, 1500);
-}
-
 // Auto-save settings (debounced)
 let saveTimeout;
 function autoSaveSettings() {
   clearTimeout(saveTimeout);
-  saveTimeout = setTimeout(() => {
-    localStorage.setItem("emailSignatureSettings", JSON.stringify(collectSettings()));
-  }, 1000);
+  saveTimeout = setTimeout(storeSettings, 1000);
 }
+
+function storeSettings() {
+  saveTimeout = undefined;
+  localStorage.setItem("emailSignatureSettings", JSON.stringify(collectSettings()));
+}
+
+// Don't lose the last change when the page is closed right after it
+window.addEventListener("pagehide", () => {
+  if (saveTimeout) {
+    clearTimeout(saveTimeout);
+    storeSettings();
+  }
+});
 
 // Load settings from localStorage
 function loadSettings() {
@@ -1617,14 +1776,22 @@ function loadSettings() {
     phoneInput.value = settings.phone || "";
     emailInput.value = settings.email || "";
     websiteInput.value = settings.website || "";
-    primaryColorInput.value = settings.primaryColor || "#3498db";
-    secondaryColorInput.value = settings.secondaryColor || "#7f8c8d";
-    textColorInput.value = settings.textColor || "#666666";
+    currentPreset = Object.hasOwn(colorPresets, settings.colorPreset) ? settings.colorPreset : "blue";
+    darkSignature = settings.darkSignature === true;
+
+    const savedColors = [settings.primaryColor, settings.secondaryColor, settings.textColor];
+    const keepDefaults = savedColors.every((color, index) => !color || color === oldDefaultColors[index]);
+    const colors = keepDefaults
+      ? presetColors()
+      : { primary: savedColors[0], secondary: savedColors[1], text: savedColors[2] };
+    primaryColorInput.value = colors.primary || presetColors().primary;
+    secondaryColorInput.value = colors.secondary || presetColors().secondary;
+    textColorInput.value = colors.text || presetColors().text;
 
     // Set logo after primary color to ensure dynamic placeholder
     const defaultLogoUrl = generatePlaceholderLogoUrl(
       primaryColorInput.value,
-      secondaryColorInput.value,
+      signatureBackground() || "#ffffff",
       nameInput.value
     );
     // Earlier versions saved the generated placeholder as if it were an own logo
@@ -1678,9 +1845,7 @@ function loadSettings() {
       currentLayout = settings.layout;
       signatureConfig.layout = settings.layout;
 
-      layoutOptions.forEach(option => {
-        option.classList.toggle("active", option.dataset.layout === currentLayout);
-      });
+      markActiveLayout();
 
       // If custom layout is selected, show the custom template section
       if (currentLayout === "custom") {
@@ -1724,6 +1889,7 @@ function resetForm() {
 
   // A pending auto-save must not store the settings again
   clearTimeout(saveTimeout);
+  saveTimeout = undefined;
 
   [
     nameInput,
@@ -1750,12 +1916,12 @@ function resetForm() {
 
   disclaimersContainer.innerHTML = "";
   clearTemplateSelection();
+  currentPreset = "blue";
+  darkSignature = false;
 
   currentLayout = "classic";
   signatureConfig.layout = currentLayout;
-  layoutOptions.forEach(option => {
-    option.classList.toggle("active", option.dataset.layout === currentLayout);
-  });
+  markActiveLayout();
   toggleCustomLayoutSection();
 
   localStorage.removeItem("emailSignatureSettings");
@@ -1873,15 +2039,15 @@ function generateInitials(name) {
 }
 
 // Generate dynamic placeholder logo URL based on colors and name
-function generatePlaceholderLogoUrl(primaryColor = "#3498db", secondaryColor = "#7f8c8d", name = "") {
+function generatePlaceholderLogoUrl(primaryColor = colorPresets.blue.light.primary, letterColor = "#ffffff", name = "") {
   // Remove the # from colors if present
   const cleanPrimaryColor = primaryColor.replace("#", "");
-  const cleanSecondaryColor = secondaryColor.replace("#", "");
+  const cleanLetterColor = letterColor.replace("#", "");
 
   // Generate initials from name
   const logoText = generateInitials(name);
 
-  return `https://placehold.co/120x60/${cleanPrimaryColor}/${cleanSecondaryColor}.png?text=${encodeURIComponent(logoText)}`;
+  return `https://placehold.co/120x60/${cleanPrimaryColor}/${cleanLetterColor}.png?text=${encodeURIComponent(logoText)}`;
 }
 
 // A placeholder logo URL generated by this tool (now or by earlier versions)
@@ -1893,7 +2059,7 @@ function isDefaultLogoUrl(url) {
 function updateLogoPlaceholder() {
   logoInput.placeholder = generatePlaceholderLogoUrl(
     primaryColorInput.value,
-    secondaryColorInput.value,
+    signatureBackground() || "#ffffff",
     nameInput.value
   );
   updatePreview();
@@ -2106,12 +2272,7 @@ function loadTemplate(templateId) {
   signatureConfig.customLayout.enabled = true;
 
   // Update layout selection UI
-  document.querySelectorAll(".layout-option").forEach(option => {
-    option.classList.remove("active");
-    if (option.dataset.layout === "custom") {
-      option.classList.add("active");
-    }
-  });
+  markActiveLayout();
 
   // Show custom layout section
   toggleCustomLayoutSection();
@@ -2261,7 +2422,7 @@ function showMessage(message, type = "success") {
     position: fixed;
     top: 20px;
     right: 20px;
-    background: ${type === "error" ? "#e74c3c" : "#27ae60"};
+    background: ${type === "error" ? "#c0392b" : "#1e7e46"};
     color: white;
     padding: 10px 15px;
     border-radius: 6px;
@@ -2381,11 +2542,11 @@ function initializePlaceholderGrid() {
 // Global functions for HTML onclick handlers
 window.showTab = showTab;
 window.togglePrefixes = togglePrefixes;
-window.saveSettings = saveSettings;
 window.resetForm = resetForm;
 window.copySignature = copySignature;
 window.switchLanguage = switchLanguage;
 window.toggleTheme = toggleTheme;
+window.showView = showView;
 window.loadTemplateExample = loadTemplateExample;
 window.saveCurrentTemplate = saveCurrentTemplate;
 window.exportCurrentTemplate = exportCurrentTemplate;

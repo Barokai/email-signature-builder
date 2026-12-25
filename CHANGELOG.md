@@ -7,6 +7,17 @@ Newest first. Headings: "## 1.2.3 – YYYY-MM-DD", the same version and date as 
 One bullet per change that users notice, optionally starting with "**Topic:**".
 -->
 
+## 1.9.0 – 2026-12-26
+
+- **Color sets:** Blue, green, burgundy and graphite, each with a light and a dark signature background.
+- **Readability:** New default colors with more contrast, also for the initials logo and the page itself. A hint warns
+  about hard to read colors. Colors you changed yourself are kept.
+- **Mobile:** Switch between form and preview at the bottom of the screen.
+- **Custom layout:** The template editor is below the preview now.
+- **Keyboard:** Layouts and the placeholder list can be used without a mouse.
+- **Email programs:** Short instructions for adding the signature to Gmail, Outlook and Apple Mail.
+- **Saving:** The save button is gone, changes are saved automatically.
+
 ## 1.8.4 – 2026-12-26
 
 - **Preview:** The signature is shown on white in dark mode too, so it is readable.

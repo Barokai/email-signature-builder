@@ -25,7 +25,7 @@ English, every layout (classic, modern, minimal, card, custom) and the URL param
 - `SignatureConfig` class holds the state; i18n through the `translations` object (DE/EN).
 - Dark mode is styled via `body:not(.light-theme)`, not `body.dark-theme`.
 - Adding an input: declare/initialize it in `initializeElements()`, bind listeners in `bindEvents()`, handle it in
-  `saveSettings()` and `loadSettings()`, update `SignatureConfig` and `updateFromInputs()`, add DE and EN translations,
+  `collectSettings()` and `loadSettings()`, update `SignatureConfig` and `updateFromInputs()`, add DE and EN translations,
   confirm the live preview updates.
 - The URL parameters are public: shared links use them, so don't rename or remove them.
 - Only generic sample data (e.g. "Max Mustermann"), never real personal data.

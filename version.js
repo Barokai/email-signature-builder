@@ -1,6 +1,6 @@
 // Version Management for Email Signature Builder
 // On a version bump, also change every ?v= in index.html (cache busting)
-const VERSION = "1.8.4";
+const VERSION = "1.9.0";
 const BUILD_DATE = "2026-12-26";
 
 // Console info
