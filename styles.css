@@ -802,6 +802,31 @@ body:not(.light-theme) .preview-container {
   color-scheme: light;
 }
 
+/* Light and dark inbox: side by side if there is room for both, otherwise stacked */
+.preview-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.preview-pair > div {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.preview-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+#darkPreviewContainer {
+  background: #1f1f1f;
+  color: #e0e0e0;
+  color-scheme: dark;
+}
+
 /* Signature Layouts */
 .signature {
   font-family: Arial, sans-serif;
