@@ -7,6 +7,11 @@ Newest first. Headings: "## 1.2.3 – YYYY-MM-DD", the same version and date as 
 One bullet per change that users notice, optionally starting with "**Topic:**".
 -->
 
+## 1.10.0 – 2026-12-26
+
+- **Dark inbox preview:** A second preview simulates how email programs in dark mode may recolor your signature.
+- **Icon:** The browser tab shows an envelope icon.
+
 ## 1.9.0 – 2026-12-26
 
 - **Color sets:** Blue, green, burgundy and graphite, each with a light and a dark signature background.

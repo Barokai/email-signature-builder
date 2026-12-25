@@ -131,6 +131,9 @@ const translations = {
     paste_outlook: "Outlook (new and web): Settings → Accounts → Signatures → paste → Save.",
     paste_outlook_classic: "Outlook (classic): File → Options → Mail → Signatures → New → paste → OK.",
     paste_apple: "Apple Mail: Settings → Signatures → + → turn off “Always match my default message font” → paste.",
+    light_inbox: "Light inbox",
+    dark_inbox: "Dark inbox (simulated)",
+    dark_inbox_hint: "Each email program recolors differently. Send yourself a test mail to be sure.",
     preview_title: "Live Preview & HTML Code",
     preview_subtitle: "How your email signature will look and the HTML code:",
     visual_preview: "📧 Visual Preview",
@@ -277,6 +280,9 @@ const translations = {
     paste_outlook: "Outlook (neu und Web): Einstellungen → Konten → Signaturen → einfügen → Speichern.",
     paste_outlook_classic: "Outlook (klassisch): Datei → Optionen → E-Mail → Signaturen → Neu → einfügen → OK.",
     paste_apple: "Apple Mail: Einstellungen → Signaturen → + → „Immer meine Standardschrift verwenden“ abwählen → einfügen.",
+    light_inbox: "Helles Postfach",
+    dark_inbox: "Dunkles Postfach (simuliert)",
+    dark_inbox_hint: "Jedes E-Mail-Programm färbt anders um. Zur Sicherheit eine Testmail an sich selbst senden.",
     preview_title: "Live Vorschau & HTML Code",
     preview_subtitle: "So wird Ihre E-Mail-Signatur aussehen und der HTML-Code dazu:",
     visual_preview: "📧 Visuelle Vorschau",
@@ -1034,6 +1040,7 @@ function updatePreview() {
   updateColorControls();
   signatureSource = signatureHtml;
   previewContainer.innerHTML = signatureHtml;
+  updateDarkPreview(signatureHtml);
 
   // Update code display with formatted HTML
   const htmlCodeDisplay = document.getElementById("htmlCodeDisplay");
@@ -1059,6 +1066,64 @@ function showView(view) {
     button.setAttribute("aria-pressed", String(button.dataset.view === view));
   });
   window.scrollTo(0, 0);
+}
+
+// Approximates what mail clients with dark mode do: dark text gets light, light surfaces get dark, images stay.
+// Only the preview is changed, never the copied HTML.
+function updateDarkPreview(html) {
+  const preview = document.getElementById("signaturePreviewDark");
+  preview.innerHTML = html;
+
+  // Read all colors before changing any, so that inherited colors are not adjusted twice
+  const changes = [];
+  preview.querySelectorAll("*").forEach(element => {
+    const style = getComputedStyle(element);
+
+    // Gradients stay as they are, and so does the text on them
+    let onGradient = false;
+    for (let node = element; node && node !== preview; node = node.parentElement) {
+      onGradient = onGradient || getComputedStyle(node).backgroundImage !== "none";
+    }
+    if (!onGradient) {
+      changes.push([element, "color", adjustLightness(style.color, l => (l < 0.6 ? Math.max(1 - l, 0.65) : l))]);
+    }
+
+    const darkenLight = l => (l > 0.75 ? Math.max(1 - l, 0.12) : l);
+    changes.push([element, "background-color", adjustLightness(style.backgroundColor, darkenLight)]);
+    ["top", "right", "bottom", "left"].forEach(side => {
+      if (parseFloat(style.getPropertyValue(`border-${side}-width`)) > 0) {
+        const color = style.getPropertyValue(`border-${side}-color`);
+        changes.push([element, `border-${side}-color`, adjustLightness(color, darkenLight)]);
+      }
+    });
+  });
+
+  changes.forEach(([element, property, value]) => {
+    if (value) element.style.setProperty(property, value, "important");
+  });
+}
+
+// Returns the rgb() color with its HSL lightness changed, or nothing if it stays the same or is transparent
+function adjustLightness(color, change) {
+  const [r, g, b, alpha = 1] = (color.match(/[\d.]+/g) || []).map(Number);
+  if (b === undefined || alpha === 0) return "";
+
+  const [red, green, blue] = [r / 255, g / 255, b / 255];
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  const delta = max - min;
+  const lightness = (max + min) / 2;
+  const newLightness = change(lightness);
+  if (newLightness === lightness) return "";
+
+  const saturation = delta === 0 ? 0 : delta / (1 - Math.abs(2 * lightness - 1));
+  let hue = 0;
+  if (delta !== 0) {
+    if (max === red) hue = ((green - blue) / delta + 6) % 6;
+    else if (max === green) hue = (blue - red) / delta + 2;
+    else hue = (red - green) / delta + 4;
+  }
+  return `hsl(${Math.round(hue * 60)} ${Math.round(saturation * 100)}% ${Math.round(newLightness * 100)}% / ${alpha})`;
 }
 
 // Toggle prefix settings visibility

@@ -4,9 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Email Signature Builder - Professional Email Signatures</title>
-    <link rel="stylesheet" href="styles.css?v=1.9.0" />
-    <script src="version.js?v=1.9.0"></script>
-    <script src="template-manager.js?v=1.9.0"></script>
+    <link rel="icon" href="favicon.svg?v=1.10.0" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=1.10.0" />
+    <script src="version.js?v=1.10.0"></script>
+    <script src="template-manager.js?v=1.10.0"></script>
   </head>
   <body>
     <script>
@@ -330,11 +331,23 @@
               <span data-i18n="visual_preview">Visual Preview</span>
               <span id="layoutIndicator" class="layout-indicator"></span>
             </h3>
-            <div class="preview-container" id="previewContainer">
-              <div id="signaturePreview" class="signature-preview">
-                <!-- Preview will be generated here -->
+            <div class="preview-pair">
+              <div>
+                <p class="preview-label" data-i18n="light_inbox">Light inbox</p>
+                <div class="preview-container" id="previewContainer">
+                  <div id="signaturePreview" class="signature-preview">
+                    <!-- Preview will be generated here -->
+                  </div>
+                </div>
+              </div>
+              <div>
+                <p class="preview-label" data-i18n="dark_inbox">Dark inbox (simulated)</p>
+                <div class="preview-container" id="darkPreviewContainer">
+                  <div id="signaturePreviewDark" class="signature-preview"></div>
+                </div>
               </div>
             </div>
+            <p class="input-help" data-i18n="dark_inbox_hint">Each email program recolors differently.</p>
             <div style="text-align: center; margin: 1.5rem 0">
               <button class="btn btn-primary" onclick="copySignature()" data-i18n="copy_signature">
                 📋 Copy Signature
@@ -551,6 +564,6 @@
       </button>
     </nav>
 
-    <script src="script.js?v=1.9.0"></script>
+    <script src="script.js?v=1.10.0"></script>
   </body>
 </html>

@@ -39,6 +39,7 @@ layouts.
 - **Real-time Updates**: Instant visual feedback as you type
 - **Responsive Design**: Preview adapts to different screen sizes
 - **Realistic Rendering**: The signature is shown on white in light and dark mode, as in most email clients
+- **Dark Inbox Preview**: Simulates how email clients in dark mode may recolor the signature; the copied HTML stays the same
 - **Mobile View**: Switch between form and preview at the bottom of the screen
 - **Sample Data**: Shown only while no personal field is filled in; after that, empty fields are left out
 - **Layout Selection**: Layout chooser positioned above preview for better workflow
