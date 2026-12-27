@@ -44,6 +44,7 @@ English, every layout (classic, modern, minimal, card, custom) and the URL param
   Template requests use `VERSION` automatically.
 - The changelog is for the people using the tool: one short bullet per change they notice, no internals. The format is
   described at the top of the file.
+- After the merge, `.github/workflows/tag.yml` tags the commit as `v<version>`. Never create these tags by hand.
 
 ## Git
 
