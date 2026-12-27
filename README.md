@@ -628,7 +628,7 @@ case 'newlayout':
 
 ## 📈 **Version History**
 
-See [CHANGELOG.md](CHANGELOG.md). Each version is tagged `v<version>` on `main`.
+See [CHANGELOG.md](CHANGELOG.md). Versions from 1.11.0 on are tagged `v<version>` on `main`.
 
 ## 🆘 **Troubleshooting**
 
